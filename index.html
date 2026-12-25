@@ -1,0 +1,1620 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>إنجليزي من الصفر — تعلّم الإنجليزية للعرب</title>
+<meta name="description" content="تطبيق لتعليم الإنجليزية للعرب من الصفر للاحتراف: حروف ونطق، كلمات بمستويات مع النطق الصوتي، قواعد، قراءة مترجمة، كتابة وحل البرجراف، ترجمة، أسئلة ومراجعة.">
+<meta name="theme-color" content="#0e7c66">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="إنجليزي">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{
+  --bg:#f4f7f6; --card:#ffffff; --ink:#12211f; --muted:#6b7c78; --line:#e2e9e7;
+  --brand:#0e7c66; --brand2:#12a086; --brand-soft:#e3f4ef;
+  --accent:#f0a12b; --accent-soft:#fdf1dc; --danger:#d2453f; --ok:#1f9d63;
+  --shadow:0 2px 10px rgba(18,33,31,.06), 0 12px 30px rgba(18,33,31,.05);
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI","Noto Kufi Arabic","Cairo",Tahoma,system-ui,-apple-system,sans-serif;
+  background:var(--bg); color:var(--ink); font-size:16px; line-height:1.65;
+  padding-bottom:calc(78px + env(safe-area-inset-bottom));
+}
+.en{direction:ltr; unicode-bidi:isolate; font-family:"Segoe UI",Roboto,system-ui,sans-serif}
+#app{max-width:600px;margin:0 auto;padding:0 14px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(244,247,246,.92);backdrop-filter:blur(8px);
+  display:flex;align-items:center;gap:10px;padding:12px 2px 8px;margin:0 -14px 6px;padding-inline:16px}
+header.top .brand{font-weight:800;font-size:18px;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+.ic{display:inline-block;vertical-align:-3px}
+.tile .ico{color:var(--brand);display:flex;margin-bottom:2px}
+.pill .ic{vertical-align:-3px}
+nav.tabs a .i{display:block;line-height:1.2;height:22px}
+.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand2));
+  color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800}
+.top .spacer{flex:1}
+.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;
+  display:flex;align-items:center;gap:5px;white-space:nowrap}
+h1{font-size:22px;margin:6px 0 4px;line-height:1.35}
+h2{font-size:18px;margin:22px 0 10px}
+h3{font-size:16px;margin:16px 0 6px}
+p{margin:8px 0}
+.small{font-size:13px}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);margin:12px 0}
+.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:transform .12s ease}
+.tile:active{transform:scale(.98)}
+.tile .ico{font-size:22px}
+.tile b{font-size:15px}
+.tile span{font-size:12.5px;color:var(--muted);line-height:1.45}
+.row{display:flex;align-items:center;gap:10px}
+.row.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:12px 16px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;
+  background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(14,124,102,.22)}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.soft{background:var(--brand-soft);color:var(--brand);box-shadow:none}
+.btn.wide{width:100%;display:block}
+.btn.sm{padding:8px 12px;font-size:13.5px;border-radius:11px}
+.btn.gray{background:#eef2f1;color:var(--ink);box-shadow:none}
+.btn:disabled{opacity:.55;cursor:default}
+.audio{border:0;background:var(--brand-soft);color:var(--brand);border-radius:12px;padding:8px 11px;font-size:14px;
+  font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+.audio.slow{background:var(--accent-soft);color:#9a6412}
+.chip{display:inline-block;background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700}
+.chip.a2{background:#e8eefc;color:#2d5bbf}
+.chip.gray{background:#eef2f1;color:var(--muted)}
+ul,ol{padding-inline-start:20px;margin:8px 0}
+li{margin:5px 0}
+.rule{background:#f8fbfa;border-inline-start:4px solid var(--brand2);border-radius:10px;padding:10px 12px;margin:10px 0}
+.rule b{color:var(--brand)}
+.ex{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.ex .ar{color:var(--muted);font-size:14px;margin-top:2px}
+.mistake{background:#fdf0ef;border-inline-start:4px solid var(--danger);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14.5px}
+.tip{background:var(--accent-soft);border-inline-start:4px solid var(--accent);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14.5px}
+.word-row{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line)}
+.word-row:last-child{border-bottom:0}
+.word-row .w{font-weight:800;font-size:16px}
+.word-row .m{font-size:13.5px;color:var(--muted)}
+.word-row .grow{flex:1;min-width:0}
+.letter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.letter{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center;cursor:pointer}
+.letter b{display:block;font-size:22px;line-height:1.2}
+.letter span{font-size:11px;color:var(--muted)}
+nav.tabs{position:fixed;inset-inline:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs a{flex:1;text-align:center;text-decoration:none;color:var(--muted);font-size:11.5px;font-weight:700;padding:6px 2px;border-radius:12px}
+nav.tabs a .i{display:block;font-size:20px;line-height:1.2}
+nav.tabs a.on{color:var(--brand);background:var(--brand-soft)}
+.bar{height:9px;border-radius:999px;background:#e8eeec;overflow:hidden}
+.bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:999px;transition:width .4s}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--brand)}
+.stat span{font-size:12px;color:var(--muted)}
+.opt{display:block;width:100%;text-align:start;background:#fff;border:1.5px solid var(--line);border-radius:14px;
+  padding:12px 14px;margin:8px 0;font-family:inherit;font-size:15px;cursor:pointer}
+.opt.right{border-color:var(--ok);background:#eaf7f0}
+.opt.wrong{border-color:var(--danger);background:#fdf0ef}
+.opt:disabled{cursor:default;opacity:1}
+input.txt{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);font-family:inherit;font-size:16px;background:#fff}
+input.txt:focus{outline:2px solid var(--brand-soft);border-color:var(--brand2)}
+.flash{background:linear-gradient(160deg,#fff,#f4faf8);border:1px solid var(--line);border-radius:22px;padding:26px 18px;text-align:center;box-shadow:var(--shadow)}
+.flash .big{font-size:32px;font-weight:800;margin:6px 0}
+.flash .say{color:var(--brand);font-size:15px;font-weight:700}
+.back{background:none;border:0;color:var(--brand);font-family:inherit;font-size:14.5px;font-weight:700;padding:6px 0;cursor:pointer}
+.toast{position:fixed;bottom:92px;inset-inline:0;display:flex;justify-content:center;z-index:60;pointer-events:none}
+.toast > div{background:#12211f;color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.chart{display:flex;align-items:flex-end;gap:6px;height:110px;padding-top:8px}
+.chart > div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.chart .b{width:100%;background:linear-gradient(180deg,var(--brand2),var(--brand));border-radius:6px 6px 3px 3px;min-height:3px}
+.chart span{font-size:10.5px;color:var(--muted)}
+.toc{display:flex;flex-direction:column;gap:8px}
+.toc a{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:11px 13px;text-decoration:none;color:inherit}
+.toc a .n{width:26px;height:26px;border-radius:9px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:12.5px;font-weight:800;flex:none}
+.toc a.done .n{background:var(--ok);color:#fff}
+.toc a .t{font-size:14.5px;font-weight:700;flex:1}
+.toc a .lv{font-size:11px;color:var(--muted)}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+summary{font-weight:700;cursor:pointer}
+.passage p{margin:10px 0}
+.passage .en{font-size:16.5px;line-height:1.75}
+.passage .ar{color:var(--muted);font-size:14.5px}
+.seg{display:flex;background:#e9efed;border-radius:12px;padding:3px;gap:3px;margin:10px 0}
+.seg button{flex:1;border:0;background:none;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--muted);padding:8px;border-radius:9px;cursor:pointer}
+.seg button.on{background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.tokens{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;justify-content:flex-start}
+.tokens button{background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:8px 12px;font-family:inherit;font-size:15px;cursor:pointer}
+.tokens button.used{opacity:.25;pointer-events:none}
+.slot{min-height:52px;border:1.5px dashed #c9d6d2;border-radius:12px;padding:8px;direction:ltr;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.slot button{background:var(--brand-soft);border:0;border-radius:9px;padding:7px 11px;font-family:inherit;font-size:15px;color:var(--brand);font-weight:700;cursor:pointer}
+.done-badge{display:inline-flex;align-items:center;gap:6px;background:#eaf7f0;color:var(--ok);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700}
+@media (max-width:360px){ .grid{grid-template-columns:1fr} }
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:20px">التطبيق محتاج JavaScript.</p></noscript>
+<script>
+/* ============ الكلمات: A1 ============ */
+const VOCAB = {
+A1:[
+{t:"التحيات والتعريف بالنفس", w:[
+{e:"hello",a:"مرحبًا",s:"هَلَو",x:"Hello, how are you?",xa:"مرحبًا، كيف حالك؟"},
+{e:"hi",a:"أهلًا (غير رسمي)",s:"هاي",x:"Hi, I'm Omar.",xa:"أهلًا، أنا عمر."},
+{e:"goodbye",a:"مع السلامة",s:"جود باي",x:"Goodbye, see you tomorrow.",xa:"مع السلامة، أراك غدًا."},
+{e:"please",a:"من فضلك",s:"بليز",x:"Please sit down.",xa:"من فضلك اجلس."},
+{e:"thank you",a:"شكرًا لك",s:"ثانك يو",x:"Thank you for your help.",xa:"شكرًا لك على مساعدتك."},
+{e:"sorry",a:"آسف",s:"سوري",x:"Sorry, I am late.",xa:"آسف، أنا متأخر."},
+{e:"yes",a:"نعم",s:"يِس",x:"Yes, I am a student.",xa:"نعم، أنا طالب."},
+{e:"no",a:"لا",s:"نَو",x:"No, I am not ready.",xa:"لا، أنا لست مستعدًا."},
+{e:"name",a:"اسم",s:"نيم",x:"My name is Yousef.",xa:"اسمي يوسف."},
+{e:"friend",a:"صديق",s:"فرِند",x:"He is my best friend.",xa:"هو أفضل صديق لي."},
+{e:"welcome",a:"أهلًا وسهلًا",s:"وِلْكَم",x:"Welcome to my house.",xa:"أهلًا بك في بيتي."},
+{e:"excuse me",a:"لو سمحت",s:"إكسكيوز مي",x:"Excuse me, where is the bank?",xa:"لو سمحت، أين البنك؟"}
+]},
+{t:"الأرقام", w:[
+{e:"one",a:"واحد",s:"وَن",x:"I have one brother.",xa:"لدي أخ واحد."},
+{e:"two",a:"اثنان",s:"تو",x:"She has two cats.",xa:"لديها قطتان."},
+{e:"three",a:"ثلاثة",s:"ثري",x:"There are three rooms.",xa:"هناك ثلاث غرف."},
+{e:"four",a:"أربعة",s:"فور",x:"The table has four chairs.",xa:"الطاولة لها أربعة كراسي."},
+{e:"five",a:"خمسة",s:"فايف",x:"I work five days a week.",xa:"أعمل خمسة أيام في الأسبوع."},
+{e:"six",a:"ستة",s:"سِكس",x:"My class starts at six.",xa:"حصتي تبدأ في السادسة."},
+{e:"seven",a:"سبعة",s:"سِفِن",x:"A week has seven days.",xa:"الأسبوع فيه سبعة أيام."},
+{e:"eight",a:"ثمانية",s:"إيت",x:"I sleep eight hours.",xa:"أنام ثماني ساعات."},
+{e:"nine",a:"تسعة",s:"ناين",x:"The shop opens at nine.",xa:"المحل يفتح في التاسعة."},
+{e:"ten",a:"عشرة",s:"تِن",x:"I have ten books.",xa:"لدي عشرة كتب."},
+{e:"twenty",a:"عشرون",s:"تْوِنتي",x:"My brother is twenty years old.",xa:"أخي عمره عشرون سنة."},
+{e:"hundred",a:"مئة",s:"هَندرِد",x:"The shirt costs a hundred pounds.",xa:"القميص ثمنه مئة جنيه."}
+]},
+{t:"العائلة", w:[
+{e:"mother",a:"أم",s:"مَذَر",x:"My mother cooks very well.",xa:"أمي تطبخ جيدًا جدًا."},
+{e:"father",a:"أب",s:"فاذَر",x:"My father works in a bank.",xa:"أبي يعمل في بنك."},
+{e:"brother",a:"أخ",s:"برَذَر",x:"My brother is a doctor.",xa:"أخي طبيب."},
+{e:"sister",a:"أخت",s:"سِستَر",x:"My sister studies English.",xa:"أختي تدرس الإنجليزية."},
+{e:"son",a:"ابن",s:"سَن",x:"Their son is five years old.",xa:"ابنهما عمره خمس سنوات."},
+{e:"daughter",a:"ابنة",s:"دوتَر",x:"Her daughter goes to school.",xa:"ابنتها تذهب إلى المدرسة."},
+{e:"family",a:"عائلة",s:"فامِلي",x:"My family is small.",xa:"عائلتي صغيرة."},
+{e:"parents",a:"الوالدان",s:"بِيرِنتس",x:"My parents live in Cairo.",xa:"والداي يعيشان في القاهرة."},
+{e:"wife",a:"زوجة",s:"وايف",x:"His wife is a teacher.",xa:"زوجته مدرسة."},
+{e:"husband",a:"زوج",s:"هَزبَند",x:"Her husband drives a taxi.",xa:"زوجها يقود تاكسي."},
+{e:"child",a:"طفل",s:"تشايلد",x:"The child is playing outside.",xa:"الطفل يلعب في الخارج."},
+{e:"grandmother",a:"جدة",s:"جراندمَذَر",x:"My grandmother makes good tea.",xa:"جدتي تصنع شايًا جيدًا."}
+]},
+{t:"الألوان", w:[
+{e:"red",a:"أحمر",s:"رِد",x:"I like the red shirt.",xa:"يعجبني القميص الأحمر."},
+{e:"blue",a:"أزرق",s:"بلو",x:"The sky is blue today.",xa:"السماء زرقاء اليوم."},
+{e:"green",a:"أخضر",s:"جرين",x:"The trees are green.",xa:"الأشجار خضراء."},
+{e:"yellow",a:"أصفر",s:"يِلَو",x:"She has a yellow bag.",xa:"لديها حقيبة صفراء."},
+{e:"black",a:"أسود",s:"بلاك",x:"My phone is black.",xa:"تليفوني أسود."},
+{e:"white",a:"أبيض",s:"وايت",x:"He wears a white shirt.",xa:"هو يرتدي قميصًا أبيض."},
+{e:"brown",a:"بني",s:"براون",x:"The door is brown.",xa:"الباب بني."},
+{e:"pink",a:"وردي",s:"بِنك",x:"Her dress is pink.",xa:"فستانها وردي."},
+{e:"orange",a:"برتقالي",s:"أورِنج",x:"The cat is orange.",xa:"القطة برتقالية."},
+{e:"grey",a:"رمادي",s:"جري",x:"The wall is grey.",xa:"الحائط رمادي."}
+]},
+{t:"الطعام والشراب", w:[
+{e:"water",a:"ماء",s:"ووتَر",x:"I drink water every morning.",xa:"أشرب ماء كل صباح."},
+{e:"bread",a:"خبز",s:"برِد",x:"We buy bread every day.",xa:"نشتري خبزًا كل يوم."},
+{e:"milk",a:"لبن",s:"مِلك",x:"The child drinks milk.",xa:"الطفل يشرب اللبن."},
+{e:"tea",a:"شاي",s:"تي",x:"Do you want tea or coffee?",xa:"تريد شايًا أم قهوة؟"},
+{e:"coffee",a:"قهوة",s:"كوفي",x:"I drink coffee in the morning.",xa:"أشرب القهوة في الصباح."},
+{e:"rice",a:"أرز",s:"رايس",x:"We eat rice with chicken.",xa:"نأكل أرزًا مع الدجاج."},
+{e:"chicken",a:"دجاج",s:"تشِكِن",x:"She cooks chicken on Friday.",xa:"هي تطبخ دجاجًا يوم الجمعة."},
+{e:"apple",a:"تفاحة",s:"آبل",x:"This apple is very sweet.",xa:"هذه التفاحة حلوة جدًا."},
+{e:"egg",a:"بيضة",s:"إج",x:"I eat an egg for breakfast.",xa:"آكل بيضة على الفطور."},
+{e:"cheese",a:"جبنة",s:"تشيز",x:"There is cheese in the fridge.",xa:"هناك جبنة في الثلاجة."},
+{e:"sugar",a:"سكر",s:"شوجَر",x:"No sugar, please.",xa:"بدون سكر، من فضلك."},
+{e:"salt",a:"ملح",s:"سولت",x:"The food needs more salt.",xa:"الأكل يحتاج ملحًا أكثر."}
+]},
+{t:"البيت", w:[
+{e:"house",a:"بيت",s:"هاوس",x:"Our house is near the school.",xa:"بيتنا قريب من المدرسة."},
+{e:"room",a:"غرفة",s:"روم",x:"My room is small but clean.",xa:"غرفتي صغيرة لكن نظيفة."},
+{e:"door",a:"باب",s:"دور",x:"Please close the door.",xa:"من فضلك أغلق الباب."},
+{e:"window",a:"نافذة",s:"وِندو",x:"Open the window, please.",xa:"افتح النافذة، من فضلك."},
+{e:"bed",a:"سرير",s:"بِد",x:"The bed is in the bedroom.",xa:"السرير في غرفة النوم."},
+{e:"table",a:"طاولة",s:"تيبِل",x:"The books are on the table.",xa:"الكتب على الطاولة."},
+{e:"chair",a:"كرسي",s:"تشير",x:"Sit on this chair.",xa:"اجلس على هذا الكرسي."},
+{e:"kitchen",a:"مطبخ",s:"كِتشِن",x:"My mother is in the kitchen.",xa:"أمي في المطبخ."},
+{e:"bathroom",a:"حمام",s:"باثروم",x:"The bathroom is next to my room.",xa:"الحمام بجانب غرفتي."},
+{e:"garden",a:"حديقة",s:"جاردِن",x:"We have a small garden.",xa:"لدينا حديقة صغيرة."},
+{e:"key",a:"مفتاح",s:"كي",x:"I lost my house key.",xa:"أضعت مفتاح البيت."},
+{e:"floor",a:"أرضية / طابق",s:"فلور",x:"My flat is on the third floor.",xa:"شقتي في الطابق الثالث."}
+]},
+{t:"الوقت والأيام", w:[
+{e:"day",a:"يوم",s:"دَي",x:"Today is a good day.",xa:"اليوم يوم جيد."},
+{e:"week",a:"أسبوع",s:"ويك",x:"I have two lessons a week.",xa:"لدي درسان في الأسبوع."},
+{e:"month",a:"شهر",s:"مَنث",x:"I pay the rent every month.",xa:"أدفع الإيجار كل شهر."},
+{e:"year",a:"سنة",s:"يير",x:"He lived in Dubai for a year.",xa:"عاش في دبي سنة."},
+{e:"today",a:"اليوم",s:"تودَي",x:"I am busy today.",xa:"أنا مشغول اليوم."},
+{e:"tomorrow",a:"غدًا",s:"تومورو",x:"We will meet tomorrow.",xa:"سنتقابل غدًا."},
+{e:"yesterday",a:"أمس",s:"يِستَردَي",x:"I was sick yesterday.",xa:"كنت مريضًا أمس."},
+{e:"morning",a:"صباح",s:"مورنِنج",x:"I study English in the morning.",xa:"أدرس الإنجليزية في الصباح."},
+{e:"evening",a:"مساء",s:"إيفنِنج",x:"We watch TV in the evening.",xa:"نشاهد التلفاز في المساء."},
+{e:"night",a:"ليل",s:"نايت",x:"I sleep at night.",xa:"أنام في الليل."},
+{e:"hour",a:"ساعة (مدة)",s:"آور",x:"The lesson is one hour.",xa:"الدرس ساعة واحدة."},
+{e:"minute",a:"دقيقة",s:"مِنت",x:"Wait five minutes, please.",xa:"انتظر خمس دقائق، من فضلك."}
+]},
+{t:"الأفعال الأساسية", w:[
+{e:"go",a:"يذهب",s:"جو",x:"I go to work by bus.",xa:"أذهب إلى العمل بالأتوبيس."},
+{e:"come",a:"يأتي",s:"كَم",x:"Come here, please.",xa:"تعال هنا، من فضلك."},
+{e:"eat",a:"يأكل",s:"إيت",x:"We eat lunch at two.",xa:"نأكل الغداء في الثانية."},
+{e:"drink",a:"يشرب",s:"درِنك",x:"He drinks tea every night.",xa:"هو يشرب الشاي كل ليلة."},
+{e:"sleep",a:"ينام",s:"سليب",x:"I sleep early on Sunday.",xa:"أنام مبكرًا يوم الأحد."},
+{e:"work",a:"يعمل",s:"وِرك",x:"My father works in a factory.",xa:"أبي يعمل في مصنع."},
+{e:"study",a:"يدرس",s:"ستَدي",x:"She studies English every day.",xa:"هي تدرس الإنجليزية كل يوم."},
+{e:"play",a:"يلعب",s:"بلاي",x:"The children play football.",xa:"الأطفال يلعبون كرة القدم."},
+{e:"read",a:"يقرأ",s:"ريد",x:"I read a book before bed.",xa:"أقرأ كتابًا قبل النوم."},
+{e:"write",a:"يكتب",s:"رايت",x:"Write your name here.",xa:"اكتب اسمك هنا."},
+{e:"listen",a:"يستمع",s:"لِسِن",x:"Listen to the teacher.",xa:"استمع إلى المدرس."},
+{e:"speak",a:"يتكلم",s:"سبيك",x:"I speak a little English.",xa:"أتكلم الإنجليزية قليلًا."}
+]},
+{t:"الأماكن والتنقل", w:[
+{e:"school",a:"مدرسة",s:"سكول",x:"My school is very near.",xa:"مدرستي قريبة جدًا."},
+{e:"shop",a:"محل",s:"شوب",x:"The shop closes at ten.",xa:"المحل يغلق في العاشرة."},
+{e:"street",a:"شارع",s:"ستريت",x:"I live in a quiet street.",xa:"أسكن في شارع هادئ."},
+{e:"car",a:"سيارة",s:"كار",x:"He washes his car on Friday.",xa:"يغسل سيارته يوم الجمعة."},
+{e:"bus",a:"أتوبيس",s:"بَس",x:"The bus is late today.",xa:"الأتوبيس متأخر اليوم."},
+{e:"city",a:"مدينة",s:"سِتي",x:"Cairo is a big city.",xa:"القاهرة مدينة كبيرة."},
+{e:"market",a:"سوق",s:"ماركِت",x:"We buy fruit from the market.",xa:"نشتري الفاكهة من السوق."},
+{e:"hospital",a:"مستشفى",s:"هوسبِتَل",x:"The hospital is in the city centre.",xa:"المستشفى في وسط المدينة."},
+{e:"bank",a:"بنك",s:"بانك",x:"I go to the bank at nine.",xa:"أذهب إلى البنك في التاسعة."},
+{e:"park",a:"حديقة عامة",s:"بارك",x:"The children play in the park.",xa:"الأطفال يلعبون في الحديقة."},
+{e:"home",a:"منزل",s:"هوم",x:"I am at home now.",xa:"أنا في المنزل الآن."},
+{e:"road",a:"طريق",s:"رود",x:"The road is very long.",xa:"الطريق طويل جدًا."}
+]},
+{t:"الصفات", w:[
+{e:"big",a:"كبير",s:"بِج",x:"They live in a big house.",xa:"يعيشون في بيت كبير."},
+{e:"small",a:"صغير",s:"سمول",x:"My room is small.",xa:"غرفتي صغيرة."},
+{e:"tall",a:"طويل (القامة)",s:"تال",x:"My brother is very tall.",xa:"أخي طويل جدًا."},
+{e:"short",a:"قصير",s:"شورت",x:"This is a short lesson.",xa:"هذا درس قصير."},
+{e:"good",a:"جيد",s:"جود",x:"She is a good teacher.",xa:"هي مدرسة جيدة."},
+{e:"bad",a:"سيئ",s:"باد",x:"The weather is bad today.",xa:"الطقس سيئ اليوم."},
+{e:"new",a:"جديد",s:"نيو",x:"I bought a new phone.",xa:"اشتريت تليفونًا جديدًا."},
+{e:"old",a:"قديم",s:"أولد",x:"This is an old book.",xa:"هذا كتاب قديم."},
+{e:"hot",a:"ساخن",s:"هوت",x:"The tea is very hot.",xa:"الشاي ساخن جدًا."},
+{e:"cold",a:"بارد",s:"كولد",x:"The water is cold.",xa:"الماء بارد."},
+{e:"easy",a:"سهل",s:"إيزي",x:"The first lesson is easy.",xa:"الدرس الأول سهل."},
+{e:"difficult",a:"صعب",s:"دِفِكَلت",x:"Grammar is difficult for me.",xa:"القواعد صعبة عليّ."}
+]},
+{t:"الجسم والصحة", w:[
+{e:"head",a:"رأس",s:"هِد",x:"My head hurts a little.",xa:"رأسي يؤلمني قليلًا."},
+{e:"hand",a:"يد",s:"هاند",x:"Wash your hands before you eat.",xa:"اغسل يديك قبل أن تأكل."},
+{e:"eye",a:"عين",s:"آي",x:"Her eyes are green.",xa:"عيناها خضراوان."},
+{e:"ear",a:"أذن",s:"إير",x:"My left ear hurts.",xa:"أذني اليسرى تؤلمني."},
+{e:"nose",a:"أنف",s:"نوز",x:"The boy has a small nose.",xa:"الولد أنفه صغير."},
+{e:"mouth",a:"فم",s:"ماوث",x:"Open your mouth, please.",xa:"افتح فمك، من فضلك."},
+{e:"tooth",a:"سن",s:"توث",x:"My tooth hurts a lot.",xa:"سني تؤلمني كثيرًا."},
+{e:"hair",a:"شعر",s:"هير",x:"She has long black hair.",xa:"لديها شعر أسود طويل."},
+{e:"body",a:"جسم",s:"بودي",x:"Exercise is good for the body.",xa:"الرياضة مفيدة للجسم."},
+{e:"doctor",a:"طبيب",s:"دُكتَر",x:"I will see the doctor tomorrow.",xa:"سأرى الطبيب غدًا."},
+{e:"sick",a:"مريض",s:"سِك",x:"My son is sick today.",xa:"ابني مريض اليوم."},
+{e:"medicine",a:"دواء",s:"مِدِسِن",x:"Take the medicine after food.",xa:"خذ الدواء بعد الأكل."}
+]},
+{t:"المشاعر والرغبات", w:[
+{e:"happy",a:"سعيد",s:"هابي",x:"I am happy to see you.",xa:"أنا سعيد برؤيتك."},
+{e:"sad",a:"حزين",s:"ساد",x:"She looks sad today.",xa:"تبدو حزينة اليوم."},
+{e:"tired",a:"متعب",s:"تايرد",x:"I am tired after work.",xa:"أنا متعب بعد العمل."},
+{e:"hungry",a:"جائع",s:"هَنجري",x:"The children are hungry.",xa:"الأطفال جائعون."},
+{e:"thirsty",a:"عطشان",s:"ثِرستي",x:"I am thirsty, give me water.",xa:"أنا عطشان، أعطني ماء."},
+{e:"angry",a:"غاضب",s:"أنجري",x:"My boss is angry with me.",xa:"مديري غاضب مني."},
+{e:"afraid",a:"خائف",s:"أفرِيد",x:"The child is afraid of dogs.",xa:"الطفل خائف من الكلاب."},
+{e:"love",a:"يحب (حب شديد)",s:"لَف",x:"I love my family.",xa:"أحب عائلتي."},
+{e:"like",a:"يعجبه",s:"لايك",x:"I like this song.",xa:"تعجبني هذه الأغنية."},
+{e:"want",a:"يريد",s:"وونت",x:"I want to learn English.",xa:"أريد أن أتعلم الإنجليزية."}
+]}
+],
+/* ============ الكلمات: A2 ============ */
+A2:[
+{t:"العمل والوظيفة", w:[
+{e:"job",a:"وظيفة",s:"جوب",x:"He found a new job in a bank.",xa:"وجد وظيفة جديدة في بنك."},
+{e:"salary",a:"راتب",s:"سالَري",x:"My salary is paid every month.",xa:"راتبي يُدفع كل شهر."},
+{e:"meeting",a:"اجتماع",s:"ميتِنج",x:"The meeting starts at ten.",xa:"الاجتماع يبدأ في العاشرة."},
+{e:"manager",a:"مدير",s:"مانِجَر",x:"My manager is very fair.",xa:"مديري عادل جدًا."},
+{e:"customer",a:"عميل",s:"كَستَمَر",x:"The customer wants a receipt.",xa:"العميل يريد إيصالًا."},
+{e:"interview",a:"مقابلة عمل",s:"إنتَرفيو",x:"I have an interview on Sunday.",xa:"لدي مقابلة يوم الأحد."},
+{e:"experience",a:"خبرة",s:"إكسپيريِنس",x:"She has five years of experience.",xa:"لديها خمس سنوات خبرة."},
+{e:"company",a:"شركة",s:"كَمبَني",x:"He works for a big company.",xa:"يعمل في شركة كبيرة."},
+{e:"colleague",a:"زميل عمل",s:"كولييج",x:"My colleague helps me a lot.",xa:"زميلي يساعدني كثيرًا."},
+{e:"apply",a:"يتقدم (لوظيفة)",s:"أپلاي",x:"I want to apply for this job.",xa:"أريد التقدم لهذه الوظيفة."}
+]},
+{t:"السفر", w:[
+{e:"airport",a:"مطار",s:"إيربورت",x:"The airport is far from here.",xa:"المطار بعيد من هنا."},
+{e:"ticket",a:"تذكرة",s:"تِكِت",x:"I booked a ticket to Dubai.",xa:"حجزت تذكرة إلى دبي."},
+{e:"luggage",a:"أمتعة",s:"لَجِج",x:"My luggage is very heavy.",xa:"أمتعتي ثقيلة جدًا."},
+{e:"passport",a:"جواز سفر",s:"پاسبورت",x:"Don't forget your passport.",xa:"لا تنسَ جواز سفرك."},
+{e:"hotel",a:"فندق",s:"هوتِل",x:"We stayed in a small hotel.",xa:"أقمنا في فندق صغير."},
+{e:"flight",a:"رحلة جوية",s:"فلايت",x:"My flight leaves at six.",xa:"رحلتي تنطلق في السادسة."},
+{e:"trip",a:"رحلة",s:"ترِب",x:"The trip was three days long.",xa:"كانت الرحلة ثلاثة أيام."},
+{e:"arrive",a:"يصل",s:"أرايف",x:"We arrive in Cairo at noon.",xa:"نصل إلى القاهرة عند الظهر."},
+{e:"book",a:"يحجز",s:"بوك",x:"I need to book a room tonight.",xa:"أحتاج أن أحجز غرفة الليلة."},
+{e:"abroad",a:"بالخارج",s:"أبرود",x:"He studied abroad for two years.",xa:"درس بالخارج سنتين."}
+]},
+{t:"التسوق", w:[
+{e:"price",a:"سعر",s:"پرايس",x:"What is the price of this bag?",xa:"ما سعر هذه الحقيبة؟"},
+{e:"cheap",a:"رخيص",s:"تشيب",x:"This shop is cheap.",xa:"هذا المحل رخيص."},
+{e:"expensive",a:"غالي",s:"إكسپِنسِف",x:"That phone is too expensive.",xa:"ذلك التليفون غالٍ جدًا."},
+{e:"discount",a:"خصم",s:"دِسكَونت",x:"They give a ten per cent discount.",xa:"يعطون خصمًا عشرة بالمئة."},
+{e:"receipt",a:"إيصال",s:"رِسيت",x:"Keep the receipt, please.",xa:"احتفظ بالإيصال، من فضلك."},
+{e:"size",a:"مقاس",s:"سايز",x:"Do you have a bigger size?",xa:"هل عندك مقاس أكبر؟"},
+{e:"buy",a:"يشتري",s:"باي",x:"I want to buy two kilos.",xa:"أريد أن أشتري كيلوين."},
+{e:"sell",a:"يبيع",s:"سِل",x:"They sell fresh bread here.",xa:"يبيعون خبزًا طازجًا هنا."},
+{e:"cash",a:"نقدًا",s:"كاش",x:"Can I pay in cash?",xa:"هل أستطيع الدفع نقدًا؟"},
+{e:"change",a:"الباقي / الفكة",s:"تشينج",x:"Here is your change, sir.",xa:"هذا باقيك، يا سيدي."}
+]},
+{t:"التعليم والدراسة", w:[
+{e:"exam",a:"امتحان",s:"إجزام",x:"The exam is next Monday.",xa:"الامتحان يوم الاثنين القادم."},
+{e:"subject",a:"مادة دراسية",s:"سَبدجِكت",x:"Maths is my favourite subject.",xa:"الرياضيات مادتي المفضلة."},
+{e:"homework",a:"واجب",s:"هومورك",x:"I finished my homework early.",xa:"أنهيت واجبي مبكرًا."},
+{e:"teacher",a:"مدرس",s:"تيتشَر",x:"Our teacher explains very clearly.",xa:"مدرسنا يشرح بوضوح شديد."},
+{e:"university",a:"جامعة",s:"يونِڤِرسِتي",x:"He studies at Cairo University.",xa:"يدرس في جامعة القاهرة."},
+{e:"degree",a:"شهادة جامعية",s:"دِجري",x:"She has a degree in English.",xa:"لديها شهادة في اللغة الإنجليزية."},
+{e:"learn",a:"يتعلم",s:"لِرن",x:"I learn ten new words a day.",xa:"أتعلم عشر كلمات جديدة يوميًا."},
+{e:"practice",a:"يتمرن / تدريب",s:"پراكتِس",x:"You need more practice.",xa:"تحتاج تدريبًا أكثر."},
+{e:"answer",a:"إجابة / يجيب",s:"أنسَر",x:"Write the answer in English.",xa:"اكتب الإجابة بالإنجليزية."},
+{e:"mistake",a:"خطأ",s:"مِستيك",x:"Everyone makes mistakes.",xa:"كل الناس تخطئ."}
+]},
+{t:"الصحة والحياة", w:[
+{e:"health",a:"صحة",s:"هِلث",x:"Health is more important than money.",xa:"الصحة أهم من المال."},
+{e:"pain",a:"ألم",s:"بين",x:"I feel a pain in my back.",xa:"أشعر بألم في ظهري."},
+{e:"healthy",a:"صحي",s:"هِلثي",x:"She eats healthy food.",xa:"هي تأكل طعامًا صحيًا."},
+{e:"exercise",a:"تمرين رياضي",s:"إكسَرسايز",x:"I do exercise three times a week.",xa:"أتمرن ثلاث مرات في الأسبوع."},
+{e:"rest",a:"يستريح / راحة",s:"رِست",x:"You should rest after work.",xa:"يجب أن تستريح بعد العمل."},
+{e:"hurt",a:"يؤلم",s:"هِرت",x:"My knee hurts when I run.",xa:"ركبتي تؤلمني عندما أجري."},
+{e:"breathe",a:"يتنفس",s:"بريذ",x:"Breathe slowly and relax.",xa:"تنفس ببطء واسترخِ."},
+{e:"weight",a:"وزن",s:"وايت",x:"He wants to lose weight.",xa:"هو يريد أن ينقص وزنه."},
+{e:"diet",a:"نظام غذائي",s:"دايت",x:"A good diet gives you energy.",xa:"النظام الغذائي الجيد يمنحك طاقة."},
+{e:"stress",a:"توتر",s:"سترِس",x:"Too much stress is bad for you.",xa:"التوتر الكثير سيئ لك."}
+]},
+{t:"التكنولوجيا", w:[
+{e:"internet",a:"إنترنت",s:"إنتَرنِت",x:"The internet is slow today.",xa:"الإنترنت بطيء اليوم."},
+{e:"message",a:"رسالة",s:"مِسِج",x:"Send me a message tonight.",xa:"أرسل لي رسالة الليلة."},
+{e:"website",a:"موقع إلكتروني",s:"ويبسايت",x:"This website helps you learn.",xa:"هذا الموقع يساعدك على التعلم."},
+{e:"screen",a:"شاشة",s:"سكرين",x:"Don't look at the screen too long.",xa:"لا تنظر إلى الشاشة طويلًا."},
+{e:"download",a:"يحمّل (ملف)",s:"داونلود",x:"You can download the app free.",xa:"تستطيع تحميل التطبيق مجانًا."},
+{e:"password",a:"كلمة المرور",s:"پاسوورد",x:"I forgot my password.",xa:"نسيت كلمة المرور."},
+{e:"battery",a:"بطارية",s:"باتَري",x:"My phone battery is empty.",xa:"بطارية تليفوني فارغة."},
+{e:"phone",a:"تليفون",s:"فون",x:"My phone is on the table.",xa:"تليفوني على الطاولة."},
+{e:"file",a:"ملف",s:"فايل",x:"Save the file before you close it.",xa:"احفظ الملف قبل أن تغلقه."},
+{e:"search",a:"يبحث",s:"سِرش",x:"Search for the word online.",xa:"ابحث عن الكلمة على الإنترنت."}
+]},
+{t:"المشاعر المتقدمة", w:[
+{e:"worried",a:"قلق",s:"وُريد",x:"I am worried about the exam.",xa:"أنا قلق بشأن الامتحان."},
+{e:"excited",a:"متحمس",s:"إكسايتِد",x:"She is excited about the trip.",xa:"هي متحمسة للرحلة."},
+{e:"bored",a:"ملول",s:"بورد",x:"The children are bored at home.",xa:"الأطفال ملولون في البيت."},
+{e:"proud",a:"فخور",s:"پراود",x:"I am proud of my work.",xa:"أنا فخور بعملي."},
+{e:"nervous",a:"متوتر",s:"نِرڤَس",x:"He was nervous before the interview.",xa:"كان متوترًا قبل المقابلة."},
+{e:"calm",a:"هادئ",s:"كالم",x:"Try to stay calm.",xa:"حاول أن تبقى هادئًا."},
+{e:"surprised",a:"متفاجئ",s:"سَرپرايزد",x:"I was surprised by the news.",xa:"تفاجأت بالخبر."},
+{e:"lonely",a:"وحيد",s:"لونلي",x:"He feels lonely in the big city.",xa:"يشعر بالوحدة في المدينة الكبيرة."}
+]},
+{t:"الطقس والطبيعة", w:[
+{e:"weather",a:"طقس",s:"وِذَر",x:"The weather is nice today.",xa:"الطقس جميل اليوم."},
+{e:"rain",a:"مطر / تمطر",s:"رين",x:"It will rain tomorrow.",xa:"ستمطر غدًا."},
+{e:"sun",a:"شمس",s:"سَن",x:"The sun is very strong at noon.",xa:"الشمس قوية جدًا عند الظهر."},
+{e:"wind",a:"ريح",s:"وِند",x:"There is a cold wind tonight.",xa:"هناك ريح باردة الليلة."},
+{e:"cloud",a:"سحابة",s:"كلاود",x:"There are white clouds in the sky.",xa:"هناك سحاب أبيض في السماء."},
+{e:"warm",a:"دافئ",s:"وورم",x:"The water is warm.",xa:"الماء دافئ."},
+{e:"season",a:"فصل (من السنة)",s:"سيزِن",x:"Summer is my favourite season.",xa:"الصيف فصلي المفضل."},
+{e:"storm",a:"عاصفة",s:"ستورم",x:"A big storm is coming.",xa:"عاصفة كبيرة قادمة."}
+]},
+{t:"أفعال شائعة", w:[
+{e:"decide",a:"يقرر",s:"دِسايد",x:"I decided to study every day.",xa:"قررت أن أدرس كل يوم."},
+{e:"explain",a:"يشرح",s:"إكسپلين",x:"Can you explain this word?",xa:"هل يمكنك شرح هذه الكلمة؟"},
+{e:"improve",a:"يحسّن",s:"إمپروڤ",x:"Reading improves your English.",xa:"القراءة تحسن إنجليزيتك."},
+{e:"prepare",a:"يحضّر",s:"پرِپير",x:"I prepare my lessons at night.",xa:"أحضّر دروسي في الليل."},
+{e:"avoid",a:"يتجنب",s:"أڤويد",x:"Avoid translating every word.",xa:"تجنب ترجمة كل كلمة."},
+{e:"allow",a:"يسمح",s:"ألاو",x:"They don't allow phones in class.",xa:"لا يسمحون بالتليفونات في الفصل."},
+{e:"promise",a:"يوعد / وعد",s:"پرومِس",x:"I promise to help you.",xa:"أوعدك أن أساعدك."},
+{e:"suggest",a:"يقترح",s:"سَجِست",x:"I suggest this book for you.",xa:"أقترح عليك هذا الكتاب."}
+]}
+]
+};
+
+/* ============ الحروف والنطق ============ */
+const LETTERS=[
+{l:"A a",n:"إيه",s:"/æ/",ex:"apple",exAr:"تفاحة",tip:"صوت قصير مفتوح، بين الفتحة والكسرة"},
+{l:"B b",n:"بي",s:"/b/",ex:"book",exAr:"كتاب",tip:"زي الباء العربية"},
+{l:"C c",n:"سي",s:"/k/ أو /s/",ex:"cat / city",exAr:"قطة / مدينة",tip:"قبل a,o,u تنطق «ك» وقبل e,i,y تنطق «س»"},
+{l:"D d",n:"دي",s:"/d/",ex:"door",exAr:"باب",tip:"زي الدال"},
+{l:"E e",n:"إي",s:"/e/",ex:"egg",exAr:"بيضة",tip:"صوت قصير بين الكسرة والفتحة"},
+{l:"F f",n:"إف",s:"/f/",ex:"fish",exAr:"سمكة",tip:"زي الفاء"},
+{l:"G g",n:"جي",s:"/g/ أو /dʒ/",ex:"go / page",exAr:"يذهب / صفحة",tip:"«ج» مصرية قبل a,o,u و«ج» شامية قبل e,i,y"},
+{l:"H h",n:"إتش",s:"/h/",ex:"house",exAr:"بيت",tip:"زي الهاء، تُنطق من الصدر"},
+{l:"I i",n:"آي",s:"/ɪ/",ex:"sit",exAr:"يجلس",tip:"كسرة قصيرة"},
+{l:"J j",n:"جيه",s:"/dʒ/",ex:"job",exAr:"وظيفة",tip:"زي «ج» الشامية"},
+{l:"K k",n:"كيه",s:"/k/",ex:"key",exAr:"مفتاح",tip:"زي الكاف، وتُهمل في kn"},
+{l:"L l",n:"إل",s:"/l/",ex:"light",exAr:"ضوء",tip:"زي اللام"},
+{l:"M m",n:"إم",s:"/m/",ex:"man",exAr:"رجل",tip:"زي الميم"},
+{l:"N n",n:"إن",s:"/n/",ex:"name",exAr:"اسم",tip:"زي النون"},
+{l:"O o",n:"أو",s:"/ɒ/",ex:"dog",exAr:"كلب",tip:"ضمة قصيرة مفتوحة"},
+{l:"P p",n:"بي (مهموسة)",s:"/p/",ex:"pen",exAr:"قلم",tip:"زي الباء لكن بدون صوت من الحبال الصوتية"},
+{l:"Q q",n:"كيو",s:"/kw/",ex:"queen",exAr:"ملكة",tip:"دائمًا تقريبًا qu = «كو»"},
+{l:"R r",n:"آر",s:"/r/",ex:"red",exAr:"أحمر",tip:"زي الراء لكن اللسان لا يلمس سقف الحلق"},
+{l:"S s",n:"إس",s:"/s/ أو /z/",ex:"sun / is",exAr:"شمس / يكون",tip:"«س» غالبًا، و«ز» بين حرفين متحركين"},
+{l:"T t",n:"تي",s:"/t/",ex:"tea",exAr:"شاي",tip:"زي التاء"},
+{l:"U u",n:"يو",s:"/ʌ/",ex:"cup",exAr:"كوب",tip:"صوت بين الفتحة والضمة"},
+{l:"V v",n:"ڤي",s:"/v/",ex:"very",exAr:"جدًا",tip:"زي الفاء لكن مع اهتزاز الشفة"},
+{l:"W w",n:"دَبِليو",s:"/w/",ex:"water",exAr:"ماء",tip:"زي «و» سريعة"},
+{l:"X x",n:"إكس",s:"/ks/",ex:"box",exAr:"صندوق",tip:"«كس»"},
+{l:"Y y",n:"واي",s:"/j/ أو /i/",ex:"yes / happy",exAr:"نعم / سعيد",tip:"«ي» في الأول، و«إي» في الآخر"},
+{l:"Z z",n:"زد",s:"/z/",ex:"zoo",exAr:"حديقة حيوان",tip:"زي الزاي"}
+];
+
+const RULES=[
+{t:"الحروف المتحركة الخمسة (Vowels)",b:"كل كلمة إنجليزية تقريبًا فيها حرف متحرك واحد على الأقل: a, e, i, o, u. باقي الحروف ساكنة (Consonants). كل مقطع في الكلمة لازم يكون فيه صوت متحرك.",ex:[{en:"c a t",ar:"كلمة cat فيها حرف متحرك واحد a"},{en:"b a n a n a",ar:"فيها ثلاثة مقاطع: ba-na-na"}]},
+{t:"المتحرك القصير (Short vowels)",b:"لو الحرف المتحرك بين ساكنين ومافيش حرف e في آخر الكلمة، ننطقه قصير: a=/æ/ زي cat، e=/e/ زي bed، i=/ɪ/ زي sit، o=/ɒ/ زي dog، u=/ʌ/ زي cup.",ex:[{en:"cat, bed, sit, dog, cup",ar:"كلها أصوات قصيرة"}]},
+{t:"السحر: e في آخر الكلمة (Magic e)",b:"لو أضفت e في آخر كلمة، الحرف المتحرك الأول ينطق باسمه (طويل) والـ e نفسها ما تنطقش: cap → cape، bit → bite، hop → hope.",ex:[{en:"cap → cape",ar:"طاقية → عباءة (الـ a بقت «إيه»)"},{en:"not → note",ar:"ليس → ملاحظة (الـ o بقت «أو»)"}]},
+{t:"المتحرك الطويل (Long vowels)",b:"الحرف المتحرك ينطق باسمه في حالتين: مع Magic e، أو لما ييجي حرفين متحركين مع بعض: ai/ay = «إيه» (rain)، ee/ea = «إي» (see, tea)، oa/ow = «أو» (boat)، ie/igh = «آي» (time, night).",ex:[{en:"rain, see, boat, night",ar:"مطر، يرى، قارب، ليل"}]},
+{t:"حرفين ساكنين = صوت واحد (Digraphs)",b:"sh = «ش»، ch = «تش»، th = «ث» أو «ذ»، ph = «ف»، wh = «و»، ng = «نج» من الأنف، ck = «ك».",ex:[{en:"ship, chair, three, phone, what, sing, back",ar:"سفينة، كرسي، ثلاثة، تليفون، ماذا، يغني، ظهر"}]},
+{t:"الالتصاق الساكن (Blends)",b:"لما ييجي ساكنين ورا بعض وكل واحد يتنطق: bl, br, cl, cr, dr, fl, fr, gl, gr, pl, pr, sl, sm, sn, sp, st, sw, tr, tw.",ex:[{en:"black, bread, clock, drink, flower, street, swim",ar:"أسود، خبز، ساعة، يشرب، زهرة، شارع، يعوم"}]},
+{t:"حروف ما تنطقش (Silent letters)",b:"في كلمات كتير حرف مكتوب وما ينطقش: kn (know)، wr (write)، mb (lamb)، h في hour، b في doubt، l في walk.",ex:[{en:"know, write, lamb, hour, walk",ar:"يعرف، يكتب، خروف، ساعة، يمشي"}]},
+{t:"قاعدة c و g",b:"c تنطق «س» قبل e, i, y (city, ice, cycle)، وتنطق «ك» في باقي الحالات (cat, cut, come). ونفس الحكاية مع g: «ج» قبل e,i,y (page, giant) و«ج» مصرية في باقي الحالات (go, bag).",ex:[{en:"city / cat",ar:"مدينة / قطة"},{en:"page / go",ar:"صفحة / يذهب"}]},
+{t:"ar, er, ir, or, ur (R-controlled)",b:"لو حرف متحرك جه قبل r، الصوت يتغير: ar = «آر» (car)، er/ir/ur = «إر» (her, girl, turn)، or = «أور» (door).",ex:[{en:"car, her, girl, turn, door",ar:"سيارة، هي، بنت، يدور، باب"}]},
+{t:"المقاطع والتشديد (Syllables & Stress)",b:"الكلمة الطويلة تتقسم مقاطع: com-pu-ter. مقطع واحد منها ينطق أقوى وأعلى = التشديد. في الأسماء والصفات اللي لها مقطعين غالبًا التشديد على الأول: TA-ble، DOC-tor.",ex:[{en:"TEA-cher, com-PU-ter, BEAU-ti-ful",ar:"الحرف الكبير هو المقطع المشدد"}]},
+{t:"الحروف اللي بتتشابه على العربي",b:"p ≠ b (pen ≠ ben)، v ≠ f (van ≠ fan)، th ≠ s (think ≠ sink)، ومفيش «پ» و«ڤ» في العربي القياسي، فانطقها بضم الشفة أو بلمس الأسنان.",ex:[{en:"pen / ben · van / fan · think / sink",ar:"درب ودنك على الفرق من أول يوم"}]},
+{t:"القراءة الصحيحة للكلمة الجديدة",b:"1) قسّم الكلمة مقاطع. 2) حدد الحرف المتحرك في كل مقطع: قصير ولا طويل؟ 3) شوف لو فيه digraph أو silent letter. 4) اسمعها من التطبيق (زرار 🔊) وكررها بصوت عالي 3 مرات.",ex:[{en:"in-for-ma-tion",ar:"مثال: معلومات — أربعة مقاطع"}]}
+];
+
+/* ============ القواعد ============ */
+const GRAMMAR=[
+{id:"g1",lv:"A1",t:"الضمائر وفعل to be",sub:"I am / you are / he is",intro:"أول حاجة في أي لغة: تعرف تعرّف نفسك وتقول «أنا...» و«هو...». في الإنجليزي الجملة لازم يكون فيها فعل، ولو مفيش فعل حقيقي نستخدم am / is / are.",rules:[
+{p:"I am — You are — He / She / It is",e:"الضمير I دايمًا معاه am. he/she/it معاها is. you/we/they معاها are."},
+{p:"النفي: add not",e:"I am not · you are not (aren't) · he is not (isn't)"},
+{p:"السؤال: قلب الفعل",e:"Are you a student? — Is she a doctor? (نقلب is/are قبل الضمير)"},
+{p:"الاختصارات",e:"I'm · you're · he's · she's · it's · we're · they're · isn't · aren't"}],
+ex:[{en:"I am from Egypt.",ar:"أنا من مصر."},{en:"She is a teacher.",ar:"هي مدرسة."},{en:"They are not at home.",ar:"هم ليسوا في البيت."},{en:"Are you ready?",ar:"هل أنت مستعد؟"}],
+mis:["❌ I from Egypt. → ✅ I <b>am</b> from Egypt. (الجملة لازم فيها فعل)","❌ He are a doctor. → ✅ He <b>is</b> a doctor."],
+tip:"لو الضمير مفرد غايب (he/she/it) فكر فيها «هي = is» عشان ما تخلطش.",
+q:[{q:"___ a student at Cairo University.",o:["I am","I is","I are","I be"],a:0},{q:"اختر الصحيح: هي طبيبة.",o:["She is a doctor.","She are a doctor.","She a doctor.","She am doctor."],a:0}]},
+
+{id:"g2",lv:"A1",t:"a / an / the",sub:"أدوات التعريف والتنكير",intro:"في العربي بنقول «كتاب» أو «الكتاب». في الإنجليزي نفس الفكرة بس بأدوات: a / an للشيء غير المحدد، و the للشيء المعروف.",rules:[
+{p:"a + كلمة تبدأ بصوت ساكن",e:"a book, a car, a teacher"},
+{p:"an + كلمة تبدأ بصوت متحرك (a,e,i,o,u)",e:"an apple, an egg, an hour (لأن hour تبدأ بصوت «آ»)"},
+{p:"the = الشيء المعروف أو الوحيد",e:"the sun, the book on the table, the teacher (مدرسنا)"},
+{p:"بدون أداة للجمع وللمعنى العام",e:"I like books. (أحب الكتب عمومًا)"}],
+ex:[{en:"I have a car and an umbrella.",ar:"عندي سيارة وشمسية."},{en:"The car outside is mine.",ar:"السيارة اللي بره بتاعتي."},{en:"She is a nurse.",ar:"هي ممرضة."},{en:"Open the door, please.",ar:"افتح الباب، من فضلك."}],
+mis:["❌ I am engineer. → ✅ I am <b>an</b> engineer.","❌ an university → ✅ <b>a</b> university (تنطق «يونيفرسيتي» فالصوت ساكن)"],
+tip:"الأداة تتبع الصوت مش الحرف: an hour / a university / an MP3.",
+q:[{q:"I need ___ umbrella.",o:["a","an","the","—"],a:1},{q:"___ sun rises in the east.",o:["A","An","The","—"],a:2}]},
+
+{id:"g3",lv:"A1",t:"الجمع",sub:"كتاب → كتب · Plural",intro:"عشان تعمل جمع في الإنجليزي، غالبًا تضيف s. بس فيه شوية قواعد صغيرة بتفرق في الكتابة والنطق.",rules:[
+{p:"+ s",e:"book → books · car → cars · day → days"},
+{p:"+ es بعد s, sh, ch, x, o",e:"bus → buses · watch → watches · box → boxes · potato → potatoes"},
+{p:"ساكن + y → ies",e:"city → cities · baby → babies (لكن boy → boys لأن قبلها متحرك)"},
+{p:"f / fe → ves",e:"knife → knives · shelf → shelves"},
+{p:"جمع شاذ",e:"man → men · woman → women · child → children · foot → feet · person → people · tooth → teeth"}],
+ex:[{en:"There are three children in the garden.",ar:"هناك ثلاثة أطفال في الحديقة."},{en:"I have two watches.",ar:"عندي ساعتان."},{en:"The cities are very big.",ar:"المدن كبيرة جدًا."}],
+mis:["❌ two childs → ✅ two <b>children</b>","❌ three citys → ✅ three <b>cities</b>"],
+tip:"الأسماء غير المعدودة (water, rice, money, information) مالهاش جمع: water مش waters.",
+q:[{q:"جمع كلمة child:",o:["childs","childes","children","childrens"],a:2},{q:"جمع كلمة box:",o:["boxs","boxes","boxies","boxen"],a:1}]},
+
+{id:"g4",lv:"A1",t:"this / that / these / those",sub:"ده، داك، دول · والملكية my / your / his",intro:"عشان تشاور على حاجة قريبة أو بعيدة، وتقول إنها بتاعتك أو بتاعة حد.",rules:[
+{p:"this = ده (قريب مفرد) · these = دول (قريب جمع)",e:"This is my phone. · These are my books."},
+{p:"that = داك (بعيد مفرد) · those = دول (بعيد جمع)",e:"That is his car. · Those are their bags."},
+{p:"صفات الملكية",e:"my · your · his · her · its · our · their + الاسم (my book)"},
+{p:"ضمائر الملكية",e:"mine · yours · his · hers · ours · theirs (بدون اسم بعدها)"}],
+ex:[{en:"This is my sister, and that is her friend.",ar:"دي أختي، وداك صديقها."},{en:"These books are mine.",ar:"الكتب دي بتاعتي."},{en:"Is this your bag?",ar:"هل دي حقيبتك؟"}],
+mis:["❌ This books are new. → ✅ <b>These</b> books are new.","❌ The book is my. → ✅ The book is <b>mine</b>."],
+tip:"this/these للمكان القريب أو الوقت الحالي، that/those للبعيد أو اللي فات.",
+q:[{q:"___ shoes are very nice. (بتشاور على حاجات بعيدة)",o:["This","That","These","Those"],a:3},{q:"The blue pen is ___.",o:["my","me","mine","I"],a:2}]},
+
+{id:"g5",lv:"A1",t:"المضارع البسيط",sub:"الحاجات اللي بتعملها كل يوم · Present Simple",intro:"المضارع البسيط للروتين والعادات والحقائق. الفعل يفضل زي ما هو، إلا مع he/she/it بنزود حرف s في آخر الفعل.",rules:[
+{p:"I / you / we / they + فعل أساسي",e:"I work · they play · we study"},
+{p:"he / she / it + فعل + s",e:"he works · she plays · it rains"},
+{p:"النفي: don't / doesn't + الفعل الأصلي",e:"I don't work. · She doesn't work. (مش works)"},
+{p:"السؤال: Do / Does + الفاعل + الفعل",e:"Do you work here? · Does he work here?"},
+{p:"ظروف التكرار",e:"always · usually · often · sometimes · never — بتيجي قبل الفعل الأساسي"}],
+ex:[{en:"I study English every day.",ar:"أدرس الإنجليزية كل يوم."},{en:"She works in a hospital.",ar:"هي تعمل في مستشفى."},{en:"He doesn't like coffee.",ar:"هو لا يحب القهوة."},{en:"Do they live in Cairo?",ar:"هل يعيشون في القاهرة؟"}],
+mis:["❌ She don't work. → ✅ She <b>doesn't</b> work.","❌ Does he works? → ✅ Does he <b>work</b>? (الـ s راحت مع does)"],
+tip:"قاعدة سهلة: s واحدة بس في الجملة — يا في does يا في الفعل، مش الاتنين.",
+q:[{q:"He ___ to work by bus.",o:["go","goes","going","is go"],a:1},{q:"___ she speak English?",o:["Do","Does","Is","Are"],a:1}]},
+
+{id:"g6",lv:"A1",t:"المضارع المستمر",sub:"دلوقتي · am / is / are + ing",intro:"لما نتكلم عن حاجة بتحصل دلوقتي أو قريب جدًا. الفرق عن المضارع البسيط: البسيط روتين، المستمر «دلوقتي».",rules:[
+{p:"am / is / are + فعل + ing",e:"I am studying. · She is cooking. · They are playing."},
+{p:"النفي: not بعد am/is/are",e:"He is not working. (isn't working)"},
+{p:"السؤال: قلب am/is/are",e:"Are you listening?"},
+{p:"كلمات دالة",e:"now · right now · at the moment · today · this week"}],
+ex:[{en:"I am learning English now.",ar:"أتعلم الإنجليزية الآن."},{en:"She is not sleeping, she is reading.",ar:"هي لا تنام، هي تقرأ."},{en:"What are you doing?",ar:"ماذا تفعل؟"}],
+mis:["❌ I studying now. → ✅ I <b>am</b> studying now.","❌ He is work. → ✅ He is <b>working</b>."],
+tip:"أفعال الحالة (like, want, know, need, understand) ما بتاخدش ing عادةً: I want, مش I am wanting.",
+q:[{q:"Listen! The baby ___.",o:["cries","cry","is crying","crying"],a:2},{q:"They ___ TV at the moment.",o:["watch","are watching","watches","is watching"],a:1}]},
+
+{id:"g7",lv:"A1",t:"have / has",sub:"عندي… · و have got",intro:"عشان تقول إنك مالك لحاجة أو عندك حاجة (ملكية) أو صفة/مرض.",rules:[
+{p:"I / you / we / they have",e:"I have a car. · They have two children."},
+{p:"he / she / it has",e:"She has a new phone."},
+{p:"النفي والسؤال بـ do/does",e:"I don't have time. · Does she have a car?"},
+{p:"have got (بريطاني، عامي)",e:"I've got a car. · She hasn't got time. · Have you got a pen?"}],
+ex:[{en:"I have two brothers.",ar:"عندي أخوان."},{en:"He has a headache.",ar:"عنده صداع."},{en:"Do you have a minute?",ar:"عندك دقيقة؟"}],
+mis:["❌ He have a car. → ✅ He <b>has</b> a car.","❌ I no have money. → ✅ I <b>don't have</b> money."],
+tip:"في الإنجليزي مفيش «عندي» كفعل مستقل: بنستخدم have زي «أملك».",
+q:[{q:"She ___ a beautiful garden.",o:["have","has","is","are"],a:1},{q:"___ you have a pen?",o:["Do","Does","Are","Have"],a:0}]},
+
+{id:"g8",lv:"A1",t:"can / can't",sub:"أقدر / ممكن",intro:"للقدرة والطلب والإذن. سهل جدًا: can ما بتتغيرش مع الضمائر، وبعدها الفعل بدون to.",rules:[
+{p:"can + فعل أساسي (لكل الضمائر)",e:"I can swim. · She can swim. · They can swim."},
+{p:"النفي: cannot / can't",e:"I can't come today."},
+{p:"السؤال: Can + فاعل + فعل",e:"Can you help me?"},
+{p:"الطلب المؤدب",e:"Can I have the bill, please? · Could you open the window?"}],
+ex:[{en:"I can speak a little English.",ar:"أستطيع أن أتكلم إنجليزية قليلًا."},{en:"She can't drive.",ar:"هي لا تستطيع القيادة."},{en:"Can you repeat that, please?",ar:"هل يمكنك تكرار ذلك، من فضلك؟"}],
+mis:["❌ I can to swim. → ✅ I can swim.","❌ He cans swim. → ✅ He <b>can</b> swim."],
+tip:"could أ softer من can في الطلبات: Could you help me? ألطف من Can you help me?",
+q:[{q:"She ___ swim very well.",o:["can","cans","can to","is can"],a:0},{q:"___ I open the window?",o:["Can","Do","Am","Is"],a:0}]},
+
+{id:"g9",lv:"A1",t:"فعل be في الماضي",sub:"كنت / كان · was / were",intro:"فعل to be في الماضي: was للمفرد (I, he, she, it) و were للجمع و you.",rules:[
+{p:"I / he / she / it + was",e:"I was at home. · She was tired."},
+{p:"you / we / they + were",e:"They were happy. · You were late."},
+{p:"النفي: wasn't / weren't",e:"He wasn't at school."},
+{p:"السؤال: Was/Were + فاعل",e:"Were you at the party?"}],
+ex:[{en:"I was very tired yesterday.",ar:"كنت متعبًا جدًا أمس."},{en:"They were at the market in the morning.",ar:"كانوا في السوق في الصباح."},{en:"She wasn't at home.",ar:"هي لم تكن في البيت."}],
+mis:["❌ I were tired. → ✅ I <b>was</b> tired.","❌ They was happy. → ✅ They <b>were</b> happy."],
+tip:"كلمات الماضي: yesterday · last week · two days ago · in 2020.",
+q:[{q:"We ___ at the beach last Friday.",o:["was","were","are","is"],a:1},{q:"I ___ not ready yesterday.",o:["were","was","am","did"],a:1}]},
+
+{id:"g10",lv:"A1",t:"الماضي البسيط: الأفعال المنتظمة",sub:"خلصت في وقت معروف · + ed",intro:"للحاجات اللي خلصت في وقت معروف في الماضي. الأفعال المنتظمة بتاخد ed لكل الضمائر.",rules:[
+{p:"فعل + ed",e:"work → worked · play → played · watch → watched"},
+{p:"فعل ينتهي بـ e: + d",e:"live → lived · like → liked"},
+{p:"ساكن + y → ied",e:"study → studied · carry → carried"},
+{p:"النفي والسؤال بـ did",e:"I didn't work. · Did you work? (الفعل يرجع أصلي)"}],
+ex:[{en:"I watched a film last night.",ar:"شاهدت فيلمًا الليلة الماضية."},{en:"She studied for three hours.",ar:"درست ثلاث ساعات."},{en:"Did you call your mother?",ar:"هل اتصلت بأمك؟"}],
+mis:["❌ I didn't watched. → ✅ I didn't <b>watch</b>.","❌ Did you worked? → ✅ Did you <b>work</b>?"],
+tip:"did بياخد الماضي كله، فالفعل بعدها يرجع للمصدر.",
+q:[{q:"She ___ TV yesterday evening.",o:["watch","watches","watched","watching"],a:2},{q:"___ you finish your homework?",o:["Do","Did","Was","Are"],a:1}]},
+
+{id:"g11",lv:"A1",t:"الماضي البسيط: الأفعال الشاذة",sub:"go → went",intro:"فيه أفعال مش بتاخد ed، ليها شكل خاص في الماضي لازم تتحفظ. أهم 15 فعل بيغطوا أغلب الكلام اليومي.",rules:[
+{p:"أهم الأفعال الشاذة",e:"go→went · come→came · eat→ate · drink→drank · see→saw · have→had · do→did · say→said · make→made · take→took · get→got · give→gave · buy→bought · write→wrote · speak→spoke"},
+{p:"ما بتتغيرش",e:"put→put · read→read (النطق بيتغير) · cut→cut"},
+{p:"النفي والسؤال زي المنتظمة",e:"I didn't go. · Did she eat?"}],
+ex:[{en:"I went to the market and bought fruit.",ar:"ذهبت إلى السوق واشتريت فاكهة."},{en:"She saw her friend at the station.",ar:"رأت صديقها في المحطة."},{en:"We had lunch together.",ar:"تغدينا معًا."}],
+mis:["❌ I goed to school. → ✅ I <b>went</b> to school.","❌ She eated. → ✅ She <b>ate</b>."],
+tip:"اتعلم الأفعال الشاذة في جمل، مش في لستة: «I went home at six» أسهل في الحفظ من «go-went-gone».",
+q:[{q:"I ___ a new phone last week.",o:["buy","buyed","bought","buys"],a:2},{q:"He ___ to Cairo yesterday.",o:["go","goed","went","gone"],a:2}]},
+
+{id:"g12",lv:"A1",t:"حروف الجر",sub:"في، على، عند · in / on / at",intro:"أكتر حروف الجر اللي بتتلخبط. القاعدة الأساسية: at للوقت/المكان المحدد، on لليوم والسطح، in للمساحة الكبيرة والفترة.",rules:[
+{p:"الوقت: at للدقيق، on لليوم، in للفترة",e:"at 7 o'clock · at night · on Monday · on 5 May · in the morning · in July · in 2026"},
+{p:"المكان: at للنقطة، on للسطح، in للداخل",e:"at the door · at the bus stop · on the table · on the wall · in the room · in Cairo"},
+{p:"حروف مهمة تانية",e:"from…to · with · for · about · under · between · next to · near"},
+{p:"الحركة",e:"go to school · arrive in Cairo (مدينة) · arrive at the airport"}],
+ex:[{en:"The lesson starts at 8 in the morning.",ar:"الدرس يبدأ في الثامنة صباحًا."},{en:"We meet on Friday.",ar:"نتقابل يوم الجمعة."},{en:"My keys are on the table.",ar:"مفاتيحي على الطاولة."},{en:"She lives in Alexandria.",ar:"هي تعيش في الإسكندرية."}],
+mis:["❌ in Monday → ✅ <b>on</b> Monday","❌ at the morning → ✅ <b>in</b> the morning"],
+tip:"at night بس، لكن in the morning / in the afternoon / in the evening.",
+q:[{q:"My birthday is ___ September.",o:["at","on","in","to"],a:2},{q:"The book is ___ the table.",o:["in","on","at","to"],a:1}]},
+
+{id:"g13",lv:"A1",t:"there is / there are",sub:"فيه / مفيش · some / any",intro:"عشان تقول إن فيه حاجة موجودة (أو مش موجودة) في مكان.",rules:[
+{p:"there is + مفرد / there are + جمع",e:"There is a bank near here. · There are two banks."},
+{p:"النفي: there isn't / there aren't",e:"There isn't any milk."},
+{p:"some في الإثبات، any في النفي والسؤال",e:"I have some money. · Do you have any money? · I don't have any money."},
+{p:"how much / how many",e:"How much water? (غير معدود) · How many books? (معدود)"}],
+ex:[{en:"There is a small kitchen in my flat.",ar:"فيه مطبخ صغير في شقتي."},{en:"There aren't any chairs.",ar:"مفيش أي كراسي."},{en:"Are there any questions?",ar:"فيه أي أسئلة؟"}],
+mis:["❌ There is two rooms. → ✅ There <b>are</b> two rooms.","❌ I don't have some money. → ✅ I don't have <b>any</b> money."],
+tip:"some بتستخدم كمان في العرض والطلب المؤدب: Would you like some tea?",
+q:[{q:"___ a supermarket near my house.",o:["There is","There are","It is","They are"],a:0},{q:"I don't have ___ time.",o:["some","any","no","much of"],a:1}]},
+
+{id:"g14",lv:"A2",t:"المستقبل",sub:"هعمل إيه بكرة · will / going to",intro:"طريقتين للمستقبل. will للقرار اللحظي والوعود والتوقعات. going to للخطة المسبقة أو حاجة واضحة من الدليل.",rules:[
+{p:"will + فعل (لكل الضمائر)",e:"I will call you. · She will come. (won't = will not)"},
+{p:"going to + فعل",e:"I am going to study tonight. (خطة)"},
+{p:"will للتوقع",e:"I think it will rain."},
+{p:"going to من دليل واضح",e:"Look at those clouds! It's going to rain."},
+{p:"المضارع المستمر للمستقبل القريب",e:"I'm meeting Sara tomorrow at 5."}],
+ex:[{en:"I will help you with the homework.",ar:"سأساعدك في الواجب."},{en:"We are going to travel in July.",ar:"سنسافر في يوليو."},{en:"She won't be late again.",ar:"لن تتأخر مرة أخرى."}],
+mis:["❌ I will to go. → ✅ I will go.","❌ She will goes. → ✅ She will <b>go</b>."],
+tip:"قرار في اللحظة = will. خطة من امبارح = going to.",
+q:[{q:"\"The phone is ringing!\" — \"I ___ answer it.\"",o:["am going to","will","going to","answer"],a:1},{q:"We ___ visit my uncle next Friday. (خطة مؤكدة)",o:["will","are going to","going to","would"],a:1}]},
+
+{id:"g15",lv:"A2",t:"المضارع التام",sub:"have / has + التصريف الثالث",intro:"لحاجة بدأت في الماضي ولسه لها علاقة بالحاضر، أو حاجة حصلت في وقت غير محدد. الفرق عن الماضي البسيط: الماضي وقت معروف وخلص، التام مرتبط بالحاضر.",rules:[
+{p:"have / has + التصريف الثالث",e:"I have finished. · She has gone. · They have eaten."},
+{p:"for + مدة · since + نقطة بداية",e:"I have lived here for five years. · since 2020."},
+{p:"ever / never / already / yet / just",e:"Have you ever been to London? · I have never eaten sushi. · She has just left."},
+{p:"مع كلمات الوقت المحدد استخدم الماضي البسيط",e:"I saw him yesterday. (مش I have seen him yesterday)"}],
+ex:[{en:"I have studied English for two years.",ar:"أدرس الإنجليزية منذ سنتين."},{en:"She has just finished her work.",ar:"هي أنهت عملها للتو."},{en:"Have you ever seen the Pyramids?",ar:"هل رأيت الأهرامات يومًا؟"}],
+mis:["❌ I have seen him yesterday. → ✅ I <b>saw</b> him yesterday.","❌ She have finished. → ✅ She <b>has</b> finished."],
+tip:"التصريف الثالث: go-gone · see-seen · eat-eaten · write-written · do-done · take-taken.",
+q:[{q:"I ___ here since 2021.",o:["live","lived","have lived","am living"],a:2},{q:"She has ___ finished the report.",o:["yet","just","ever","since"],a:1}]},
+
+{id:"g16",lv:"A2",t:"الماضي المستمر",sub:"كان بيحصل · was / were + ing",intro:"لحاجة كانت شغالة في وقت معين في الماضي، وغالبًا بيقطعها حدث تاني (بالماضي البسيط).",rules:[
+{p:"was / were + فعل + ing",e:"I was studying at 8 pm."},
+{p:"مع الماضي البسيط للقطع",e:"I was cooking when he called."},
+{p:"while + الماضي المستمر",e:"While I was walking, it started to rain."},
+{p:"النفي والسؤال",e:"I wasn't sleeping. · Were you working?"}],
+ex:[{en:"They were playing football at five.",ar:"كانوا يلعبون كرة القدم في الخامسة."},{en:"I was reading when the lights went out.",ar:"كنت أقرأ عندما انقطعت الكهرباء."},{en:"What were you doing at 9?",ar:"ماذا كنت تفعل في التاسعة؟"}],
+mis:["❌ I was cook when he called. → ✅ I was <b>cooking</b>.","❌ While I walked, it rained. → ✅ While I <b>was walking</b>, it rained."],
+tip:"الحدث الطويل = مستمر، الحدث القصير اللي قطعه = ماضي بسيط.",
+q:[{q:"I ___ dinner when she arrived.",o:["cooked","was cooking","am cooking","cook"],a:1},{q:"They ___ TV when the phone rang.",o:["watched","were watching","watch","are watching"],a:1}]},
+
+{id:"g17",lv:"A2",t:"should / must / have to",sub:"لازم · المفروض",intro:"أفعال ناقصة للنصيحة والالتزام. بعدها الفعل بدون to (ما عدا have to).",rules:[
+{p:"should = المفروض / نصيحة",e:"You should sleep early. · You shouldn't smoke."},
+{p:"must = لازم بقوة (من المتكلم أو قاعدة)",e:"You must wear a seat belt."},
+{p:"have to = لازم بسبب ظرف خارجي",e:"I have to work on Saturday."},
+{p:"mustn't ≠ don't have to",e:"mustn't = ممنوع · don't have to = مش لازم (اختياري)"}],
+ex:[{en:"You should drink more water.",ar:"المفروض تشرب ماء أكثر."},{en:"We must finish before six.",ar:"لازم ننتهي قبل السادسة."},{en:"She has to wear a uniform at work.",ar:"لازم تلبس يونيفورم في العمل."},{en:"You don't have to come early.",ar:"مش لازم تيجي بدري."}],
+mis:["❌ You should to rest. → ✅ You should rest.","❌ He musts go. → ✅ He <b>must</b> go."],
+tip:"mustn't يعني «ممنوع» مش «مش لازم» — الغلطة دي بتغيّر المعنى تمامًا.",
+q:[{q:"You ___ smoke here. It's forbidden.",o:["don't have to","mustn't","shouldn't have","needn't"],a:1},{q:"I ___ get up early tomorrow — the meeting is at 8.",o:["have to","must to","should to","can"],a:0}]},
+
+{id:"g18",lv:"A2",t:"المعدود وغير المعدود",sub:"much · many · a few · a little",intro:"بعض الأسماء تُعد (book → books) وبعضها لا يُعد (water, money, information). الكمية بتتقال بأدوات مختلفة.",rules:[
+{p:"معدود: many / a few / a lot of",e:"many books · a few chairs"},
+{p:"غير معدود: much / a little / a lot of",e:"much water · a little sugar"},
+{p:"كمية محددة: some / any",e:"some rice · any milk?"},
+{p:"قياس الكميات",e:"a bottle of water · a piece of information · a kilo of rice · a bit of advice"},
+{p:"much في النفي والسؤال أكتر",e:"I don't have much time. · How much money?"}],
+ex:[{en:"How many students are in the class?",ar:"كم طالبًا في الفصل؟"},{en:"How much water do you drink?",ar:"كم ماء تشرب؟"},{en:"I need a little help.",ar:"أحتاج مساعدة قليلة."}],
+mis:["❌ many money → ✅ <b>much</b> money (money غير معدود)","❌ informations → ✅ information (مالهاش جمع)"],
+tip:"غير المعدود: water, milk, rice, bread, money, time, information, advice, news, furniture, work.",
+q:[{q:"How ___ sugar do you take?",o:["many","much","few","number"],a:1},{q:"She has ___ friends in Cairo.",o:["much","a little","many","any of"],a:2}]},
+
+{id:"g19",lv:"A2",t:"المقارنة والتفضيل",sub:"bigger · the biggest",intro:"عشان تقارن بين حاجتين أو تقول الأفضل بين مجموعة.",rules:[
+{p:"صفة قصيرة + er / the + est",e:"big → bigger → the biggest · easy → easier → the easiest"},
+{p:"صفة طويلة: more / the most",e:"expensive → more expensive → the most expensive"},
+{p:"شاذة",e:"good → better → the best · bad → worse → the worst · far → further"},
+{p:"as … as للمساواة",e:"She is as tall as her brother."},
+{p:"than للمقارنة",e:"Cairo is bigger than Alexandria."}],
+ex:[{en:"This book is easier than that one.",ar:"هذا الكتاب أسهل من ذاك."},{en:"She is the best teacher in the school.",ar:"هي أفضل مدرسة في المدرسة."},{en:"My phone is more expensive than yours.",ar:"تليفوني أغلى من تليفونك."}],
+mis:["❌ more bigger → ✅ bigger","❌ the most good → ✅ the best"],
+tip:"صفة من مقطع واحد → er. من تلات مقاطع أو أكتر → more. اللي في النص (happy, clever) → er غالبًا.",
+q:[{q:"Alexandria is ___ than Aswan.",o:["cold","colder","coldest","more cold"],a:1},{q:"This is ___ film I have ever seen.",o:["the best","better","good","best"],a:0}]},
+
+{id:"g20",lv:"A2",t:"الجمل الوصلية",sub:"اللي · who / which / that",intro:"في العربي بنقول «الراجل اللي...». في الإنجليزي بنستخدم who للأشخاص و which للأشياء و that للاتنين.",rules:[
+{p:"who + شخص",e:"The man who lives next door is a doctor."},
+{p:"which + شيء/حيوان",e:"The book which I bought is very good."},
+{p:"that للاتنين (غير رسمي)",e:"The car that he drives is old."},
+{p:"where + مكان",e:"The city where I was born is small."},
+{p:"whose للملكية",e:"The girl whose father is a teacher…"}],
+ex:[{en:"I know a man who speaks five languages.",ar:"أعرف رجلًا يتكلم خمس لغات."},{en:"This is the app which helps me learn English.",ar:"هذا هو التطبيق الذي يساعدني على تعلم الإنجليزية."},{en:"That's the house where I grew up.",ar:"ذلك هو البيت الذي نشأت فيه."}],
+mis:["❌ the man which → ✅ the man <b>who</b>","❌ the book who → ✅ the book <b>which</b>"],
+tip:"who للعاقل، which لغير العاقل، that للموقعين في الكلام العادي.",
+q:[{q:"The woman ___ helped me was very kind.",o:["which","who","where","what"],a:1},{q:"I lost the key ___ opens this door.",o:["who","which","where","whose"],a:1}]},
+
+{id:"g21",lv:"A2",t:"الجمل الشرطية",sub:"لو… يحصل… · Conditionals",intro:"الشرط الأول (حقيقي وممكن) والشرط الثاني (خيالي). الفرق في الاحتمال وفي صيغة الفعل.",rules:[
+{p:"الشرط الصفري: حقيقة",e:"If you heat water, it boils."},
+{p:"الشرط الأول: If + مضارع, will + فعل",e:"If you study, you will pass."},
+{p:"الشرط الثاني: If + ماضي بسيط, would + فعل",e:"If I had money, I would travel."},
+{p:"مفيش will بعد if",e:"❌ If I will study → ✅ If I study"}],
+ex:[{en:"If it rains, we will stay at home.",ar:"لو تمطر، سنبقى في البيت."},{en:"If I were you, I would take the job.",ar:"لو كنت مكانك، كنت أخذت الوظيفة."},{en:"If you don't practise, you won't improve.",ar:"لو ما تتمرنش، مش هتتحسن."}],
+mis:["❌ If I will see him, I will tell him. → ✅ If I <b>see</b> him…","❌ If I would have money… → ✅ If I <b>had</b> money…"],
+tip:"If I were you… جملة جاهزة للنصيحة، ودايمًا were مش was.",
+q:[{q:"If you practise every day, you ___ better.",o:["will get","would get","get will","getting"],a:0},{q:"If I ___ rich, I would buy a house.",o:["am","was","were","will be"],a:2}]},
+
+{id:"g22",lv:"A2",t:"المبني للمجهول",sub:"اتعمل، اتبنى · Passive",intro:"لما المهم هو الحدث مش الفاعل: «اتبنى البيت سنة 1990» مش «فلان بنى البيت».",rules:[
+{p:"be + التصريف الثالث",e:"The house was built in 1990."},
+{p:"المضارع البسيط المجهول",e:"English is spoken here."},
+{p:"الماضي المجهول",e:"The letter was sent yesterday."},
+{p:"المستقبل المجهول",e:"The results will be announced tomorrow."},
+{p:"by + الفاعل عند الحاجة",e:"The book was written by Naguib Mahfouz."}],
+ex:[{en:"Rice is grown in Egypt.",ar:"الأرز يُزرع في مصر."},{en:"My car was repaired last week.",ar:"تم إصلاح سيارتي الأسبوع الماضي."},{en:"The report will be finished tonight.",ar:"سيتم إنهاء التقرير الليلة."}],
+mis:["❌ The house was build. → ✅ The house was <b>built</b>.","❌ English speaks here. → ✅ English <b>is spoken</b> here."],
+tip:"التحويل: الفاعل القديم يبقى مفعول، والمفعول يبقى فاعل، والفعل يتحول لـ be + p.p.",
+q:[{q:"This bridge ___ in 1932.",o:["built","was built","is build","builds"],a:1},{q:"Arabic ___ in many countries.",o:["speaks","is speaking","is spoken","spoke"],a:2}]},
+
+{id:"g23",lv:"A2",t:"الكلام غير المباشر",sub:"قال إنه… · Reported Speech",intro:"لما تنقل كلام حد تاني، الأفعال والضمائر بترجع خطوة للخلف.",rules:[
+{p:"المضارع البسيط → الماضي البسيط",e:"\"I work here.\" → He said he worked here."},
+{p:"المضارع التام والماضي → الماضي التام",e:"\"I have finished.\" → She said she had finished."},
+{p:"will → would · can → could · must → had to",e:"\"I will come.\" → He said he would come."},
+{p:"الضمائر والزمن يتغيروا",e:"\"I am tired.\" → She said she was tired."},
+{p:"say / tell",e:"He said (that)… · He told <b>me</b> (that)…"}],
+ex:[{en:"He said he was busy.",ar:"قال إنه كان مشغولًا."},{en:"She told me she would call later.",ar:"قالت لي إنها ستتصل لاحقًا."},{en:"They said they had seen the film.",ar:"قالوا إنهم رأوا الفيلم."}],
+mis:["❌ He said me… → ✅ He <b>told</b> me…","❌ She said she will come. → ✅ She said she <b>would</b> come."],
+tip:"tell لازم بعدها شخص (tell me)، say من غير شخص (said that).",
+q:[{q:"He said he ___ tired.",o:["is","was","will be","has been"],a:1},{q:"She ___ me she would help.",o:["said","told","says","tell"],a:1}]}
+];
+
+/* ============ القراءة ============ */
+const READING=[
+{id:"r1",lv:"A1",t:"My Family",tAr:"عائلتي",min:2,ps:[
+{en:"My name is Amina. I am twenty-two years old and I live in Cairo with my family. Our flat is small, but it is clean and warm.",ar:"اسمي أمينة. عمري اثنان وعشرون سنة وأعيش في القاهرة مع عائلتي. شقتنا صغيرة، لكنها نظيفة ودافئة."},
+{en:"My father is a driver and my mother is a teacher. I have one brother, Karim. He is fifteen and he studies at school. He likes football and he plays every Friday.",ar:"أبي سائق وأمي مدرسة. لدي أخ واحد، كريم. عمره خمسة عشر ويدرس في المدرسة. يحب كرة القدم ويلعب كل جمعة."},
+{en:"Every evening we eat dinner together. My mother cooks, my brother washes the dishes, and I make tea. After dinner we watch television and talk about our day.",ar:"كل مساء نتناول العشاء معًا. أمي تطبخ، وأخي يغسل الأطباق، وأنا أعمل الشاي. بعد العشاء نشاهد التلفاز ونتكلم عن يومنا."},
+{en:"On Friday we visit my grandmother. She lives in a big house with a beautiful garden. She makes the best food in the world.",ar:"يوم الجمعة نزور جدتي. تعيش في بيت كبير بحديقة جميلة. تطبخ أفضل طعام في العالم."}],
+words:[{e:"flat",a:"شقة",s:"فلات"},{e:"driver",a:"سائق",s:"درايفَر"},{e:"dishes",a:"أطباق",s:"دِشِز"},{e:"garden",a:"حديقة",s:"جاردِن"}],
+q:[{q:"How old is Amina?",o:["15","20","22","25"],a:2},{q:"Who washes the dishes?",o:["Amina","her mother","her brother","her father"],a:2},{q:"When do they visit the grandmother?",o:["Every day","On Friday","On Sunday","In the morning"],a:1}]},
+
+{id:"r2",lv:"A1",t:"My Day",tAr:"يومي",min:2,ps:[
+{en:"I get up at six o'clock every morning. First I wash my face and drink a glass of water. Then I have breakfast: bread, cheese and tea.",ar:"أستيقظ في السادسة كل صباح. أولًا أغسل وجهي وأشرب كوب ماء. ثم أتناول الفطور: خبز وجبنة وشاي."},
+{en:"At seven I go to work by bus. The bus is always full, but the ride is only twenty minutes. I start work at half past seven and finish at four.",ar:"في السابعة أذهب إلى العمل بالأتوبيس. الأتوبيس دائمًا مزدحم، لكن الرحلة عشرون دقيقة فقط. أبدأ العمل في السابعة والنصف وأنتهي في الرابعة."},
+{en:"In the evening I study English for one hour. I listen to short texts and repeat the words loudly. Then I write five sentences about my day.",ar:"في المساء أدرس الإنجليزية لمدة ساعة. أستمع إلى نصوص قصيرة وأكرر الكلمات بصوت عالٍ. ثم أكتب خمس جمل عن يومي."},
+{en:"I go to bed at eleven. Before I sleep, I read for ten minutes. Reading helps me relax and learn new words.",ar:"أنام في الحادية عشرة. قبل أن أنام، أقرأ عشر دقائق. القراءة تساعدني على الاسترخاء وتعلم كلمات جديدة."}],
+words:[{e:"get up",a:"يستيقظ",s:"جِت أَب"},{e:"full",a:"مزدحم / ممتلئ",s:"فُل"},{e:"ride",a:"رحلة (بالمواصلة)",s:"رايد"},{e:"loudly",a:"بصوت عالٍ",s:"لاودلي"},{e:"relax",a:"يسترخي",s:"رِلاكس"}],
+q:[{q:"What time does the writer get up?",o:["Five","Six","Seven","Eleven"],a:1},{q:"How long is the bus ride?",o:["Ten minutes","Twenty minutes","Half an hour","One hour"],a:1},{q:"What does he do before sleeping?",o:["He studies English","He watches TV","He reads for ten minutes","He writes sentences"],a:2}]},
+
+{id:"r3",lv:"A1",t:"At the Market",tAr:"في السوق",min:2,ps:[
+{en:"On Saturday morning my mother and I go to the market. The market is near our house, so we walk there.",ar:"صباح السبت أذهب أنا وأمي إلى السوق. السوق قريب من بيتنا، لذلك نمشي إليه."},
+{en:"First we buy vegetables: tomatoes, onions and potatoes. The man in the first shop is friendly. He always gives us a good price.",ar:"أولًا نشتري خضروات: طماطم وبصل وبطاطس. الرجل في أول محل ودود. دائمًا يعطينا سعرًا جيدًا."},
+{en:"Then we buy fruit. Apples are expensive this week, but oranges are cheap and sweet. My mother buys two kilos.",ar:"ثم نشتري فاكهة. التفاح غالٍ هذا الأسبوع، لكن البرتقال رخيص وحلو. أمي تشتري كيلوين."},
+{en:"I carry the bags home. They are heavy, but I am happy because my mother will cook my favourite food today.",ar:"أحمل الأكياس إلى البيت. هي ثقيلة، لكنني سعيد لأن أمي ستطبخ طعامي المفضل اليوم."}],
+words:[{e:"vegetables",a:"خضروات",s:"ڤِجتَبِلز"},{e:"onions",a:"بصل",s:"أَنيِنز"},{e:"friendly",a:"ودود",s:"فرِندلي"},{e:"kilos",a:"كيلوجرامات",s:"كيلوز"},{e:"heavy",a:"ثقيل",s:"هِڤي"}],
+q:[{q:"When do they go to the market?",o:["Friday evening","Saturday morning","Sunday","Every day"],a:1},{q:"Which fruit is cheap this week?",o:["Apples","Bananas","Oranges","Grapes"],a:2},{q:"Why is the writer happy?",o:["The bags are light","His mother will cook his favourite food","He bought a phone","The market is near"],a:1}]},
+
+{id:"r4",lv:"A2",t:"A Trip to Alexandria",tAr:"رحلة إلى الإسكندرية",min:3,ps:[
+{en:"Last summer my friends and I decided to spend two days in Alexandria. We booked a small hotel near the sea and took the early train from Cairo.",ar:"الصيف الماضي قررت أنا وأصدقائي أن نقضي يومين في الإسكندرية. حجزنا فندقًا صغيرًا قريبًا من البحر وأخذنا قطار الصباح من القاهرة."},
+{en:"The journey took about three hours. When we arrived, the weather was perfect: warm sun and a light wind. We left our luggage at the hotel and walked along the corniche.",ar:"استغرقت الرحلة حوالي ثلاث ساعات. عندما وصلنا، كان الطقس مثاليًا: شمس دافئة وريح خفيفة. تركنا أمتعتنا في الفندق ومشينا على الكورنيش."},
+{en:"In the evening we ate fresh fish in a small restaurant. It was more expensive than we expected, but the food was excellent. After dinner we sat by the sea and talked for hours.",ar:"في المساء أكلنا سمكًا طازجًا في مطعم صغير. كان أغلى مما توقعنا، لكن الطعام كان ممتازًا. بعد العشاء جلسنا بجانب البحر وتكلمنا لساعات."},
+{en:"On the second day we visited the library and the old castle. I took many photos. We returned home tired but very happy, and we promised to go back next year.",ar:"في اليوم الثاني زرنا المكتبة والقلعة القديمة. التقطت صورًا كثيرة. رجعنا إلى البيت متعبين لكن سعداء جدًا، ووعدنا أن نعود العام القادم."}],
+words:[{e:"booked",a:"حجزنا",s:"بوكِد"},{e:"journey",a:"رحلة",s:"جِرني"},{e:"luggage",a:"أمتعة",s:"لَجِج"},{e:"corniche",a:"الكورنيش",s:"كورنيش"},{e:"expected",a:"توقعنا",s:"إكسپِكتِد"},{e:"castle",a:"قلعة",s:"كاسِل"}],
+q:[{q:"How did they travel to Alexandria?",o:["By bus","By car","By train","By plane"],a:2},{q:"How long was the journey?",o:["One hour","About three hours","Two days","Ten hours"],a:1},{q:"What did they promise?",o:["To stay longer","To go back next year","To book a bigger hotel","To come in winter"],a:1}]},
+
+{id:"r5",lv:"A2",t:"Learning English Online",tAr:"تعلم الإنجليزية أونلاين",min:3,ps:[
+{en:"Many people think that you need a lot of money to learn English. In fact, the internet gives you thousands of free lessons, videos and exercises.",ar:"كثير من الناس يعتقدون أنك تحتاج مالًا كثيرًا لتعلم الإنجليزية. في الواقع، الإنترنت يمنحك آلاف الدروس والفيديوهات والتمارين المجانية."},
+{en:"The most important thing is not the price of the course, but how often you practise. Twenty minutes every day is much better than three hours once a week.",ar:"أهم شيء ليس سعر الكورس، بل كم مرة تتمرن. عشرون دقيقة كل يوم أفضل بكثير من ثلاث ساعات مرة في الأسبوع."},
+{en:"Start with listening. Listen to short texts and repeat the sentences. When you hear a new word, write it in a small notebook with an example sentence.",ar:"ابدأ بالاستماع. استمع إلى نصوص قصيرة وكرر الجمل. عندما تسمع كلمة جديدة، اكتبها في دفتر صغير مع جملة مثال."},
+{en:"Do not translate every word. Try to understand the general meaning first, then look up only the words you really need. Finally, use the new words in your own sentences, because using a word is the only way to remember it.",ar:"لا تترجم كل كلمة. حاول أن تفهم المعنى العام أولًا، ثم ابحث فقط عن الكلمات التي تحتاجها فعلًا. أخيرًا، استخدم الكلمات الجديدة في جملك، لأن استخدام الكلمة هو الطريقة الوحيدة لتذكرها."}],
+words:[{e:"in fact",a:"في الواقع",s:"إن فاكت"},{e:"course",a:"كورس / دورة",s:"كورس"},{e:"practise",a:"يتمرن",s:"پراكتِس"},{e:"general meaning",a:"المعنى العام",s:"جِنِرَل مينِنج"},{e:"look up",a:"يبحث عن (كلمة)",s:"لُك أَب"}],
+q:[{q:"What is more important than the price of a course?",o:["The teacher","How often you practise","The books","The app"],a:1},{q:"What should you do first, according to the text?",o:["Write a paragraph","Listen to short texts","Translate every word","Buy a dictionary"],a:1},{q:"Why should you use new words in your own sentences?",o:["To write faster","Because it is the only way to remember them","To pass an exam","Because teachers ask for it"],a:1}]},
+
+{id:"r6",lv:"A2",t:"The New Job",tAr:"الوظيفة الجديدة",min:3,ps:[
+{en:"Two months ago, Hany applied for a job in a big company. He sent his CV and waited for two weeks without any answer.",ar:"قبل شهرين، تقدم هاني لوظيفة في شركة كبيرة. أرسل سيرته الذاتية وانتظر أسبوعين بدون أي رد."},
+{en:"Then one morning the phone rang. A woman from the company asked him to come for an interview on Sunday at ten. Hany was nervous, so he prepared carefully: he read about the company and practised his answers with a friend.",ar:"ثم في صباح أحد الأيام رن التليفون. سألته سيدة من الشركة أن يأتي لمقابلة يوم الأحد في العاشرة. كان هاني متوترًا، فاستعد بعناية: قرأ عن الشركة وتمرن على إجاباته مع صديق."},
+{en:"In the interview, the manager asked him about his experience and about his English. Hany spoke slowly and clearly, and he was honest when he did not know something.",ar:"في المقابلة، سأله المدير عن خبرته وعن إنجليزيته. تكلم هاني ببطء ووضوح، وكان صادقًا عندما لم يعرف شيئًا."},
+{en:"Three days later they offered him the job. He was surprised, because he thought his English was not good enough. Now he says the most important thing was not perfect English, but confidence.",ar:"بعد ثلاثة أيام عرضوا عليه الوظيفة. تفاجأ، لأنه كان يظن أن إنجليزيته ليست جيدة بما يكفي. الآن يقول إن أهم شيء لم يكن الإنجليزية المثالية، بل الثقة."}],
+words:[{e:"applied",a:"تقدم",s:"أپلايد"},{e:"CV",a:"السيرة الذاتية",s:"سي ڤي"},{e:"interview",a:"مقابلة",s:"إنتَرفيو"},{e:"nervous",a:"متوتر",s:"نِرڤَس"},{e:"honest",a:"صادق",s:"أونِست"},{e:"confidence",a:"ثقة",s:"كَونفِدِنس"}],
+q:[{q:"When was the interview?",o:["Saturday at nine","Sunday at ten","Monday at two","Three days later"],a:1},{q:"How did Hany prepare?",o:["He paid for a course","He read about the company and practised answers","He asked his manager","He wrote a new CV"],a:1},{q:"What did he say was the most important thing?",o:["Perfect English","Confidence","A good CV","Experience"],a:1}]},
+
+{id:"r7",lv:"A2",t:"Weather in Egypt",tAr:"الطقس في مصر",min:2,ps:[
+{en:"Egypt has two main seasons: a hot summer and a mild winter. Summer starts in June and ends in September. In July and August the temperature in Cairo can reach 40 degrees.",ar:"مصر لها فصلان رئيسيان: صيف حار وشتاء معتدل. الصيف يبدأ في يونيو وينتهي في سبتمبر. في يوليو وأغسطس قد تصل درجة الحرارة في القاهرة إلى 40 درجة."},
+{en:"In winter, from December to February, the weather is cool and sometimes rainy. Alexandria and the north coast get more rain than the south. It almost never snows, except on the mountains of Sinai.",ar:"في الشتاء، من ديسمبر إلى فبراير، الطقس بارد وأحيانًا ممطر. الإسكندرية والساحل الشمالي يصيبهما مطر أكثر من الجنوب. لا تثلج تقريبًا، إلا على جبال سيناء."},
+{en:"Spring and autumn are short but very pleasant. Many people say October and April are the best months to visit the country, because the days are warm and the nights are cool.",ar:"الربيع والخريف قصيران لكنهما لطيفان جدًا. كثير من الناس يقولون إن أكتوبر وأبريل أفضل شهور لزيارة البلد، لأن الأيام دافئة والليالي باردة."},
+{en:"If you come in summer, drink a lot of water and avoid the sun between twelve and four. If you come in winter, bring a light jacket for the evening.",ar:"لو أتيت في الصيف، اشرب ماء كثيرًا وتجنب الشمس بين الثانية عشرة والرابعة. لو أتيت في الشتاء، خذ جاكيت خفيفًا للمساء."}],
+words:[{e:"season",a:"فصل",s:"سيزِن"},{e:"mild",a:"معتدل",s:"مايلد"},{e:"temperature",a:"درجة الحرارة",s:"تِمپِرِتشَر"},{e:"coast",a:"ساحل",s:"كوست"},{e:"pleasant",a:"لطيف",s:"پلِزِنت"},{e:"avoid",a:"يتجنب",s:"أڤويد"}],
+q:[{q:"Which months are the hottest?",o:["June and July","July and August","September and October","December and January"],a:1},{q:"Where does it sometimes snow?",o:["Cairo","Alexandria","The mountains of Sinai","The north coast"],a:2},{q:"Why are April and October good months to visit?",o:["They are the cheapest","Warm days and cool nights","There is no rain","The sea is warm"],a:1}]},
+
+{id:"r8",lv:"B1",t:"Why Writing Makes You Better at English",tAr:"لماذا الكتابة تجعلك أفضل في الإنجليزية",min:4,ps:[
+{en:"Most learners spend their time reading and listening. Both are useful, but writing is the skill that shows you what you really know. When you write, you cannot hide behind a smile or a quick \"yes\": every sentence has to be built by you.",ar:"معظم المتعلمين يقضون وقتهم في القراءة والاستماع. الاثنان مفيدان، لكن الكتابة هي المهارة التي تُظهر ما تعرفه فعلًا. عندما تكتب، لا يمكنك أن تختبئ وراء ابتسامة أو «نعم» سريعة: كل جملة لازم تبنيها بنفسك."},
+{en:"Writing also fixes grammar. You may understand the past simple when you read it, but you only learn it when you use it five times in a paragraph about your last holiday.",ar:"الكتابة أيضًا تثبّت القواعد. قد تفهم الماضي البسيط عندما تقرأه، لكنك تتعلمه فقط عندما تستخدمه خمس مرات في برجراف عن رحلتك الأخيرة."},
+{en:"Start small. Write three sentences about your day. The next week, write five. After a month, join them into a short paragraph with because, but and so. Nobody has to read your first texts: they are for you.",ar:"ابدأ صغيرًا. اكتب ثلاث جمل عن يومك. الأسبوع القادم، اكتب خمسًا. بعد شهر، اربطهم في برجراف قصير بـ because و but و so. لا أحد مضطر لقراءة نصوصك الأولى: هي لك."},
+{en:"Finally, keep your mistakes. A notebook of your own errors is more valuable than any book, because it is written for exactly one student: you.",ar:"أخيرًا، احتفظ بأخطائك. دفتر بأخطائك أنت أغلى من أي كتاب، لأنه مكتوب لطالب واحد فقط: أنت."}],
+words:[{e:"learner",a:"متعلم",s:"لِرنَر"},{e:"hide",a:"يختبئ",s:"هايد"},{e:"fix",a:"يثبّت",s:"فِكس"},{e:"paragraph",a:"برجراف / فقرة",s:"پاراجراف"},{e:"valuable",a:"قيّم / ثمين",s:"ڤاليُبِل"},{e:"errors",a:"أخطاء",s:"إرَرز"}],
+q:[{q:"What does writing show you?",o:["How fast you read","What you really know","How good your memory is","Your accent"],a:1},{q:"According to the text, when do you really learn a grammar rule?",o:["When you read it","When you hear it","When you use it in your own sentences","When you translate it"],a:2},{q:"Why is a notebook of your own mistakes valuable?",o:["It is cheap","It is written for one student: you","It has all grammar rules","Teachers ask for it"],a:1}]}
+];
+
+/* ============ الكتابة والبرجراف ============ */
+const WRITING={
+intro:"الكتابة مش موهبة، هي مهارة بتتبني بخطوات. هنا هتبدأ من الجملة الواحدة لحد البرجراف الكامل والمقال، وبعدها هتلاقي «ازاي تحل برجراف» خطوة بخطوة بقوالب جاهزة ونموذج محلول.",
+levels:[
+{t:"المستوى 1: الجملة",d:"كل جملة إنجليزية محتاجة فاعل + فعل + (مفعول/تكملة). الترتيب ثابت: Subject + Verb + Object.",ex:[{en:"I drink tea.",ar:"أنا أشرب الشاي."},{en:"She works in a hospital.",ar:"هي تعمل في مستشفى."},{en:"We visited our uncle last week.",ar:"زرنا عمنا الأسبوع الماضي."}],tip:"القاعدة الذهبية: الفاعل الأول، بعدين الفعل، بعدين الباقي. العربي يسمح «شربت الشاي» بدون فاعل، الإنجليزي لا."},
+{t:"أنواع الجمل",d:"الجملة الخبرية (.) والسؤال (?) والأمر (!). ابدأ بالخبرية لحد ما تتمكن.",ex:[{en:"I am a student. (خبرية)",ar:""},{en:"Are you a student? (سؤال)",ar:""},{en:"Open the door. (أمر)",ar:""}]},
+{t:"ربط الجمل",d:"عشان تكتب برجراف مش جمل مقطوعة، اربط بأدوات: and (و) · but (لكن) · because (لأن) · so (لذلك) · also (أيضًا) · however (لكن مع ذلك).",ex:[{en:"I like tea, but I don't like coffee.",ar:"أحب الشاي، لكن لا أحب القهوة."},{en:"I study every day because I want to pass.",ar:"أدرس كل يوم لأني أريد النجاح."}]},
+{t:"المستوى 2: البرجراف",d:"البرجراف = فكرة واحدة + جملة افتتاحية + جمل دعم + جملة ختامية. من 5 لـ 10 جمل.",ex:[]},
+{t:"المستوى 3: المقال",d:"المقال = مقدمة + 2-3 برجرافات جسم + خاتمة. من 150 لـ 250 كلمة.",ex:[]}
+],
+solveSteps:[
+{n:1,t:"اقرأ السؤال وحدد المطلوب",d:"اسأل نفسك: السؤال بيطلب رأيي؟ وصف؟ مشكلة وحل؟ مقارنة؟ ده بيحدد نوع البرجراف.",ex:"مثال سؤال: «Write a paragraph about the advantages and disadvantages of mobile phones.» → النوع: مقارنة (إيجابيات وسلبيات)."},
+{n:2,t:"اعمل مخطط في 60 ثانية",d:"اكتب 3-4 كلمات مفتاحية: الفكرة الرئيسية + سببين/مثالين. من غير جمل كاملة. ده يمنعك من التشتت.",ex:"mobiles: fast contact · internet everywhere / bad for sleep · expensive · less talking face to face"},
+{n:3,t:"اكتب الجملة الافتتاحية (Topic Sentence)",d:"جملة واحدة تقول فيها موضوع البرجراف كله. ممنوع تدخل في التفاصيل هنا.",ex:"Mobile phones have changed our lives in both good and bad ways."},
+{n:4,t:"اكتب جمل الدعم (2-4 جمل)",d:"كل جملة فكرة واحدة + سبب + مثال. استخدم: First, … · Second, … · For example, … · In addition, …",ex:"First, they help us contact people quickly. For example, you can call your family from any place."},
+{n:5,t:"اكتب الجملة الختامية (Concluding Sentence)",d:"جملة تعيد الفكرة بكلمات مختلفة، من غير معلومة جديدة.",ex:"In short, mobile phones are useful, but we should use them wisely."},
+{n:6,t:"راجع (Checklist)",d:"1) كل جملة فيها فعل؟ 2) الأفعال متطابقة مع الفاعل؟ 3) a/an/the صح؟ 4) حروف كبيرة في أول الجملة والأسماء؟ 5) أدوات ربط موجودة؟ 6) الكلمات متهجاة صح؟"},
+{n:7,t:"حسّن (Upgrade)",d:"بدّل الكلمات البسيطة: good → useful/helpful · bad → harmful · big → huge · a lot of → a great deal of · I think → In my opinion."}
+],
+templates:[
+{n:"قالب الرأي (Opinion)",tpl:"In my opinion, [الموضوع] is very important because [السبب الأول]. First, [فكرة 1] + [مثال]. Second, [فكرة 2] + [مثال]. On the other hand, some people think [رأي مخالف], but I believe [رأيك]. In short, [الخلاصة].",
+ar:"استخدمه لأسئلة زي: Do you agree that…? / What do you think about…?",
+ex:"In my opinion, learning English is very important because it opens the door to work. First, most good jobs ask for English. For example, my cousin found a job in a hotel because he speaks English. Second, English helps you read and learn from the internet. On the other hand, some people think English is difficult, but I believe practice makes it easy. In short, English is a key to a better future."},
+{n:"قالب الوصف (Description)",tpl:"[الاسم/المكان] is [وصف عام]. It is [حجم/شكل/لون]. There is / There are [تفاصيل]. I like it because [السبب]. I usually [نشاط] there with [أشخاص].",
+ar:"استخدمه لأسئلة زي: Describe your favourite place / your best friend / your room.",
+ex:"My favourite place is my grandmother's garden. It is small but very beautiful. There are tall trees, a few flowers and an old wooden chair. I like it because it is quiet and far from the noise of the city. I usually sit there with my grandmother on Friday and drink tea."},
+{n:"قالب المشكلة والحل (Problem & Solution)",tpl:"[المشكلة] is a serious problem in our society. One reason is [السبب]. As a result, [النتيجة]. To solve this, we should [الحل 1]. Also, [الحل 2]. If we do this, [النتيجة الإيجابية].",
+ar:"استخدمه لأسئلة زي: How can we solve traffic problems in Cairo?",
+ex:"Traffic is a serious problem in Cairo. One reason is that too many people use private cars. As a result, streets are full and people lose hours every day. To solve this, we should improve public transport and make it cheaper. Also, companies can let people work from home one day a week. If we do this, the city will be cleaner and life will be easier."},
+{n:"قالب الأحداث (Narrative)",tpl:"Last [وقت], I [الحدث]. At first, [البداية]. Then, [الوسط]. Suddenly, [المفاجأة]. Finally, [النهاية]. I felt [الشعور] because [السبب].",
+ar:"استخدمه لأسئلة زي: Write about a day you will never forget.",
+ex:"Last summer, I travelled to Alexandria with my friends. At first, we were worried about the weather, because it was very hot in Cairo. Then, when we arrived, a cool wind came from the sea. Suddenly, our car stopped in the middle of the road, and we had to wait an hour. Finally, a kind man helped us. I felt happy because the trip ended well."}
+],
+connectors:[
+{g:"إضافة",i:["and","also","in addition","moreover","furthermore"]},
+{g:"تعارض",i:["but","however","although","on the other hand","while"]},
+{g:"سبب",i:["because","since","as","due to"]},
+{g:"نتيجة",i:["so","therefore","as a result","that is why"]},
+{g:"أمثلة",i:["for example","for instance","such as"]},
+{g:"ترتيب",i:["first","second","then","after that","finally"]},
+{g:"خلاصة",i:["in short","in conclusion","to sum up","all in all"]}
+],
+model:{title:"برجراف محلول كامل: Why I Want to Learn English",ps:[
+{en:"English has become the language of work, study and the internet, so learning it is one of the best decisions I can take.",note:"جملة افتتاحية: الفكرة كلها في سطر."},
+{en:"First, English gives me better chances in my job. Most companies in Egypt look for people who can write emails and speak with customers in English.",note:"فكرة 1 + سبب."},
+{en:"For example, my friend Ahmed got a good job in a hotel only because his English was good.",note:"مثال حقيقي بسيط."},
+{en:"Second, English opens the world of knowledge. Thousands of courses, books and videos are in English, and most of them are free.",note:"فكرة 2."},
+{en:"Finally, learning a language changes the way you think. It teaches you patience, because progress comes slowly and only with daily practice.",note:"فكرة 3 (مشاعر/رأي)."},
+{en:"In short, English is not just a school subject for me; it is a tool that will help me in my work, my studies and my life.",note:"جملة ختامية: تعيد الفكرة بكلمات جديدة."}],
+words:118},
+essay:{steps:["مقدمة (2-3 جمل): تعريف الموضوع + رأيك بوضوح.","برجراف جسم 1: أقوى فكرة + مثال.","برجراف جسم 2: فكرة تانية + مثال أو إحصائية.","برجراف جسم 3 (اختياري): رأي مخالف والرد عليه.","خاتمة (2 جمل): تلخيص + توصية أو سؤال للتفكير."],tip:"في المقال متكتبش «I think» في كل سطر. مرة واحدة في المقدمة كفاية، وبعدها استخدم In my view / It is clear that / This shows that."},
+mistakes:[
+{en:"I am agree with this idea.",fix:"I agree with this idea.",why:"agree فعل، مش صفة، فمش بياخد am."},
+{en:"He go to school every day.",fix:"He goes to school every day.",why:"he/she/it في المضارع البسيط بتاخد s."},
+{en:"I have 20 years.",fix:"I am 20 years old.",why:"العمر بـ be مش have."},
+{en:"In my opinion, I think that…",fix:"In my opinion, …",why:"تكرار نفس المعنى مرتين."},
+{en:"people is very kind",fix:"people are very kind",why:"people جمع دايمًا."},
+{en:"i want to learn english.",fix:"I want to learn English.",why:"حروف كبيرة في أول الجملة وفي أسماء اللغات والبلاد."},
+{en:"Because I was tired, so I slept early.",fix:"Because I was tired, I slept early. / I was tired, so I slept early.",why:"because و so مش بيجوا مع بعض في نفس الجملة."}
+],
+checklist:["كل جملة فيها فعل وفاعل","الفعل متطابق مع الفاعل (he/she/it + s)","a / an / the صح","حرف كبير في أول الجملة + I + أسماء البلاد واللغات","أدوات ربط (and, but, because, so)","جملة افتتاحية وجملة ختامية","مفيش ترجمة حرفية من العربي","العدد بين 60 و120 كلمة للبرجراف"]
+};
+
+/* ============ الترجمة ============ */
+const TRANS=[
+{d:"ar",s:"أنا طالب في الجامعة.",a:"I am a student at the university.",h:"be + اسم"},
+{d:"ar",s:"اسمي يوسف وأنا من مصر.",a:"My name is Yousef and I am from Egypt.",h:"من = from"},
+{d:"ar",s:"عندي أخ واحد وأختان.",a:"I have one brother and two sisters.",h:"عندي = have"},
+{d:"ar",s:"أصحى في السادسة كل صباح.",a:"I get up at six every morning.",h:"get up + at"},
+{d:"ar",s:"هي تعمل في مستشفى في القاهرة.",a:"She works in a hospital in Cairo.",h:"she + s"},
+{d:"ar",s:"نحن ندرس الإنجليزية كل يوم.",a:"We study English every day.",h:""},
+{d:"ar",s:"أنا لا أحب القهوة.",a:"I don't like coffee.",h:"don't + الفعل"},
+{d:"ar",s:"هل تتكلم الإنجليزية؟",a:"Do you speak English?",h:"Do في السؤال"},
+{d:"ar",s:"أين تعيش؟",a:"Where do you live?",h:"Where + do"},
+{d:"ar",s:"كم عمرك؟",a:"How old are you?",h:"العمر بـ be"},
+{d:"ar",s:"الطقس حار جدًا اليوم.",a:"The weather is very hot today.",h:"very + صفة"},
+{d:"ar",s:"أنا جائع، أريد شيئًا آكل.",a:"I am hungry, I want something to eat.",h:"something to + فعل"},
+{d:"ar",s:"ذهبت إلى السوق أمس.",a:"I went to the market yesterday.",h:"go → went"},
+{d:"ar",s:"شاهدنا فيلمًا جيدًا الليلة الماضية.",a:"We watched a good film last night.",h:"+ ed"},
+{d:"ar",s:"لم أذهب إلى العمل أمس.",a:"I didn't go to work yesterday.",h:"didn't + مصدر"},
+{d:"ar",s:"هي كانت متعبة بعد العمل.",a:"She was tired after work.",h:"was"},
+{d:"ar",s:"سأساعدك في الواجب غدًا.",a:"I will help you with the homework tomorrow.",h:"will"},
+{d:"ar",s:"سنسافر إلى الإسكندرية في الصيف.",a:"We are going to travel to Alexandria in the summer.",h:"going to"},
+{d:"ar",s:"أين البنك من فضلك؟",a:"Where is the bank, please?",h:"Where is…?"},
+{d:"ar",s:"يجب أن تشرب ماء أكثر.",a:"You should drink more water.",h:"should + مصدر"},
+{d:"ar",s:"لازم أنهي الشغل قبل السادسة.",a:"I have to finish the work before six.",h:"have to"},
+{d:"ar",s:"هل يمكنك مساعدتي من فضلك؟",a:"Can you help me, please?",h:"Can you…?"},
+{d:"ar",s:"أعتقد أن الإنجليزية مهمة للعمل.",a:"I think English is important for work.",h:"I think + جملة كاملة"},
+{d:"ar",s:"تعلم الإنجليزية يفتح لك فرصًا كثيرة.",a:"Learning English opens many opportunities for you.",h:"الفعل + ing كفاعل"},
+{d:"ar",s:"أدرس الإنجليزية منذ سنتين.",a:"I have studied English for two years.",h:"for + مدة"},
+{d:"ar",s:"لم أزر لندن قبل ذلك.",a:"I have never visited London before.",h:"never + p.p."},
+{d:"ar",s:"البيت اتبنى سنة 1990.",a:"The house was built in 1990.",h:"passive"},
+{d:"ar",s:"لو درست كل يوم، هتنجح.",a:"If you study every day, you will pass.",h:"الشرط الأول"},
+{d:"ar",s:"لو كنت مكانك، كنت أخذت الوظيفة.",a:"If I were you, I would take the job.",h:"الشرط الثاني"},
+{d:"ar",s:"أفضل كتاب قرأته في حياتي هو هذا.",a:"This is the best book I have ever read.",h:"the best + present perfect"},
+{d:"ar",s:"القاهرة أكبر من الإسكندرية.",a:"Cairo is bigger than Alexandria.",h:"comparative"},
+{d:"ar",s:"من فضلك أرسل لي الملف على الإيميل.",a:"Please send me the file by email.",h:"send + شخص + شيء"},
+{d:"ar",s:"أنا قلق بشأن الامتحان.",a:"I am worried about the exam.",h:"worried about"},
+{d:"ar",s:"الاجتماع يبدأ في العاشرة.",a:"The meeting starts at ten.",h:"at + وقت"},
+{d:"ar",s:"اعتذرت لأني وصلت متأخرًا.",a:"I apologized because I arrived late.",h:"because"},
+{d:"ar",s:"قرأت المقال كله قبل ما أكتب البرجراف.",a:"I read the whole article before I wrote the paragraph.",h:"before + جملة"},
+{d:"en",s:"I have lived in Cairo for five years.",a:"أعيش في القاهرة منذ خمس سنوات.",h:"for + مدة"},
+{d:"en",s:"She doesn't like watching television at night.",a:"هي لا تحب مشاهدة التلفاز في الليل.",h:"doesn't + مصدر"},
+{d:"en",s:"We are going to visit our grandmother next Friday.",a:"سنزور جدتنا الجمعة القادمة.",h:"going to"},
+{d:"en",s:"If it rains tomorrow, we will stay at home.",a:"لو تمطر غدًا، سنبقى في البيت.",h:"الشرط الأول"},
+{d:"en",s:"This is the most useful lesson in the book.",a:"هذا هو الدرس الأكثر فائدة في الكتاب.",h:"the most + صفة طويلة"},
+{d:"en",s:"He was reading when the phone rang.",a:"كان يقرأ عندما رن التليفون.",h:"past continuous + past simple"},
+{d:"en",s:"The report will be finished by Sunday.",a:"سيتم إنهاء التقرير بحلول الأحد.",h:"passive مستقبل"},
+{d:"en",s:"I would rather stay at home than go out tonight.",a:"أفضل البقاء في البيت على الخروج الليلة.",h:"would rather … than"},
+{d:"en",s:"Learning a language needs patience and daily practice.",a:"تعلم اللغة يحتاج صبرًا وتدريبًا يوميًا.",h:"needs + اسم"},
+{d:"en",s:"You should not translate every word when you read.",a:"المفروض ما تترجمش كل كلمة وقت القراءة.",h:"when + جملة"},
+{d:"en",s:"Although the exam was difficult, she passed it easily.",a:"على الرغم من أن الامتحان كان صعبًا، نجحت فيه بسهولة.",h:"Although"},
+{d:"en",s:"My brother, who lives in Dubai, is a doctor.",a:"أخي، الذي يعيش في دبي، طبيب.",h:"who + جملة وصفية"},
+{d:"en",s:"By the time we arrived, the film had started.",a:"بحلول وقت وصولنا، كان الفيلم قد بدأ.",h:"past perfect"},
+{d:"en",s:"I have never seen such a beautiful place.",a:"لم أرَ مكانًا بهذا الجمال من قبل.",h:"such a + صفة + اسم"},
+{d:"en",s:"The more you practise, the better you become.",a:"كلما تمرنت أكثر، أصبحت أفضل.",h:"the more … the better"},
+{d:"en",s:"I am used to getting up early now.",a:"أنا معتاد على الاستيقاظ مبكرًا الآن.",h:"used to + ing"},
+{d:"en",s:"Could you explain this sentence again, please?",a:"هل يمكنك شرح هذه الجملة مرة أخرى، من فضلك؟",h:"Could you…?"},
+{d:"en",s:"It is important to review your mistakes regularly.",a:"من المهم مراجعة أخطائك بانتظام.",h:"It is + صفة + to + فعل"}
+];
+
+
+/* ================= أيقونات SVG ================= */
+const ICO={
+home:'<path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/>',
+book:'<rect x="4" y="3" width="15.5" height="18" rx="2.5"/><path d="M8.2 3v18"/>',
+cards:'<rect x="3" y="7.5" width="11.5" height="13.5" rx="2.5"/><path d="M7.5 4.2h10a2.3 2.3 0 0 1 2.3 2.3v10.5"/>',
+pencil:'<path d="M4 20h4L18.5 9.5a2.12 2.12 0 0 0-3-3L5 17z"/><path d="M14.5 6.5l3 3"/>',
+refresh:'<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4.5v4.2h-4.2"/>',
+chart:'<path d="M4.5 20V11"/><path d="M10.5 20V4.5"/><path d="M16.5 20v-6.5"/><path d="M2 20h20"/>',
+type:'<path d="M3.5 19 8.5 5l5 14"/><path d="M5.3 14.5h6.4"/><path d="M16 19h4.5"/>',
+fire:'<path d="M12 21a6 6 0 0 0 6-6c0-4.2-6-12-6-12S6 10.8 6 15a6 6 0 0 0 6 6z"/><path d="M12 17.6a2.6 2.6 0 0 0 2.6-2.6c0-1.9-2.6-5.2-2.6-5.2s-2.6 3.3-2.6 5.2a2.6 2.6 0 0 0 2.6 2.6z"/>',
+bolt:'<path d="M13 2.5 4.5 14h5.8l-1 7.5L18 10h-5.8z"/>',
+speaker:'<path d="M4 9.2h3L11 5.4v13.2L7 14.8H4z"/><path d="M15 8.7a5 5 0 0 1 0 6.6"/><path d="M17.6 6.2a8.6 8.6 0 0 1 0 11.6"/>',
+clock:'<circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.2 2"/>',
+headphones:'<path d="M4.2 15v-3a7.8 7.8 0 0 1 15.6 0v3"/><rect x="2.4" y="13.8" width="4.2" height="6.4" rx="1.8"/><rect x="17.4" y="13.8" width="4.2" height="6.4" rx="1.8"/>',
+check:'<path d="M4.5 12.6 9.4 17.5 19.5 6.5"/>',
+phone:'<rect x="6" y="2.6" width="12" height="18.8" rx="3.2"/><path d="M10.4 18.4h3.2"/>',
+trophy:'<path d="M8 4h8v5.2a4 4 0 0 1-8 0z"/><path d="M8 5.2H5.2v2a3 3 0 0 0 2.8 3"/><path d="M16 5.2h2.8v2a3 3 0 0 1-2.8 3"/><path d="M12 13.2v4"/><path d="M8.8 21h6.4"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/>',
+bulb:'<path d="M9.2 18.2h5.6"/><path d="M10.2 21h3.6"/><path d="M12 3a6 6 0 0 0-3.4 10.9v2.3h6.8v-2.3A6 6 0 0 0 12 3z"/>',
+globe:'<circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8"/><path d="M12 3.6c2.6 2.6 2.6 14.2 0 16.8-2.6-2.6-2.6-14.2 0-16.8z"/>'
+};
+function ico(n,s){const z=s||20;return '<svg class="ic" viewBox="0 0 24 24" width="'+z+'" height="'+z+'" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICO[n]||'')+'</svg>';}
+
+/* ================= الحالة والتخزين ================= */
+const KEY='engapp.v1';
+const DEF={xp:0,streak:0,last:'',days:{},lessons:{},words:{},read:{},trans:{},quiz:{r:0,w:0},writing:'',checks:{},seenRules:{},settings:{rate:0.9}};
+let S=(()=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');return Object.assign({},DEF,o,{settings:Object.assign({},DEF.settings,o.settings||{})});}catch(e){return JSON.parse(JSON.stringify(DEF));}})();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const dayNum=()=>Math.floor(Date.now()/86400000);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const $=s=>document.querySelector(s);
+/* يعزل الكلمات الإنجليزية جوه النص العربي عشان الترتيب ما يتلخبطش */
+const mix=t=>esc(t).replace(/[A-Za-z][A-Za-z0-9'’\/\-\+\.\,\:\;\?\!\u00B7 ]*/g,m=>'<span class="en">'+m.replace(/\s+$/,'')+'</span>'+(/\s+$/.test(m)?' ':''));
+
+function touchDay(){
+  const t=todayStr();
+  if(S.last!==t){
+    const y=new Date(Date.now()-86400000); const ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
+    S.streak=(S.last===ys)?(S.streak||0)+1:1; S.last=t;
+  }
+  S.days[t]=(S.days[t]||0);
+}
+function addXP(n){
+  S.xp=(S.xp||0)+n; touchDay(); S.days[todayStr()]=(S.days[todayStr()]||0)+n; save();
+}
+const LEVELXP=120;
+const userLevel=()=>Math.floor((S.xp||0)/LEVELXP)+1;
+
+/* ================= الصوت ================= */
+let VOICE=null, voicesReady=false;
+function pickVoice(){
+  if(!('speechSynthesis' in window))return;
+  const vs=speechSynthesis.getVoices()||[];
+  const en=vs.filter(v=>/^en(-|_|$)/i.test(v.lang||''));
+  VOICE=en.find(v=>/en[-_]US/i.test(v.lang)&&/natural|google|samantha|zira|aria/i.test(v.name))||en.find(v=>/en[-_]US/i.test(v.lang))||en.find(v=>/en[-_]GB/i.test(v.lang))||en[0]||null;
+  voicesReady=en.length>0;
+}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function say(text,slow){
+  if(!('speechSynthesis' in window)){toast('الصوت مش مدعوم في المتصفح ده');return;}
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(String(text));
+    u.lang='en-US'; if(VOICE)u.voice=VOICE;
+    u.rate=slow?0.55:(S.settings.rate||0.9); u.pitch=1;
+    speechSynthesis.speak(u);
+  }catch(e){toast('مش قادر أشغّل الصوت');}
+}
+function toast(msg){
+  const t=document.createElement('div'); t.className='toast'; t.innerHTML='<div>'+esc(msg)+'</div>';
+  document.body.appendChild(t); setTimeout(()=>t.remove(),1800);
+}
+
+/* ================= أدوات العرض ================= */
+const LVLABEL={A1:'A1 مبتدئ',A2:'A2 ما قبل المتوسط',B1:'B1 متوسط',B2:'B2 فوق المتوسط',C1:'C1 متقدم'};
+function header(){
+  return `<header class="top"><div class="brand"><span class="logo">EN</span> إنجليزي من الصفر</div><div class="spacer"></div>
+  <span class="pill">${ico("fire",15)} ${S.streak||0}</span><span class="pill">${ico("bolt",15)} ${S.xp||0}</span></header>`;
+}
+function audioBtn(text,label,slow){
+  return `<button class="audio${slow?' slow':''}" data-act="say" data-t="${esc(text)}"${slow?' data-slow="1"':''}>${slow?ico('clock',16):ico('speaker',16)} ${label||'اسمع'}</button>`;
+}
+function backBtn(href,label){return `<button class="back" data-act="go" data-h="${href}">→ ${label||'رجوع'}</button>`;}
+function bar(pct){return `<div class="bar"><i style="width:${Math.max(0,Math.min(100,pct))}%"></i></div>`;}
+
+/* ================= بيانات مشتقة ================= */
+const ALL_WORDS=[];
+Object.keys(VOCAB).forEach(lv=>VOCAB[lv].forEach((u,ui)=>u.w.forEach((w,wi)=>ALL_WORDS.push(Object.assign({},w,{lv,ui,wi,key:lv+':'+ui+':'+wi,unit:u.t})))));
+const WORDS_BY_LV=lv=>ALL_WORDS.filter(w=>w.lv===lv);
+const LESSONS=GRAMMAR;
+const wordState=k=>S.words[k]||null;
+const wordLearned=k=>{const s=wordState(k);return !!(s&&s.r>0);};
+function markWord(k,ok){
+  const s=S.words[k]||{b:0,due:0,r:0,w:0};
+  const iv=[0,1,2,4,7,15,30];
+  if(ok){s.r++;s.b=Math.min(5,(s.b||0)+1);}else{s.w++;s.b=0;}
+  s.due=dayNum()+iv[s.b||0];
+  S.words[k]=s; save();
+}
+const dueWords=()=>ALL_WORDS.filter(w=>{const s=wordState(w.key);return s&&s.due<=dayNum();});
+const learnedCount=lv=>WORDS_BY_LV(lv).filter(w=>wordLearned(w.key)).length;
+const lessonsDone=lv=>LESSONS.filter(l=>l.lv===lv&&S.lessons[l.id]).length;
+
+/* ================= الصفحة الرئيسية ================= */
+function home(){
+  const lvl=userLevel(), inLvl=(S.xp||0)%LEVELXP;
+  const nextLesson=LESSONS.find(l=>!S.lessons[l.id]);
+  const due=dueWords().length;
+  const totalLearned=ALL_WORDS.filter(w=>wordLearned(w.key)).length;
+  const g=document.createElement('div');
+  g.innerHTML=header()+`
+  <div class="card" style="background:linear-gradient(150deg,#0e7c66,#12a086);color:#fff;border:0">
+    <div class="row between"><div><div style="font-size:13px;opacity:.85">مستواك الحالي</div><div style="font-size:26px;font-weight:800">Level ${lvl}</div></div>
+    <div style="text-align:center"><div style="font-size:22px;font-weight:800">${totalLearned}</div><div style="font-size:11px;opacity:.85">كلمة اتعلمتها</div></div></div>
+    <div style="margin-top:10px;background:rgba(255,255,255,.25);border-radius:999px;height:8px;overflow:hidden"><div style="width:${inLvl/LEVELXP*100}%;height:100%;background:#fff;border-radius:999px"></div></div>
+    <div style="font-size:12px;opacity:.9;margin-top:6px">${inLvl} من ${LEVELXP} نقطة للمستوى القادم</div>
+  </div>
+
+  <div class="grid">
+    <div class="tile" data-act="go" data-h="#/learn"><span class="ico">${ico("book",24)}</span><b>ابدأ من الصفر</b><span>الحروف والنطق والقواعد بالترتيب</span></div>
+    <div class="tile" data-act="go" data-h="#/vocab"><span class="ico">${ico("cards",24)}</span><b>الكلمات</b><span>${ALL_WORDS.length} كلمة بمعناها ونطقها</span></div>
+    <div class="tile" data-act="go" data-h="#/practice"><span class="ico">${ico("pencil",24)}</span><b>تدريبات وأسئلة</b><span>اختيار · ملء فراغ · ترتيب جملة</span></div>
+    <div class="tile" data-act="go" data-h="#/review"><span class="ico">${ico("refresh",24)}</span><b>المراجعة</b><span>${due} كلمة مستنية مراجعة</span></div>
+  </div>
+
+  ${nextLesson?`<div class="card"><div class="small muted">الدرس الجاي</div><div style="font-weight:800;font-size:17px;margin:4px 0">${esc(nextLesson.t)}</div>
+    <div class="small muted">${esc(nextLesson.sub)} · ${nextLesson.lv}</div>
+    <button class="btn wide" style="margin-top:10px" data-act="go" data-h="#/lesson/${nextLesson.id}">افتح الدرس</button></div>`:
+    `<div class="card center"><b>خلصت كل دروس القواعد</b><div class="small muted">روح للتدريبات والمراجعة عشان تثبّت اللي اتعلمته.</div></div>`}
+
+  <h2>مسار التعلّم</h2>
+  <div class="toc">
+    ${[['phonics','type','الحروف والنطق من الأول'],['grammar','book','القواعد من الصفر للاحتراف'],['reading','globe','قراءة بقطع مترجمة'],['writing','pencil','الكتابة والبرجراف'],['translate','refresh','الترجمة عربي ↔ إنجليزي'],['progress','chart','تقدمي وإحصائياتي']]
+      .map(x=>`<a href="#/${x[0]}"><span class="n">${ico(x[1],15)}</span><span class="t">${x[2]}</span><span class="lv">›</span></a>`).join('')}
+  </div>
+  <div class="card center small muted" style="margin-top:16px">اشتغل أوفلاين بعد أول تحميل · كل تقدمك محفوظ على جهازك</div>
+  <button class="btn ghost wide" id="installBtn" style="display:none">${ico("phone",18)} ثبّت التطبيق على الشاشة الرئيسية</button>`;
+  return g.innerHTML;
+}
+
+/* ================= الحروف والنطق ================= */
+function phonics(){
+  const seen=Object.keys(S.seenRules||{}).length;
+  return header()+backBtn('#/learn','تعلّم')+`
+  <h1>الحروف والنطق</h1>
+  <p class="muted small">ابدأ من هنا. اضغط على أي حرف تسمع اسمه وصوته وكلمة عليها. بعد الحروف في قواعد قراءة تخليك تقرا أي كلمة إنجليزية.</p>
+  <h2>الحروف الـ 26</h2>
+  <div class="letter-grid">
+    ${LETTERS.map((l,i)=>`<div class="letter" data-act="letter" data-i="${i}"><b class="en">${esc(l.l)}</b><span>${esc(l.n)}</span></div>`).join('')}
+  </div>
+  <div id="letterBox"></div>
+  <h2>قواعد القراءة والنطق</h2>
+  <p class="small muted">${seen} من ${RULES.length} قاعدة اتقرأت</p>
+  ${RULES.map((r,i)=>`<details ${S.seenRules&&S.seenRules['r'+i]?'':''}>
+    <summary>${i+1}. ${mix(r.t)}</summary>
+    <p class="small">${mix(r.b)}</p>
+    ${r.ex.map(e=>`<div class="ex"><div class="row between"><span class="en" style="font-weight:700">${esc(e.en)}</span>${audioBtn(e.en,'','')}</div><div class="ar">${esc(e.ar)}</div></div>`).join('')}
+    <button class="btn sm soft" data-act="seenRule" data-i="${i}">${S.seenRules&&S.seenRules['r'+i]?'✅ اتقرأت':'علّم كقاعدة اتقرأت (+2)'}</button>
+  </details>`).join('')}`;
+}
+function letterBox(i){
+  const l=LETTERS[i];
+  return `<div class="card">
+    <div class="row between"><div><div class="en" style="font-size:30px;font-weight:800">${esc(l.l)}</div><div class="small muted">الاسم: ${esc(l.n)} · الصوت: <span class="en">${esc(l.s)}</span></div></div>
+    <div class="row" style="gap:6px">${audioBtn(l.l.replace(/\s.*/,''),'الحرف')}${audioBtn(l.ex,'الكلمة',true)}</div></div>
+    <div class="ex" style="margin-top:12px"><div class="en" style="font-weight:700;font-size:18px">${esc(l.ex)}</div><div class="ar">${esc(l.exAr)}</div></div>
+    <div class="tip">${esc(l.tip)}</div>
+  </div>`;
+}
+
+/* ================= الكلمات ================= */
+function vocab(){
+  const lvls=Object.keys(VOCAB);
+  return header()+backBtn('#/home','الرئيسية')+`
+  <h1>الكلمات</h1>
+  <p class="muted small">كل كلمة فيها: المعنى العربي، النطق بالعربي، صوت إنجليزي، وجملة كاملة. اضغط على الكلمة تفتح بطاقتها.</p>
+  ${lvls.map(lv=>`
+    <div class="row between" style="margin-top:18px"><h2 style="margin:0">${LVLABEL[lv]||lv}</h2><span class="chip">${learnedCount(lv)}/${WORDS_BY_LV(lv).length}</span></div>
+    ${bar(learnedCount(lv)/WORDS_BY_LV(lv).length*100)}
+    <div class="toc" style="margin-top:10px">
+      ${VOCAB[lv].map((u,i)=>{const tot=u.w.length,dn=u.w.filter((w,wi)=>wordLearned(lv+':'+i+':'+wi)).length;
+        return `<a href="#/unit/${lv}/${i}" class="${dn===tot?'done':''}"><span class="n">${i+1}</span><span class="t">${esc(u.t)}<div class="lv">${dn}/${tot} كلمة</div></span><span class="lv">›</span></a>`;}).join('')}
+    </div>`).join('')}
+  <div class="card"><b>المستويات الأعلى (B1 · B2 · C1)</b><div class="small muted">الهيكل جاهز ومحتواه هيتضاف في التحديث الجاي. لحد ساعتها خلّص A1 و A2 كويس — هما اللي بيمثلوا 80% من الكلام اليومي.</div></div>`;
+}
+function unit(lv,ui){
+  const u=VOCAB[lv]&&VOCAB[lv][ui]; if(!u)return vocab();
+  return header()+backBtn('#/vocab','الكلمات')+`
+  <h1>${esc(u.t)}</h1><div class="row"><span class="chip">${LVLABEL[lv]||lv}</span><span class="small muted">${u.w.length} كلمة</span></div>
+  <div class="card" style="padding:6px 14px">
+    ${u.w.map((w,wi)=>{const k=lv+':'+ui+':'+wi;return `<div class="word-row" data-act="go" data-h="#/word/${lv}/${ui}/${wi}">
+      <span class="grow"><div class="w en">${esc(w.e)}</div><div class="m">${esc(w.a)} · ${esc(w.s)}</div></span>
+      ${wordLearned(k)?'<span class="done-badge">✓</span>':''}
+      <button class="audio" data-act="say" data-t="${esc(w.e)}">${ico('speaker',16)}</button></div>`;}).join('')}
+  </div>
+  <button class="btn wide" data-act="quizUnit" data-lv="${lv}" data-u="${ui}">اختبر نفسك في الوحدة (${u.w.length} أسئلة)</button>`;
+}
+function wordPage(lv,ui,wi){
+  const u=VOCAB[lv]&&VOCAB[lv][ui]; if(!u)return vocab();
+  const w=u.w[wi]; if(!w)return vocab();
+  const k=lv+':'+ui+':'+wi, st=wordState(k);
+  const next=(wi+1<u.w.length)?`#/word/${lv}/${ui}/${wi+1}`:`#/unit/${lv}/${ui}`;
+  const prev=wi>0?`#/word/${lv}/${ui}/${wi-1}`:'#/unit/'+lv+'/'+ui;
+  return header()+backBtn('#/unit/'+lv+'/'+ui,u.t)+`
+  <div class="flash">
+    <div class="small muted">${LVLABEL[lv]||lv}</div>
+    <div class="big en">${esc(w.e)}</div>
+    <div class="say">${esc(w.s)}</div>
+    <div style="font-size:20px;font-weight:700;margin:6px 0">${esc(w.a)}</div>
+    <div class="row" style="justify-content:center;gap:8px;margin-top:10px">${audioBtn(w.e,'اسمع النطق')}${audioBtn(w.e,'ببطء',true)}</div>
+    ${st?`<div class="small muted" style="margin-top:10px">صح ${st.r} · غلط ${st.w}</div>`:''}
+  </div>
+  <div class="card">
+    <div class="small muted">الكلمة في جملة</div>
+    <div class="ex" style="margin-top:6px"><div class="row between"><span class="en" style="font-size:17px;font-weight:700">${esc(w.x)}</span>${audioBtn(w.x,'','')}</div><div class="ar">${esc(w.xa)}</div></div>
+    ${audioBtn(w.x,'اسمع الجملة ببطء',true)}
+  </div>
+  <div class="row" style="gap:8px;margin-top:12px">
+    <button class="btn ghost sm" data-act="go" data-h="${prev}">السابق</button>
+    <button class="btn sm" style="flex:1" data-act="wordOk" data-k="${k}" data-next="${next}">حفظتها ✓ (+3)</button>
+    <button class="btn gray sm" data-act="go" data-h="${next}">التالي</button>
+  </div>`;
+}
+
+/* ================= القواعد ================= */
+function grammar(){
+  return header()+backBtn('#/learn','تعلّم')+`
+  <h1>القواعد من الصفر</h1>
+  <p class="muted small">الترتيب مقصود: كل درس مبني على اللي قبله. اقرأ الدرس، اسمع الأمثلة، وجاوب على الأسئلة في الآخر.</p>
+  ${['A1','A2'].map(lv=>`<div class="row between" style="margin-top:16px"><h2 style="margin:0">${LVLABEL[lv]}</h2><span class="chip">${lessonsDone(lv)}/${LESSONS.filter(l=>l.lv===lv).length}</span></div>${bar(lessonsDone(lv)/LESSONS.filter(l=>l.lv===lv).length*100)}
+  <div class="toc" style="margin-top:10px">
+    ${LESSONS.filter(l=>l.lv===lv).map((l,i)=>`<a href="#/lesson/${l.id}" class="${S.lessons[l.id]?'done':''}"><span class="n">${S.lessons[l.id]?'✓':i+1}</span><span class="t">${mix(l.t)}<div class="lv">${mix(l.sub)}</div></span></a>`).join('')}
+  </div>`).join('')}`;
+}
+function lesson(id){
+  const l=LESSONS.find(x=>x.id===id); if(!l)return grammar();
+  return header()+backBtn('#/grammar','القواعد')+`
+  <div class="row"><span class="chip">${l.lv}</span>${S.lessons[l.id]?'<span class="done-badge">✓ خلصته</span>':''}</div>
+  <h1>${mix(l.t)}</h1><div class="small muted">${mix(l.sub)}</div>
+  <div class="card"><p style="margin:0">${mix(l.intro)}</p></div>
+  <h2>القاعدة</h2>
+  ${l.rules.map(r=>`<div class="rule"><b>${mix(r.p)}</b><div class="small">${mix(r.e)}</div></div>`).join('')}
+  <h2>أمثلة بالنطق</h2>
+  ${l.ex.map(e=>`<div class="ex"><div class="row between"><span class="en" style="font-weight:700">${esc(e.en)}</span>${audioBtn(e.en,'','')}</div><div class="ar">${esc(e.ar)}</div></div>`).join('')}
+  <h2>أخطاء شائعة</h2>
+  ${l.mis.map(m=>`<div class="mistake">${m}</div>`).join('')}
+  <div class="tip">${ico("bulb",16)} ${mix(l.tip)}</div>
+  <h2>اختبر نفسك</h2>
+  <div id="lessonQuiz">${l.q.map((q,qi)=>`<div class="card" data-lq="${qi}"><div style="font-weight:700;margin-bottom:6px">${esc(q.q)}</div>
+    ${q.o.map((o,oi)=>`<button class="opt en" data-act="lessonQ" data-l="${l.id}" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`).join('')}
+    <div class="small" data-fb="${qi}"></div></div>`).join('')}</div>
+  <button class="btn wide" style="margin-top:6px" data-act="lessonDone" data-id="${l.id}">${S.lessons[l.id]?'✅ الدرس مكتمل':'خلصت الدرس (+15)'}</button>`;
+}
+
+/* ================= القراءة ================= */
+function reading(){
+  return header()+backBtn('#/learn','تعلّم')+`
+  <h1>القراءة</h1>
+  <p class="muted small">قطع متدرجة من A1 لـ B1. كل قطعة: نص إنجليزي، ترجمة عربية كاملة لكل فقرة، كلمات صعبة بالنطق، وأسئلة فهم.</p>
+  <div class="toc">
+    ${READING.map((r,i)=>`<a href="#/read/${r.id}" class="${S.read[r.id]?'done':''}"><span class="n">${S.read[r.id]?'✓':i+1}</span><span class="t">${esc(r.t)}<div class="lv">${esc(r.tAr)} · ${r.lv} · ${r.min} دقيقة</div></span></a>`).join('')}
+  </div>`;
+}
+function readPage(id){
+  const r=READING.find(x=>x.id===id); if(!r)return reading();
+  return header()+backBtn('#/reading','القراءة')+`
+  <div class="row"><span class="chip">${r.lv}</span><span class="small muted">${r.min} دقيقة قراءة</span></div>
+  <h1 class="en" style="direction:ltr;text-align:left">${esc(r.t)}</h1><div class="small muted">${esc(r.tAr)}</div>
+  <div class="card passage">
+    ${r.ps.map((p,pi)=>`<div>
+      <p class="en" style="margin-bottom:2px">${esc(p.en)}</p>
+      <div class="row" style="gap:6px">${audioBtn(p.en,'اسمع الفقرة')}${audioBtn(p.en,'ببطء',true)}<button class="btn sm gray" data-act="toggleAr" data-i="${pi}">الترجمة</button></div>
+      <div class="ar small" id="ar${pi}" style="display:none;margin-top:6px">${esc(p.ar)}</div>
+    </div>`).join('')}
+  </div>
+  <button class="btn soft wide" data-act="showAllAr">إظهار الترجمة كلها</button>
+  <h2>كلمات صعبة</h2>
+  <div class="card" style="padding:6px 14px">
+    ${r.words.map(w=>`<div class="word-row"><span class="grow"><span class="w en">${esc(w.e)}</span> <span class="m">${esc(w.a)} · ${esc(w.s)}</span></span><button class="audio" data-act="say" data-t="${esc(w.e)}">${ico('speaker',16)}</button></div>`).join('')}
+  </div>
+  <h2>أسئلة الفهم</h2>
+  ${r.q.map((q,qi)=>`<div class="card"><div style="font-weight:700;margin-bottom:6px">${esc(q.q)}</div>
+    ${q.o.map((o,oi)=>`<button class="opt en" data-act="readQ" data-r="${r.id}" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`).join('')}
+    <div class="small" data-rfb="${qi}"></div></div>`).join('')}
+  <button class="btn wide" data-act="readDone" data-id="${r.id}">${S.read[r.id]?'✅ القطعة مكتملة':'خلصت القطعة (+15)'}</button>`;
+}
+
+/* ================= الكتابة ================= */
+function writing(){
+  const wc=(S.writing||'').trim().split(/\s+/).filter(Boolean).length;
+  return header()+backBtn('#/learn','تعلّم')+`
+  <h1>الكتابة: من الجملة للمقال</h1>
+  <p class="muted small">${esc(WRITING.intro)}</p>
+  <h2>المستويات</h2>
+  ${WRITING.levels.map((l,i)=>`<div class="card"><b>${mix(l.t)}</b><p class="small" style="margin:6px 0">${mix(l.d)}</p>
+    ${(l.ex||[]).map(e=>`<div class="ex"><div class="row between"><span class="en" style="font-weight:700">${esc(e.en)}</span>${audioBtn(e.en,'','')}</div>${e.ar?`<div class="ar">${esc(e.ar)}</div>`:''}</div>`).join('')}
+    ${l.tip?`<div class="tip">${esc(l.tip)}</div>`:''}</div>`).join('')}
+
+  <h2 id="howto">ازاي تحل برجراف (خطوة بخطوة)</h2>
+  <p class="small muted">الطريقة دي تنفع مع أي سؤال برجراف في امتحان أو شغل. 7 خطوات بس.</p>
+  ${WRITING.solveSteps.map(s=>`<div class="card"><div class="row" style="align-items:flex-start"><span class="chip" style="flex:none">${s.n}</span><div><b>${mix(s.t)}</b><p class="small" style="margin:6px 0 0">${mix(s.d)}</p>
+    <div class="rule" style="margin-top:8px"><span class="en">${esc(s.ex)}</span></div></div></div></div>`).join('')}
+
+  <h2>قوالب جاهزة</h2>
+  <p class="small muted">خد القالب واملأ الأقواس بكلامك. القوالب دي بتغطي 90% من أسئلة البرجراف.</p>
+  ${WRITING.templates.map(t=>`<details><summary>${mix(t.n)}</summary>
+    <p class="small">${mix(t.ar)}</p>
+    <div class="rule en" style="direction:ltr;text-align:left">${esc(t.tpl)}</div>
+    <div class="small muted">مثال محلول:</div>
+    <div class="ex"><div class="row between"><span class="en" style="font-size:14.5px">${esc(t.ex)}</span>${audioBtn(t.ex,'','')}</div></div>
+  </details>`).join('')}
+
+  <h2>برجراف محلول بالكامل</h2>
+  <div class="card"><b class="en" style="direction:ltr;display:block;text-align:left">${esc(WRITING.model.title)}</b>
+    ${WRITING.model.ps.map(p=>`<div class="ex"><div class="en">${esc(p.en)}</div><div class="ar">↩ ${esc(p.note)}</div></div>`).join('')}
+    <div class="small muted">${WRITING.model.words} كلمة · ${WRITING.model.ps.length} جمل</div>
+    ${audioBtn(WRITING.model.ps.map(p=>p.en).join(' '),'اسمع البرجراف كله')}
+  </div>
+
+  <h2>المقال (Essay)</h2>
+  <div class="card"><ol>${WRITING.essay.steps.map(s=>`<li>${mix(s)}</li>`).join('')}</ol><div class="tip">${mix(WRITING.essay.tip)}</div></div>
+
+  <h2>أدوات الربط</h2>
+  <div class="card">${WRITING.connectors.map(c=>`<div style="margin:6px 0"><span class="chip gray">${esc(c.g)}</span> <span class="en small">${c.i.map(esc).join(' · ')}</span></div>`).join('')}</div>
+
+  <h2>أخطاء بتتكرر في الكتابة</h2>
+  ${WRITING.mistakes.map(m=>`<div class="mistake"><div class="en">❌ ${esc(m.en)}</div><div class="en">✅ ${esc(m.fix)}</div><div class="small muted">${mix(m.why)}</div></div>`).join('')}
+
+  <h2>اكتب برجرافك واتأكد بنفسك</h2>
+  <div class="card">
+    <div class="small muted">اكتب هنا. عدد الكلمات: <b id="wc">${wc}</b> (الهدف 60-120)</div>
+    <textarea id="wtext" class="txt" style="margin-top:8px;min-height:150px;font-size:15px" placeholder="Write your paragraph here…">${esc(S.writing||'')}</textarea>
+    <div class="small muted" style="margin-top:10px">تشيك ليست قبل ما تسلّم:</div>
+    ${WRITING.checklist.map((c,i)=>`<label class="row small" style="margin:6px 0;gap:8px"><input type="checkbox" data-act="check" data-i="${i}" ${S.checks&&S.checks['c'+i]?'checked':''}> ${esc(c)}</label>`).join('')}
+  </div>`;
+}
+
+/* ================= الترجمة ================= */
+let TRFILTER='all';
+function translate(){
+  const items=TRANS.filter(t=>TRFILTER==='all'||t.d===TRFILTER);
+  const done=Object.keys(S.trans||{}).length;
+  return header()+backBtn('#/learn','تعلّم')+`
+  <h1>الترجمة</h1>
+  <p class="muted small">${TRANS.length} جملة للتدريب في الاتجاهين. اترجم في دماغك أو على ورق، بعدين اضغط «شوف الإجابة» وقارن. الصح بيتحسب في تقدمك.</p>
+  <div class="seg">
+    <button class="${TRFILTER==='all'?'on':''}" data-act="trFilter" data-f="all">الكل (${TRANS.length})</button>
+    <button class="${TRFILTER==='ar'?'on':''}" data-act="trFilter" data-f="ar">عربي → إنجليزي</button>
+    <button class="${TRFILTER==='en'?'on':''}" data-act="trFilter" data-f="en">إنجليزي → عربي</button>
+  </div>
+  <div class="small muted">اتحلّت: ${done} من ${TRANS.length}</div>
+  ${items.map(t=>{const i=TRANS.indexOf(t);const st=S.trans&&S.trans[i];return `<div class="card">
+    <div class="row between"><span class="chip ${t.d==='ar'?'':'a2'}">${t.d==='ar'?'عربي → إنجليزي':'إنجليزي → عربي'}</span>${st?`<span class="done-badge">${st==='r'?'✓ صح':'راجعها'}</span>`:''}</div>
+    <div style="font-size:17px;font-weight:700;margin:8px 0" class="${t.d==='en'?'en':''}">${esc(t.s)}</div>
+    ${t.d==='en'?audioBtn(t.s,'اسمع الجملة'):''}
+    <div id="tra${i}" style="display:none;margin-top:10px">
+      <div class="ex"><div class="en" style="font-weight:700">${esc(t.a)}</div>${t.d==='ar'?audioBtn(t.a,'اسمع الإجابة'):''}${t.h?`<div class="ar small">${ico("bulb",14)} ${mix(t.h)}</div>`:''}</div>
+      <div class="row" style="gap:8px"><button class="btn sm" data-act="trGrade" data-i="${i}" data-ok="1">جبتها ✓ (+2)</button><button class="btn gray sm" data-act="trGrade" data-i="${i}" data-ok="0">مش جبتها</button></div>
+    </div>
+    <button class="btn soft sm" style="margin-top:8px" data-act="trShow" data-i="${i}">شوف الإجابة</button>
+  </div>`;}).join('')}
+  <div class="card"><b>قواعد الترجمة من العربي للإنجليزي</b>
+    <ul class="small"><li>الترتيب: فاعل + فعل + باقي الجملة. «أنا أشرب الشاي» → I drink tea.</li>
+    <li>مفيش فاعل مستتر: العربي يقول «ذهبت» والإنجليزي لازم I went.</li>
+    <li>«عندي» = I have · «فيه» = there is/are · «عمري 20» = I am 20 years old.</li>
+    <li>مفيش «ال» في المعنى العام: I like books مش I like the books.</li>
+    <li>الصفة قبل الاسم: «بيت كبير» → a big house.</li></ul></div>`;
+}
+
+/* ================= محرّك الأسئلة ================= */
+let Q=null, QS={};
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const pick=(a,n)=>shuffle(a).slice(0,n);
+function uniq(a){return a.filter((v,i)=>a.indexOf(v)===i);}
+
+function vocabItems(lv,n,kind){
+  const pool=WORDS_BY_LV(lv).slice();
+  const weak=pool.filter(w=>{const s=wordState(w.key);return s&&s.w>0;});
+  const chosen=uniq(pick(weak,3).concat(pick(pool,n))).slice(0,n);
+  const near=w=>{const a=ALL_WORDS.filter(x=>x.lv===w.lv&&x.ui===w.ui&&x.a!==w.a);return a.length>=3?a:pool;};
+  return chosen.map(w=>{
+    const others=pick(near(w),3);
+    if(kind==='listen'){
+      return {t:'mcq',audio:w.e,q:'اسمع الكلمة واختار الصح',opts:shuffle([w.e].concat(others.map(x=>x.e))).map(o=>({x:o,ok:o===w.e})),key:w.key,en:true};
+    }
+    if(kind==='ar'){
+      return {t:'mcq',q:w.a,sub:'اختار الكلمة الإنجليزية الصح',opts:shuffle([w.e].concat(others.map(x=>x.e))).map(o=>({x:o,ok:o===w.e})),key:w.key,en:true};
+    }
+    return {t:'mcq',q:w.e,sub:'اختار المعنى العربي الصح',opts:shuffle([w.a].concat(others.map(x=>x.a))).map(o=>({x:o,ok:o===w.a})),key:w.key,en:true};
+  });
+}
+function fillItems(lv,n){
+  return pick(WORDS_BY_LV(lv),n).map(w=>{
+    const rx=new RegExp('\\b'+w.e.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');
+    let q=w.x.replace(rx,'____'); if(q===w.x)q=w.x+' → ____';
+    return {t:'fill',q:q,sub:'اكتب الكلمة الناقصة',ans:w.e,key:w.key,en:true,ar:w.a};
+  });
+}
+function orderItems(lv,n){
+  return pick(WORDS_BY_LV(lv),n).map(w=>{
+    const words=w.x.replace(/\s+/g,' ').trim().split(' ');
+    if(words.length<3||words.length>9)return null;
+    return {t:'order',q:'رتب الكلمات لتكوين جملة صحيحة',sub:w.xa,words:shuffle(words),ans:words.join(' '),key:w.key,en:true};
+  }).filter(Boolean);
+}
+function buildItems(kind,lv,n){
+  n=n||10;
+  if(kind==='vocab')return vocabItems(lv,n,'mean');
+  if(kind==='vocab-ar')return vocabItems(lv,n,'ar');
+  if(kind==='listen')return vocabItems(lv,n,'listen');
+  if(kind==='fill')return fillItems(lv,n);
+  if(kind==='order')return orderItems(lv,n);
+  if(kind==='grammar'){
+    const pool=[]; LESSONS.filter(l=>!lv||l.lv===lv).forEach(l=>l.q.forEach(q=>pool.push({t:'mcq',q:q.q,sub:l.t,opts:q.o.map((o,i)=>({x:o,ok:i===q.a})),en:true})));
+    return pick(pool,n);
+  }
+  if(kind==='reading'){
+    const pool=[]; READING.forEach(r=>r.q.forEach(q=>pool.push({t:'mcq',q:q.q,sub:r.t,opts:q.o.map((o,i)=>({x:o,ok:i===q.a})),en:true})));
+    return pick(pool,n);
+  }
+  if(kind==='trans'){
+    return pick(TRANS,Math.min(n,TRANS.length)).map(t=>({t:'mcq',q:'إيه الترجمة الصح؟',sub:t.s,opts:shuffle([t.a].concat(pick(TRANS.filter(x=>x.a!==t.a),3).map(x=>x.a))).map(o=>({x:o,ok:o===t.a})),en:false}));
+  }
+  return [];
+}
+function startQuiz(kind,lv,n){
+  const items=buildItems(kind,lv,n);
+  if(!items.length){toast('مفيش أسئلة كفاية');return;}
+  Q={kind,lv,items,i:0,right:0,wrong:0,answered:false};
+  if(location.hash==='#/quiz'){render();}else{location.hash='#/quiz';}
+}
+
+function practice(){
+  return header()+backBtn('#/home','الرئيسية')+`
+  <h1>تدريبات وأسئلة</h1>
+  <p class="muted small">اختار نوع التدريب والمستوى. كل تدريب 10 أسئلة، والنتيجة بتتسجل في تقدمك والكلمات الغلط بترجعلك في المراجعة.</p>
+  <h2>الكلمات</h2>
+  <div class="grid">
+    <div class="tile" data-act="quiz" data-k="vocab" data-lv="A1"><span class="ico">${ico("type",24)}</span><b>كلمة ← معناها</b><span>اختيار من متعدد · A1</span></div>
+    <div class="tile" data-act="quiz" data-k="vocab-ar" data-lv="A1"><span class="ico">${ico("refresh",24)}</span><b>معناها ← الكلمة</b><span>عكسي · A1</span></div>
+    <div class="tile" data-act="quiz" data-k="vocab" data-lv="A2"><span class="ico">${ico("type",24)}</span><b>كلمة ← معناها</b><span>اختيار من متعدد · A2</span></div>
+    <div class="tile" data-act="quiz" data-k="listen" data-lv="A1"><span class="ico">${ico("headphones",24)}</span><b>استماع</b><span>اسمع واختار الكلمة</span></div>
+  </div>
+  <h2>ملء الفراغ وترتيب الجملة</h2>
+  <div class="grid">
+    <div class="tile" data-act="quiz" data-k="fill" data-lv="A1"><span class="ico">${ico("pencil",24)}</span><b>ملء الفراغ</b><span>اكتب الكلمة · A1</span></div>
+    <div class="tile" data-act="quiz" data-k="fill" data-lv="A2"><span class="ico">${ico("pencil",24)}</span><b>ملء الفراغ</b><span>اكتب الكلمة · A2</span></div>
+    <div class="tile" data-act="quiz" data-k="order" data-lv="A1"><span class="ico">${ico("book",24)}</span><b>ترتيب الجملة</b><span>رتب الكلمات · A1</span></div>
+    <div class="tile" data-act="quiz" data-k="order" data-lv="A2"><span class="ico">${ico("book",24)}</span><b>ترتيب الجملة</b><span>رتب الكلمات · A2</span></div>
+  </div>
+  <h2>القواعد والقراءة والترجمة</h2>
+  <div class="grid">
+    <div class="tile" data-act="quiz" data-k="grammar" data-lv="A1"><span class="ico">${ico("book",24)}</span><b>قواعد A1</b><span>أسئلة على كل درس</span></div>
+    <div class="tile" data-act="quiz" data-k="grammar" data-lv="A2"><span class="ico">${ico("book",24)}</span><b>قواعد A2</b><span>أسئلة على كل درس</span></div>
+    <div class="tile" data-act="quiz" data-k="reading" data-lv=""><span class="ico">${ico("globe",24)}</span><b>فهم القراءة</b><span>من القطع المترجمة</span></div>
+    <div class="tile" data-act="quiz" data-k="trans" data-lv=""><span class="ico">${ico("refresh",24)}</span><b>الترجمة</b><span>اختار الترجمة الصح</span></div>
+  </div>
+  <div class="card"><b>نصيحة</b><div class="small muted">سيب الاختيار من متعدد في الآخر. الأول افهم الكلمة من بطاقتها، وبعدها اختبر نفسك. الأسئلة اللي بتغلط فيها بترجعلك لوحدها في المراجعة.</div></div>`;
+}
+
+function quizView(){
+  if(!Q)return practice();
+  const it=Q.items[Q.i];
+  if(!it)return quizResult();
+  const pct=Math.round(Q.i/Q.items.length*100);
+  let body='';
+  if(it.t==='mcq'){
+    body=`<div style="font-size:${it.en?'26px':'20px'};font-weight:800;margin:10px 0" class="${it.en?'en':''}">${esc(it.q)}</div>
+      ${it.audio?`<div style="margin-bottom:6px">${audioBtn(it.audio,'اسمع الكلمة',true)}</div>`:''}
+      ${it.sub?`<div class="small muted" style="margin-bottom:6px">${esc(it.sub)}</div>`:''}
+      <div id="opts">${it.opts.map((o,oi)=>`<button class="opt ${it.en?'en':''}" data-act="qmcq" data-o="${oi}">${esc(o.x)}</button>`).join('')}</div>`;
+  }else if(it.t==='fill'){
+    body=`<div class="small muted">${esc(it.sub)}</div>
+      <div class="en" style="font-size:19px;font-weight:700;margin:10px 0;direction:ltr;text-align:left">${esc(it.q)}</div>
+      <input class="txt en" id="fillIn" placeholder="type the word…" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="btn wide" style="margin-top:10px" data-act="qfill">تحقق</button>`;
+  }else if(it.t==='order'){
+    QS.slot=QS.slot||[];
+    body=`<div class="small muted">${esc(it.sub)}</div>
+      <div class="slot en" id="slot">${QS.slot.map((w,i)=>`<button data-act="qunpick" data-i="${i}">${esc(w)}</button>`).join('')||'<span class="small muted">اضغط الكلمات بالترتيب…</span>'}</div>
+      <div class="tokens en" id="tokens">${it.words.map((w,i)=>`<button data-act="qpick" data-i="${i}" class="${QS.slot.includes(w+'#'+i)?'used':''}">${esc(w)}</button>`).join('')}</div>
+      <button class="btn wide" style="margin-top:10px" data-act="qorder">تحقق</button>`;
+  }
+  return header()+backBtn('#/practice','التدريبات')+`
+  <div class="row between small muted"><span>سؤال ${Q.i+1} من ${Q.items.length}</span><span>✓ ${Q.right} · ✗ ${Q.wrong}</span></div>
+  ${bar(pct)}
+  <div class="card">${body}<div id="qfb" style="margin-top:10px"></div>
+    <div id="qnext" style="display:none;margin-top:10px"><button class="btn wide" data-act="qnext">السؤال اللي بعده →</button></div>
+  </div>`;
+}
+function quizResult(){
+  const tot=Q.right+Q.wrong||1, acc=Math.round(Q.right/tot*100);
+  return header()+`
+  <div class="card center" style="padding:26px 16px">
+    <div style="color:var(--brand)">${ico(acc>=80?"trophy":"check",46)}</div>
+    <h1 style="margin:6px 0">${Q.right} من ${Q.right+Q.wrong}</h1>
+    <div class="small muted">دقة ${acc}%</div>
+    <div style="margin:14px 0">${bar(acc)}</div>
+    <div class="small muted">الكلمات اللي غلطت فيها رجعت لقائمة المراجعة عشان تثبت.</div>
+  </div>
+  <button class="btn wide" data-act="qrestart">أعد نفس التدريب</button>
+  <button class="btn ghost wide" style="margin-top:8px" data-act="go" data-h="#/practice">اختار تدريب تاني</button>
+  <button class="btn gray wide" style="margin-top:8px" data-act="go" data-h="#/review">روح للمراجعة</button>`;
+}
+function answer(isRight,explain){
+  if(Q.answered)return;
+  Q.answered=true;
+  if(isRight){Q.right++;addXP(3);}else{Q.wrong++;}
+  const it=Q.items[Q.i];
+  if(it.key)markWord(it.key,isRight);
+  S.quiz=S.quiz||{r:0,w:0}; if(isRight)S.quiz.r=(S.quiz.r||0)+1; else S.quiz.w=(S.quiz.w||0)+1; save();
+  const fb=$('#qfb');
+  if(fb)fb.innerHTML=`<div class="${isRight?'tip':'mistake'}">${isRight?'✅ صح':'❌ الصح: <b class="en">'+esc(explain||'')+'</b>'}</div>`;
+  const nx=$('#qnext'); if(nx)nx.style.display='block';
+  document.querySelectorAll('#opts .opt').forEach(b=>b.disabled=true);
+  const inp=$('#fillIn'); if(inp)inp.disabled=true;
+}
+
+/* ================= المراجعة ================= */
+let R=null;
+function review(){
+  if(!R){
+    const due=dueWords().slice(0,20);
+    R={q:due,i:0,right:0,wrong:0,flip:false};
+  }
+  if(!R.q.length){
+    const lvl=userLevel();
+    return header()+backBtn('#/home','الرئيسية')+`<h1>المراجعة</h1>
+    <div class="card center"><div style="color:var(--brand)">${ico("sun",40)}</div><b>مفيش كلمات مستنية مراجعة دلوقتي</b>
+    <div class="small muted">أي كلمة تغلط فيها في التدريبات أو تحفظها بترجع هنا في اليوم المناسب. ذاكر كلمات جديدة من قسم الكلمات.</div>
+    <button class="btn wide" style="margin-top:12px" data-act="go" data-h="#/vocab">الكلمات</button></div>`;
+  }
+  const w=R.q[R.i]; if(!w){const t=R.right+R.wrong||1;return header()+`<div class="card center"><h1>خلصت المراجعة</h1><div>${R.right} صح · ${R.wrong} غلط</div><button class="btn wide" style="margin-top:12px" data-act="go" data-h="#/home">الرئيسية</button></div>`;}
+  return header()+backBtn('#/home','الرئيسية')+`
+  <div class="row between small muted"><span>مراجعة ${R.i+1} من ${R.q.length}</span><span>✓ ${R.right} · ✗ ${R.wrong}</span></div>
+  ${bar(R.i/R.q.length*100)}
+  <div class="flash" style="margin-top:12px">
+    <div class="small muted">${esc(w.unit)} · ${w.lv}</div>
+    <div class="big en">${esc(w.e)}</div>
+    <div class="row" style="justify-content:center;gap:8px">${audioBtn(w.e,'اسمع')}${audioBtn(w.e,'ببطء',true)}</div>
+    ${R.flip?`<div style="margin-top:14px"><div style="font-size:20px;font-weight:800">${esc(w.a)}</div><div class="say">${esc(w.s)}</div>
+      <div class="ex" style="text-align:left"><div class="en">${esc(w.x)}</div><div class="ar">${esc(w.xa)}</div></div></div>`:
+      `<div style="margin-top:14px"><button class="btn" data-act="rflip">اقلب البطاقة</button></div>`}
+  </div>
+  ${R.flip?`<div class="row" style="gap:8px;margin-top:12px"><button class="btn sm" style="flex:1" data-act="rgrade" data-ok="1">عرفتها ✓</button><button class="btn gray sm" style="flex:1" data-act="rgrade" data-ok="0">نسيتها</button></div>`:''}`;
+}
+
+/* ================= التقدم ================= */
+function progress(){
+  const lvl=userLevel(),inLvl=(S.xp||0)%LEVELXP;
+  const learned=ALL_WORDS.filter(w=>wordLearned(w.key)).length;
+  const totQ=((S.quiz&&S.quiz.r)||0)+((S.quiz&&S.quiz.w)||0);
+  const acc=totQ?Math.round(((S.quiz&&S.quiz.r)||0)/totQ*100):0;
+  const trDone=Object.keys(S.trans||{}).length;
+  const trRight=Object.values(S.trans||{}).filter(v=>v==='r').length;
+  const weak=ALL_WORDS.filter(w=>{const s=wordState(w.key);return s&&s.w>0;}).sort((a,b)=>wordState(b.key).w-wordState(a.key).w).slice(0,6);
+  const days=[]; for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*86400000);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');days.push({k,l:['ح','ن','ث','ر','خ','ج','س'][d.getDay()],v:(S.days&&S.days[k])||0});}
+  const max=Math.max(10,...days.map(d=>d.v));
+  return header()+backBtn('#/home','الرئيسية')+`
+  <h1>تقدمي</h1>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="stat"><b>${S.xp||0}</b><span>نقطة XP</span></div>
+    <div class="stat"><b>${S.streak||0}</b><span>يوم متواصل</span></div>
+    <div class="stat"><b>${learned}</b><span>كلمة</span></div>
+  </div>
+  <div class="card"><div class="row between"><b>Level ${lvl}</b><span class="small muted">${inLvl} من ${LEVELXP} نقطة</span></div>${bar(inLvl/LEVELXP*100)}</div>
+
+  <h2>الكلمات</h2>
+  ${['A1','A2'].map(lv=>{const p=Math.round(learnedCount(lv)/WORDS_BY_LV(lv).length*100);return `<div style="margin:8px 0"><div class="row between small"><span>${LVLABEL[lv]}</span><span>${learnedCount(lv)} من ${WORDS_BY_LV(lv).length} · ${p}%</span></div>${bar(p)}</div>`;}).join('')}
+  <h2>القواعد والقراءة</h2>
+  ${['A1','A2'].map(lv=>{const tot=LESSONS.filter(l=>l.lv===lv).length,p=Math.round(lessonsDone(lv)/tot*100);return `<div style="margin:8px 0"><div class="row between small"><span>قواعد ${lv}</span><span>${lessonsDone(lv)} من ${tot} · ${p}%</span></div>${bar(p)}</div>`;}).join('')}
+  <div style="margin:8px 0"><div class="row between small"><span>قطع القراءة</span><span>${Object.keys(S.read||{}).length} من ${READING.length} · ${Math.round(Object.keys(S.read||{}).length/READING.length*100)}%</span></div>${bar(Object.keys(S.read||{}).length/READING.length*100)}</div>
+  <div style="margin:8px 0"><div class="row between small"><span>الترجمة</span><span>${trDone} من ${TRANS.length} · ${Math.round(trDone/TRANS.length*100)}%</span></div>${bar(trDone/TRANS.length*100)}</div>
+
+  <h2>النشاط آخر 7 أيام</h2>
+  <div class="card"><div class="chart">${days.map(d=>`<div><div class="b" style="height:${Math.max(3,d.v/max*90)}px"></div><span>${d.l}</span></div>`).join('')}</div>
+  <div class="small muted center">${days.some(d=>d.v>0)?`أعلى يوم: ${max} نقطة`:"لسه مفيش نشاط — ابدأ درس النهارده وارجع هنا تشوف تقدمك"}</div></div>
+
+  <h2>النتائج</h2>
+  <div class="grid"><div class="stat"><b>${acc}%</b><span>دقة التدريبات</span></div><div class="stat"><b>${trRight}</b><span>ترجمة صح</span></div></div>
+
+  ${weak.length?`<h2>كلمات محتاجة تركيز</h2><div class="card" style="padding:6px 14px">${weak.map(w=>`<div class="word-row"><span class="grow"><span class="w en">${esc(w.e)}</span> <span class="m">${esc(w.a)}</span></span><button class="audio" data-act="say" data-t="${esc(w.e)}">${ico('speaker',16)}</button></div>`).join('')}</div>`:''}
+  <button class="btn ghost wide" style="margin-top:14px" data-act="reset">مسح كل التقدم والبدء من جديد</button>
+  <div class="small muted center" style="margin:10px 0 20px">كل حاجة محفوظة على جهازك في المتصفح — مفيش سيرفر ومفيش حساب.</div>`;
+}
+
+/* ================= الأحداث ================= */
+const ACTIONS={
+  go:(el,d)=>{location.hash=d.h;},
+  say:(el,d)=>say(d.t,d.slow==='1'),
+  letter:(el,d)=>{const b=$('#letterBox');if(b){b.innerHTML=letterBox(+d.i);b.scrollIntoView({behavior:'smooth',block:'center'});}say(LETTERS[+d.i].ex);},
+  seenRule:(el,d)=>{S.seenRules=S.seenRules||{};S.seenRules['r'+d.i]=true;addXP(2);render();},
+  wordOk:(el,d)=>{markWord(d.k,true);addXP(3);toast('اتحفظت ✓');location.hash=d.next;},
+  lessonDone:(el,d)=>{S.lessons[d.id]=true;addXP(15);toast('الدرس اكتمل ✓');render();},
+  lessonQ:(el,d)=>{
+    const l=LESSONS.find(x=>x.id===d.l),q=l.q[+d.q],ok=+d.o===q.a;
+    const box=el.closest('[data-lq]');
+    box.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('right');});
+    if(!ok)el.classList.add('wrong');
+    box.querySelector('[data-fb]').innerHTML=ok?'<span style="color:#1f9d63">✅ صح (+3)</span>':'<span style="color:#d2453f">❌ الإجابة الصح: '+esc(q.o[q.a])+'</span>';
+    if(ok)addXP(3);
+  },
+  toggleAr:(el,d)=>{const e=$('#ar'+d.i);if(e)e.style.display=e.style.display==='none'?'block':'none';},
+  showAllAr:()=>{document.querySelectorAll('[id^=ar]').forEach(e=>e.style.display='block');},
+  readQ:(el,d)=>{
+    const r=READING.find(x=>x.id===d.r),q=r.q[+d.q],ok=+d.o===q.a;
+    const box=el.closest('.card');
+    box.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('right');});
+    if(!ok)el.classList.add('wrong');
+    box.querySelector('[data-rfb]').innerHTML=ok?'<span style="color:#1f9d63">✅ صح</span>':'<span style="color:#d2453f">❌ الصح: '+esc(q.o[q.a])+'</span>';
+    if(ok)addXP(2);
+  },
+  readDone:(el,d)=>{S.read[d.id]=true;addXP(15);toast('تمام! القطعة خلصت');render();},
+  trFilter:(el,d)=>{TRFILTER=d.f;render();},
+  trShow:(el,d)=>{const e=$('#tra'+d.i);if(e)e.style.display='block';el.style.display='none';},
+  trGrade:(el,d)=>{S.trans=S.trans||{};S.trans[d.i]=d.ok==='1'?'r':'w';if(d.ok==='1')addXP(2);save();toast(d.ok==='1'?'برافو ✓':'راجعها تاني');render();},
+  check:(el,d)=>{S.checks=S.checks||{};S.checks['c'+d.i]=el.checked;save();},
+  quiz:(el,d)=>{startQuiz(d.k,d.lv,d.k==='trans'?10:10);},
+  quizUnit:(el,d)=>{const u=VOCAB[d.lv][+d.u];const items=u.w.map(w=>{const pool=WORDS_BY_LV(d.lv).filter(x=>x.a!==w.a);const others=pick(pool,3).map(x=>x.a);
+    return {t:'mcq',q:w.e,sub:'اختار المعنى الصح',opts:shuffle([w.a].concat(others)).map(o=>({x:o,ok:o===w.a})),key:d.lv+':'+d.u+':'+u.w.indexOf(w),en:true};});
+    Q={kind:'unit',items,i:0,right:0,wrong:0};location.hash='#/quiz';},
+  qmcq:(el,d)=>{const it=Q.items[Q.i];if(Q.answered)return;const o=it.opts[+d.o];
+    document.querySelectorAll('#opts .opt').forEach((b,i)=>{b.disabled=true;if(it.opts[i].ok)b.classList.add('right');});
+    if(!o.ok)el.classList.add('wrong');
+    answer(o.ok,it.opts.find(x=>x.ok).x);},
+  qfill:()=>{const it=Q.items[Q.i];const inp=$('#fillIn');if(!inp||Q.answered)return;
+    const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9' ]/g,'').replace(/\s+/g,' ').trim();
+    const ok=norm(inp.value)===norm(it.ans);
+    inp.style.borderColor=ok?'#1f9d63':'#d2453f';
+    answer(ok,it.ans+(it.ar?' ('+it.ar+')':''));},
+  qpick:(el,d)=>{const it=Q.items[Q.i];if(Q.answered)return;QS.slot=QS.slot||[];QS.slot.push(it.words[+d.i]+'#'+d.i);KEEPSCROLL=true;render();},
+  qunpick:(el,d)=>{if(Q.answered)return;QS.slot.splice(+d.i,1);KEEPSCROLL=true;render();},
+  qorder:()=>{const it=Q.items[Q.i];if(Q.answered)return;const built=(QS.slot||[]).map(s=>s.split('#')[0]).join(' ');
+    const ok=built.toLowerCase().replace(/[^a-z0-9 ]/g,'')===it.ans.toLowerCase().replace(/[^a-z0-9 ]/g,'');
+    answer(ok,it.ans);},
+  qnext:()=>{Q.i++;Q.answered=false;QS={};render();},
+  qrestart:()=>{startQuiz(Q.kind,Q.lv,Q.items.length);},
+  rflip:()=>{R.flip=true;render();},
+  rgrade:(el,d)=>{const w=R.q[R.i];markWord(w.key,d.ok==='1');if(d.ok==='1'){R.right++;addXP(2);}else{R.wrong++;}R.i++;R.flip=false;render();},
+  reset:()=>{if(confirm('متأكد؟ كل تقدمك هيتشال.')){localStorage.removeItem(KEY);S=JSON.parse(JSON.stringify(DEF));save();location.hash='#/home';render();}}
+};
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]'); if(!el)return;
+  const fn=ACTIONS[el.dataset.act]; if(!fn)return;
+  e.preventDefault(); fn(el,el.dataset,e);
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='wtext'){S.writing=e.target.value;save();const wc=$('#wc');if(wc)wc.textContent=e.target.value.trim().split(/\s+/).filter(Boolean).length;}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.id==='fillIn'){e.preventDefault();ACTIONS.qfill();}
+});
+
+/* ================= الراوتر ================= */
+function learn(){
+  return header()+`
+  <h1>تعلّم</h1>
+  <p class="muted small">الترتيب المقترح: الحروف → القواعد الأولى → الكلمات → القراءة → الكتابة → الترجمة. 20 دقيقة كل يوم أحسن من 3 ساعات مرة في الأسبوع.</p>
+  <div class="toc">
+    <a href="#/phonics"><span class="n">1</span><span class="t">الحروف والنطق<div class="lv">26 حرف + 12 قاعدة قراءة</div></span></a>
+    <a href="#/grammar"><span class="n">2</span><span class="t">القواعد من الصفر<div class="lv">${LESSONS.length} درس · A1 و A2</div></span></a>
+    <a href="#/vocab"><span class="n">3</span><span class="t">الكلمات بمستويات<div class="lv">${ALL_WORDS.length} كلمة · A1 و A2</div></span></a>
+    <a href="#/reading"><span class="n">4</span><span class="t">القراءة المترجمة<div class="lv">${READING.length} قطع + أسئلة</div></span></a>
+    <a href="#/writing"><span class="n">5</span><span class="t">الكتابة والبرجراف<div class="lv">خطوات · قوالب · نموذج محلول</div></span></a>
+    <a href="#/translate"><span class="n">6</span><span class="t">الترجمة<div class="lv">${TRANS.length} جملة عربي ↔ إنجليزي</div></span></a>
+    <a href="#/review"><span class="n">7</span><span class="t">المراجعة<div class="lv">${dueWords().length} كلمة مستنية</div></span></a>
+  </div>`;
+}
+function nav(){
+  return `<nav class="tabs">
+    <a href="#/home" data-r="home"><span class="i">${ico("home",21)}</span>الرئيسية</a>
+    <a href="#/learn" data-r="learn"><span class="i">${ico("book",21)}</span>تعلّم</a>
+    <a href="#/vocab" data-r="vocab"><span class="i">${ico("cards",21)}</span>الكلمات</a>
+    <a href="#/practice" data-r="practice"><span class="i">${ico("pencil",21)}</span>تدريب</a>
+    <a href="#/progress" data-r="progress"><span class="i">${ico("chart",21)}</span>تقدمي</a>
+  </nav>`;
+}
+const TABS={home:'home',learn:'learn',phonics:'learn',grammar:'learn',lesson:'learn',reading:'learn',read:'learn',writing:'learn',translate:'learn',vocab:'vocab',unit:'vocab',word:'vocab',practice:'practice',quiz:'practice',review:'practice',progress:'progress'};
+let KEEPSCROLL=false;
+function render(){
+  const y=window.scrollY;
+  const raw=location.hash.replace(/^#\/?/,'');
+  const p=raw.split('/').filter(Boolean);
+  const r=p[0]||'home';
+  let html='';
+  if(r==='home')html=home();
+  else if(r==='learn')html=learn();
+  else if(r==='phonics')html=phonics();
+  else if(r==='vocab')html=vocab();
+  else if(r==='unit')html=unit(p[1],+p[2]);
+  else if(r==='word')html=wordPage(p[1],+p[2],+p[3]);
+  else if(r==='grammar')html=grammar();
+  else if(r==='lesson')html=lesson(p[1]);
+  else if(r==='reading')html=reading();
+  else if(r==='read')html=readPage(p[1]);
+  else if(r==='writing')html=writing();
+  else if(r==='translate')html=translate();
+  else if(r==='practice')html=practice();
+  else if(r==='quiz'){
+    if(!Q&&p[1]){const kind=p[1],lv=p[2]||'';Q=null;startQuiz(kind,lv,10);return;}
+    html=quizView();
+  }
+  else if(r==='review')html=review();
+  else if(r==='progress')html=progress();
+  else html=home();
+  $('#app').innerHTML=html+nav();
+  const cur=TABS[r]||'home';
+  document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.r===cur));
+  if(r==='quiz'&&Q&&Q.items[Q.i]&&Q.items[Q.i].audio)setTimeout(()=>say(Q.items[Q.i].audio,true),250);
+  if(KEEPSCROLL){window.scrollTo(0,y);KEEPSCROLL=false;}else{window.scrollTo(0,0);}
+  const ib=$('#installBtn'); if(ib&&window.__deferredPrompt){ib.style.display='block';ib.onclick=async()=>{window.__deferredPrompt.prompt();window.__deferredPrompt=null;ib.style.display='none';};}
+}
+window.addEventListener('hashchange',()=>{R=null;QS={};if(location.hash.indexOf('/quiz')===-1)Q=null;render();});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__deferredPrompt=e;const ib=$('#installBtn');if(ib)ib.style.display='block';});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+touchDay(); save(); render();
+
+</script>
+</body>
+</html>
