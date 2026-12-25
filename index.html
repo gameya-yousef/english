@@ -35,6 +35,7 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(244,247,246,.92);bac
 header.top .brand{font-weight:800;font-size:18px;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
 .ic{display:inline-block;vertical-align:-3px}
 bdi.en{white-space:nowrap}
+.num-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .tile .ico{color:var(--brand);display:flex;margin-bottom:2px}
 .pill .ic{vertical-align:-3px}
 nav.tabs a .i{display:block;line-height:1.2;height:22px}
@@ -972,7 +973,7 @@ const TRANS=[
 /* ===== إضافات: إيموجي الحروف والكلمات + قصص المكتبة ===== */
 const LIPA={A:"/eɪ/",B:"/biː/",C:"/siː/",D:"/diː/",E:"/iː/",F:"/ef/",G:"/dʒiː/",H:"/eɪtʃ/",I:"/aɪ/",J:"/dʒeɪ/",K:"/keɪ/",L:"/el/",M:"/em/",N:"/en/",O:"/əʊ/",P:"/piː/",Q:"/kjuː/",R:"/ɑːr/",S:"/es/",T:"/tiː/",U:"/juː/",V:"/viː/",W:"/ˈdʌbəljuː/",X:"/eks/",Y:"/waɪ/",Z:"/zed/"};
 const LEMO={A:"🍎",B:"📖",C:"🐱",D:"🚪",E:"🥚",F:"🐟",G:"🐐",H:"🏠",I:"🍦",J:"💼",K:"🔑",L:"💡",M:"🌙",N:"🏷️",O:"🍊",P:"✏️",Q:"👑",R:"🌹",S:"☀️",T:"🍵",U:"☂️",V:"🎻",W:"💧",X:"📦",Y:"👍",Z:"🦓"};
-const EMOJI={apple:"🍎",cat:"🐱",dog:"🐶",book:"📖",car:"🚗",bus:"🚌",house:"🏠",door:"🚪",key:"🔑",water:"💧",bread:"🍞",milk:"🥛",tea:"🍵",coffee:"☕",rice:"🍚",egg:"🥚",cheese:"🧀",salt:"🧂",sugar:"🍬",mother:"👩",father:"👨",brother:"👦",sister:"👧",family:"👨‍👩‍👧",son:"🧒",daughter:"👧",baby:"👶",doctor:"👨‍⚕️",phone:"📱",clock:"⏰",chair:"🪑",table:"🛋️",bed:"🛏️",window:"🪟",kitchen:"🍳",garden:"🌳",sun:"☀️",rain:"🌧️",cloud:"☁️",wind:"💨",fish:"🐟",bird:"🐦",horse:"🐴",cow:"🐄",tree:"🌳",flower:"🌸",ball:"⚽",pen:"🖊️",bag:"👜",eye:"👁️",hand:"✋",ear:"👂",nose:"👃",mouth:"👄",tooth:"🦷",hair:"💇",head:"🧠",money:"💵",ticket:"🎫",hotel:"🏨",airport:"✈️",passport:"🛂",luggage:"🧳",exam:"📝",homework:"📚",teacher:"👩‍🏫",university:"🎓",medicine:"💊",exercise:"🏃",stress:"😰",internet:"🌐",message:"💬",screen:"🖥️",battery:"🔋",password:"🔒",happy:"😊",sad:"😢",tired:"😴",hungry:"🍽️",thirsty:"🥤",angry:"😠",afraid:"😨",love:"❤️",like:"👍",want:"🙏",go:"🚶",come:"🏃",eat:"🍽️",drink:"🥤",sleep:"😴",work:"💼",study:"📚",play:"⚽",read:"📖",write:"✍️",listen:"👂",speak:"🗣️",red:"🔴",blue:"🔵",green:"🟢",yellow:"🟡",black:"⚫",white:"⚪",big:"🐘",small:"🐜",hot:"🔥",cold:"🧊",new:"✨",old:"🏚️",good:"👍",bad:"👎",sick:"🤒",city:"🏙️",street:"🛣️",shop:"🏪",market:"🛒",bank:"🏦",park:"🌳",hospital:"🏥",school:"🏫",year:"📅",week:"🗓️",day:"🌞",night:"🌙",morning:"🌅",evening:"🌆",tomorrow:"➡️",yesterday:"⬅️",today:"📍",hour:"⏱️",minute:"⏲️"};
+const EMOJI={apple:"🍎",cat:"🐱",dog:"🐶",book:"📖",car:"🚗",bus:"🚌",house:"🏠",door:"🚪",key:"🔑",water:"💧",bread:"🍞",milk:"🥛",tea:"🍵",coffee:"☕",rice:"🍚",egg:"🥚",cheese:"🧀",salt:"🧂",sugar:"🍬",mother:"👩",father:"👨",brother:"👨‍🦱",sister:"👩‍🦱",family:"👨‍👩‍👧",grandmother:"👵",grandfather:"👴",son:"👦",daughter:"👧",baby:"👶",doctor:"👨‍⚕️",phone:"📱",clock:"⏰",chair:"🪑",table:"🍽️",bed:"🛏️",window:"🪟",kitchen:"🍳",garden:"🌳",sun:"☀️",rain:"🌧️",cloud:"☁️",wind:"💨",fish:"🐟",bird:"🐦",horse:"🐴",cow:"🐄",tree:"🌳",flower:"🌸",ball:"⚽",pen:"🖊️",bag:"👜",eye:"👁️",hand:"✋",ear:"👂",nose:"👃",mouth:"👄",tooth:"🦷",hair:"💇",head:"🙂",money:"💵",ticket:"🎫",hotel:"🏨",airport:"✈️",passport:"🛂",luggage:"🧳",exam:"📝",homework:"📚",teacher:"👩‍🏫",university:"🎓",medicine:"💊",exercise:"🏃",stress:"😰",internet:"🌐",message:"💬",screen:"🖥️",battery:"🔋",password:"🔒",happy:"😊",sad:"😢",tired:"😴",hungry:"😋",thirsty:"🥤",angry:"😠",afraid:"😨",love:"❤️",like:"👍",want:"🙏",go:"🚶",come:"🔙",eat:"🍴",drink:"🥤",sleep:"😴",work:"💼",study:"📚",play:"⚽",read:"📖",write:"✍️",listen:"👂",speak:"🗣️",red:"🔴",blue:"🔵",green:"🟢",yellow:"🟡",black:"⚫",white:"⚪",big:"🐘",small:"🐜",hot:"🔥",cold:"🧊",new:"✨",old:"🏚️",good:"👍",bad:"👎",sick:"🤒",city:"🏙️",street:"🛣️",shop:"🏪",market:"🛒",bank:"🏦",park:"🌳",hospital:"🏥",school:"🏫",year:"📅",week:"🗓️",day:"🌞",night:"🌙",morning:"🌅",evening:"🌆",tomorrow:"➡️",yesterday:"⬅️",today:"📍",hour:"⏱️",minute:"⏲️"};
 
 const STORIES=[
 {t:"The Cat and the Milk",tAr:"القطة واللبن",emo:"🐱",pages:[
@@ -1628,7 +1629,7 @@ function letters(){
   const l=LETTERS[LI]||LETTERS[0]; const k=l.l[0];
   const em=LEMO[k]||'', ipa=LIPA[k]||'';
   return header()+backBtn('#/phonics','الحروف والنطق')+`
-  <div class="row between small muted" style="margin-bottom:6px"><span>كروت الحروف</span><span>${LI+1} / ${LETTERS.length}</span></div>
+  <div class="row between small muted" style="margin-bottom:6px"><span>كروت الحروف</span><span class="num-ltr">${LI+1} / ${LETTERS.length}</span></div>
   ${bar((LI+1)/LETTERS.length*100)}
   <div class="lettercard" style="margin-top:12px">
     <div class="row" style="justify-content:center;gap:16px;align-items:center">
@@ -1648,7 +1649,7 @@ function letters(){
     <button class="audio" data-act="sayLetter" data-k="${k}">${ico('speaker',16)} اسمع الحرف</button>
     <button class="arrowbtn" data-act="letterNext" ${LI>=LETTERS.length-1?'disabled':''} aria-label="التالي">‹</button>
   </div>
-  <div class="small muted center" style="margin-top:10px">تنقّل بالأسهم · ${LI+1} من ${LETTERS.length}</div>`;
+  <div class="small muted center" style="margin-top:10px">تنقّل بالأسهم · <span class="num-ltr">${LI+1} / ${LETTERS.length}</span></div>`;
 }
 
 /* ================= المكتبة ================= */
@@ -1685,7 +1686,7 @@ function library(){
         <button class="btn soft sm" data-act="writeNext">كلمة تانية</button>
       </div>
     </div>
-    <div class="small muted center">${WI%LIBWORDS.length+1} من ${LIBWORDS.length}</div>`;
+    <div class="small muted center"><span class="num-ltr">${WI%LIBWORDS.length+1} / ${LIBWORDS.length}</span></div>`;
   }else{
     body=`<div class="toc" style="margin-top:10px">
       ${STORIES.map((st,i)=>`<a href="#/story/${i}"><span class="n">${st.emo}</span><span class="t">${esc(st.t)}<div class="lv">${esc(st.tAr)} · ${st.pages.length} صفحات</div></span></a>`).join('')}
