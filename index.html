@@ -1442,7 +1442,7 @@ function quizView(){
       <button class="btn wide" style="margin-top:10px" data-act="qorder">تحقق</button>`;
   }
   return header()+backBtn('#/practice','التدريبات')+`
-  <div class="row between small muted"><span>سؤال ${Q.i+1} من ${Q.items.length}</span><span>✓ ${Q.right} · ✗ ${Q.wrong}</span></div>
+  <div class="row between small muted"><span>سؤال ${Q.i+1} من ${Q.items.length}</span><span id="qcount">✓ ${Q.right} · ✗ ${Q.wrong}</span></div>
   ${bar(pct)}
   <div class="card">${body}<div id="qfb" style="margin-top:10px"></div>
     <div id="qnext" style="display:none;margin-top:10px"><button class="btn wide" data-act="qnext">السؤال اللي بعده →</button></div>
@@ -1486,7 +1486,8 @@ function answer(isRight,explain){
   if(it.key)markWord(it.key,isRight);
   S.quiz=S.quiz||{r:0,w:0}; if(isRight)S.quiz.r=(S.quiz.r||0)+1; else S.quiz.w=(S.quiz.w||0)+1; save();
   const fb=$('#qfb');
-  if(fb)fb.innerHTML=`<div class="${isRight?'tip':'mistake'}">${isRight?'✅ صح':'❌ الصح: <b class="en">'+esc(explain||'')+'</b>'}</div>`;
+  if(fb)fb.innerHTML=`<div class="${isRight?'tip':'mistake'}">${isRight?'✅ صح':'❌ الصح: <b class="en">'+esc(explain||'')+'</b>'}${it.why?'<div class="small muted" style="margin-top:6px">ليه؟ '+mix(it.why)+'</div>':''}</div>`;
+  const sc=$('#qcount'); if(sc)sc.innerHTML='✓ '+Q.right+' · ✗ '+Q.wrong;
   const nx=$('#qnext'); if(nx)nx.style.display='block';
   document.querySelectorAll('#opts .opt').forEach(b=>b.disabled=true);
   const inp=$('#fillIn'); if(inp)inp.disabled=true;
