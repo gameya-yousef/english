@@ -708,6 +708,56 @@ tip:"tell لازم بعدها شخص (tell me)، say من غير شخص (said th
 q:[{q:"He said he ___ tired.",o:["is","was","will be","has been"],a:1},{q:"She ___ me she would help.",o:["said","told","says","tell"],a:1}]}
 ];
 
+/* شرح «ليه» لكل سؤال في دروس القواعد */
+const WHY={
+"g1:0":"الضمير I بياخد am دايمًا، والجملة لازم يكون فيها فعل.",
+"g1:1":"she معاها is، وممنوع نشيل الفعل من الجملة.",
+"g2:0":"umbrella تبدأ بصوت متحرك، فبناخد an مش a.",
+"g2:1":"الشمس واحدة ومعروفة لكل الناس، فبنستخدم the.",
+"g3:0":"child جمعها شاذ ومش بتاخد s: children.",
+"g3:1":"الكلمات اللي بتخلص بـ x بنزود es: box → boxes.",
+"g4:0":"بعيد + جمع = those. القريب these.",
+"g4:1":"مفيش اسم بعدها، فبنستخدم ضمير الملكية mine مش my.",
+"g5:0":"he في المضارع البسيط بياخد s على الفعل: goes.",
+"g5:1":"السؤال بـ Does، وبعدها الفعل يفضل أصلي بدون s.",
+"g6:0":"Listen! معناها دلوقتي، فالمضارع المستمر is crying.",
+"g6:1":"at the moment + they = are + watching.",
+"g7:0":"she معاها has، و have لـ I/you/we/they.",
+"g7:1":"you معاها Do في السؤال، و has/have تفضل زي ما هي.",
+"g8:0":"can ما بتتغيرش مع الضمائر، وبعدها الفعل بدون to.",
+"g8:1":"الطلب والإذن بـ Can I…? زي «أقدر أفتح؟».",
+"g9:0":"we معاها were في الماضي، و was للمفرد.",
+"g9:1":"I معاها was دايمًا في الماضي.",
+"g10:0":"yesterday بتحدد وقت ماضي، فالفعل المنتظم بياخد ed.",
+"g10:1":"السؤال في الماضي بـ Did، والفعل يرجع للمصدر finish.",
+"g11:0":"buy فعل شاذ: buy → bought، مش buyed.",
+"g11:1":"go فعل شاذ: go → went، مش goed.",
+"g12:0":"الشهور بناخد in: in September. و on لليوم المحدد.",
+"g12:1":"اللي على سطح حاجة بناخد on: on the table.",
+"g13:0":"a supermarket مفرد، فبنقول there is مش there are.",
+"g13:1":"في النفي والسؤال بنستخدم any، و some في الإثبات.",
+"g14:0":"قرار في اللحظة (التليفون بيرن) = will.",
+"g14:1":"خطة مؤكدة متفق عليها = going to.",
+"g15:0":"since + نقطة بداية (2021) بيطلب المضارع التام: have lived.",
+"g15:1":"just مع المضارع التام معناها «للتو»، و yet للنفي والسؤال.",
+"g16:0":"حدث طويل كان شغال (was cooking) وقطعه حدث قصير (arrived).",
+"g16:1":"they معاها were + ing في الماضي المستمر.",
+"g17:0":"mustn't = ممنوع، لكن don't have to = مش لازم (اختياري).",
+"g17:1":"التزام بسبب ظرف خارجي (الاجتماع الساعة 8) = have to.",
+"g18:0":"sugar غير معدود، فبنسأل بـ how much.",
+"g18:1":"friends جمع معدود، فبنستخدم many.",
+"g19:0":"cold صفة قصيرة، فبنضيف er ونقول colder than.",
+"g19:1":"good شاذة: good → better → the best.",
+"g20:0":"who للعاقل (الست اللي ساعدتني).",
+"g20:1":"which لغير العاقل (المفتاح اللي بيفتح).",
+"g21:0":"الشرط الأول: If + مضارع بسيط، وبعدين will + فعل.",
+"g21:1":"الشرط الثاني بنستخدم were مع كل الضمائر: If I were you.",
+"g22:0":"المجهول في الماضي: was/were + التصريف الثالث (was built).",
+"g22:1":"المجهول في المضارع: is/are + التصريف الثالث (is spoken).",
+"g23:0":"المضارع البسيط بيرجع خطوة للماضي البسيط في الكلام غير المباشر.",
+"g23:1":"tell لازم بعدها الشخص (told me)، لكن say من غير شخص."
+};
+
 /* ============ القراءة ============ */
 const READING=[
 {id:"r1",lv:"A1",t:"My Family",tAr:"عائلتي",min:2,ps:[
@@ -1281,26 +1331,27 @@ function vocabItems(lv,n,kind){
   return chosen.map(w=>{
     const others=pick(near(w),3);
     if(kind==='listen'){
-      return {t:'mcq',audio:w.e,q:'اسمع الكلمة واختار الصح',opts:shuffle([w.e].concat(others.map(x=>x.e))).map(o=>({x:o,ok:o===w.e})),key:w.key,en:true};
+      return {t:'mcq',audio:w.e,q:'اسمع الكلمة واختار الصح',opts:shuffle([w.e].concat(others.map(x=>x.e))).map(o=>({x:o,ok:o===w.e})),key:w.key,en:true,why:w.e+' = '+w.a+' · نطقها: '+w.s};
     }
+    const why=w.e+' = '+w.a+' · مثال: '+w.x;
     if(kind==='ar'){
-      return {t:'mcq',q:w.a,sub:'اختار الكلمة الإنجليزية الصح',opts:shuffle([w.e].concat(others.map(x=>x.e))).map(o=>({x:o,ok:o===w.e})),key:w.key,en:true};
+      return {t:'mcq',q:w.a,sub:'اختار الكلمة الإنجليزية الصح',opts:shuffle([w.e].concat(others.map(x=>x.e))).map(o=>({x:o,ok:o===w.e})),key:w.key,en:true,why:why};
     }
-    return {t:'mcq',q:w.e,sub:'اختار المعنى العربي الصح',opts:shuffle([w.a].concat(others.map(x=>x.a))).map(o=>({x:o,ok:o===w.a})),key:w.key,en:true};
+    return {t:'mcq',q:w.e,sub:'اختار المعنى العربي الصح',opts:shuffle([w.a].concat(others.map(x=>x.a))).map(o=>({x:o,ok:o===w.a})),key:w.key,en:true,why:why};
   });
 }
 function fillItems(lv,n){
   return pick(WORDS_BY_LV(lv),n).map(w=>{
     const rx=new RegExp('\\b'+w.e.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');
     let q=w.x.replace(rx,'____'); if(q===w.x)q=w.x+' → ____';
-    return {t:'fill',q:q,sub:'اكتب الكلمة الناقصة',ans:w.e,key:w.key,en:true,ar:w.a};
+    return {t:'fill',q:q,sub:'اكتب الكلمة الناقصة',ans:w.e,key:w.key,en:true,ar:w.a,why:w.e+' = '+w.a+' · '+w.xa};
   });
 }
 function orderItems(lv,n){
   return pick(WORDS_BY_LV(lv),n).map(w=>{
     const words=w.x.replace(/\s+/g,' ').trim().split(' ');
     if(words.length<3||words.length>9)return null;
-    return {t:'order',q:'رتب الكلمات لتكوين جملة صحيحة',sub:w.xa,words:shuffle(words),ans:words.join(' '),key:w.key,en:true};
+    return {t:'order',q:'رتب الكلمات لتكوين جملة صحيحة',sub:w.xa,words:shuffle(words),ans:words.join(' '),key:w.key,en:true,why:'الترتيب الصح: '+words.join(' ')+' — '+w.xa};
   }).filter(Boolean);
 }
 function buildItems(kind,lv,n){
@@ -1311,30 +1362,39 @@ function buildItems(kind,lv,n){
   if(kind==='fill')return fillItems(lv,n);
   if(kind==='order')return orderItems(lv,n);
   if(kind==='grammar'){
-    const pool=[]; LESSONS.filter(l=>!lv||l.lv===lv).forEach(l=>l.q.forEach(q=>pool.push({t:'mcq',q:q.q,sub:l.t,opts:q.o.map((o,i)=>({x:o,ok:i===q.a})),en:true})));
+    const pool=[]; LESSONS.filter(l=>!lv||l.lv===lv).forEach(l=>l.q.forEach((q,qi)=>pool.push({t:'mcq',q:q.q,sub:l.t,opts:q.o.map((o,i)=>({x:o,ok:i===q.a})),en:true,why:(typeof WHY!=='undefined'&&WHY[l.id+':'+qi])||''})));
     return pick(pool,n);
   }
   if(kind==='reading'){
-    const pool=[]; READING.forEach(r=>r.q.forEach(q=>pool.push({t:'mcq',q:q.q,sub:r.t,opts:q.o.map((o,i)=>({x:o,ok:i===q.a})),en:true})));
+    const pool=[]; READING.forEach(r=>r.q.forEach(q=>pool.push({t:'mcq',q:q.q,sub:r.t+' — '+r.tAr,opts:q.o.map((o,i)=>({x:o,ok:i===q.a})),en:true,why:'الإجابة في القطعة: '+r.t})));
     return pick(pool,n);
   }
+  if(kind==='exam'){
+    const parts=[].concat(vocabItems(lv,10,'mean'),buildItems('grammar',lv,6),fillItems(lv,2),orderItems(lv,2));
+    return shuffle(parts).slice(0,n||20);
+  }
   if(kind==='trans'){
-    return pick(TRANS,Math.min(n,TRANS.length)).map(t=>({t:'mcq',q:'إيه الترجمة الصح؟',sub:t.s,opts:shuffle([t.a].concat(pick(TRANS.filter(x=>x.a!==t.a),3).map(x=>x.a))).map(o=>({x:o,ok:o===t.a})),en:false}));
+    return pick(TRANS,Math.min(n,TRANS.length)).map(t=>({t:'mcq',q:'إيه الترجمة الصح؟',sub:t.s,opts:shuffle([t.a].concat(pick(TRANS.filter(x=>x.a!==t.a),3).map(x=>x.a))).map(o=>({x:o,ok:o===t.a})),en:false,why:(t.h?'القاعدة: '+t.h:'راجع تركيب الجملة والزمن.')}));
   }
   return [];
 }
 function startQuiz(kind,lv,n){
   const items=buildItems(kind,lv,n);
   if(!items.length){toast('مفيش أسئلة كفاية');return;}
-  Q={kind,lv,items,i:0,right:0,wrong:0,answered:false};
+  Q={kind,lv,items,i:0,right:0,wrong:0,answered:false,log:[]};
   if(location.hash==='#/quiz'){render();}else{location.hash='#/quiz';}
 }
 
 function practice(){
   return header()+backBtn('#/home','الرئيسية')+`
-  <h1>تدريبات وأسئلة</h1>
-  <p class="muted small">اختار نوع التدريب والمستوى. كل تدريب 10 أسئلة، والنتيجة بتتسجل في تقدمك والكلمات الغلط بترجعلك في المراجعة.</p>
-  <h2>الكلمات</h2>
+  <h1>الاختبارات والتدريبات</h1>
+  <p class="muted small">اختار نوع الاختبار والمستوى. كل اختبار 10-20 سؤال، مفيش إجابة بتظهر قبل ما تجاوب، وفي الآخر نتيجة + تقرير بكل غلطة وليه هي غلط.</p>
+  <h2>امتحان المستوى (شامل)</h2>
+  <div class="grid">
+    <a class="tile" href="#/quiz/exam/A1"><span class="ico">${ico("trophy",24)}</span><b>امتحان A1 شامل</b><span>20 سؤال: كلمات + قواعد + ملء فراغ + ترتيب</span></a>
+    <a class="tile" href="#/quiz/exam/A2"><span class="ico">${ico("trophy",24)}</span><b>امتحان A2 شامل</b><span>20 سؤال: كلمات + قواعد + ملء فراغ + ترتيب</span></a>
+  </div>
+  <h2>اختبارات الكلمات</h2>
   <div class="grid">
     <a class="tile" href="#/quiz/vocab/A1"><span class="ico">${ico("type",24)}</span><b>كلمة ← معناها</b><span>اختيار من متعدد · A1</span></a>
     <a class="tile" href="#/quiz/vocab-ar/A1"><span class="ico">${ico("refresh",24)}</span><b>معناها ← الكلمة</b><span>عكسي · A1</span></a>
@@ -1390,21 +1450,37 @@ function quizView(){
 }
 function quizResult(){
   const tot=Q.right+Q.wrong||1, acc=Math.round(Q.right/tot*100);
-  return header()+`
-  <div class="card center" style="padding:26px 16px">
-    <div style="color:var(--brand)">${ico(acc>=80?"trophy":"check",46)}</div>
+  const wrongs=(Q.log||[]).filter(x=>!x.ok);
+  const label={vocab:'اختبار كلمات',['vocab-ar']:'اختبار كلمات (عكسي)',listen:'اختبار استماع',fill:'اختبار ملء الفراغ',order:'اختبار ترتيب الجمل',grammar:'اختبار قواعد',reading:'اختبار فهم القراءة',trans:'اختبار ترجمة',exam:'امتحان مستوى',unit:'امتحان وحدة'}[Q.kind]||'اختبار';
+  return header()+backBtn('#/practice','الاختبارات')+`
+  <div class="card center" style="padding:24px 16px">
+    <div style="color:var(--brand)">${ico(acc>=80?'trophy':'check',46)}</div>
     <h1 style="margin:6px 0">${Q.right} من ${Q.right+Q.wrong}</h1>
-    <div class="small muted">دقة ${acc}%</div>
+    <div class="small muted">${label}${Q.lv?' · '+Q.lv:''} · دقة ${acc}%</div>
     <div style="margin:14px 0">${bar(acc)}</div>
-    <div class="small muted">الكلمات اللي غلطت فيها رجعت لقائمة المراجعة عشان تثبت.</div>
+    <div class="small muted">${acc>=80?'مستوى ممتاز، كمّل للدرس اللي بعده.':acc>=50?'كويس، بس راجع الغلطات اللي تحت.':'محتاج مراجعة — اقرأ الشرح تحت وارجع للدرس.'}</div>
   </div>
-  <button class="btn wide" data-act="qrestart">أعد نفس التدريب</button>
-  <button class="btn ghost wide" style="margin-top:8px" data-act="go" data-h="#/practice">اختار تدريب تاني</button>
-  <button class="btn gray wide" style="margin-top:8px" data-act="go" data-h="#/review">روح للمراجعة</button>`;
+  ${wrongs.length?`<h2>تقرير الغلطات (${wrongs.length})</h2>
+    ${wrongs.map((w,i)=>`<div class="card" style="padding:12px 14px">
+      <div class="small muted">سؤال ${i+1}</div>
+      <div class="${/[\u0600-\u06FF]/.test(w.q)?'':'en'}" style="font-weight:800;margin:4px 0">${esc(w.q)}</div>
+      <div class="small" style="color:var(--danger)">إجابتك: ${esc(w.your||'—')}</div>
+      <div class="small" style="color:var(--ok)">الصح: <b class="en">${esc(w.right)}</b></div>
+      ${w.why?`<div class="small muted" style="margin-top:4px">ليه؟ ${mix(w.why)}</div>`:''}
+      ${w.audio?`<div style="margin-top:6px">${audioBtn(w.audio,'اسمع الكلمة')}</div>`:''}
+    </div>`).join('')}
+    <button class="btn wide" data-act="qretryWrong">أعد الأسئلة اللي غلطت فيها (${wrongs.length})</button>`
+   :`<div class="card center"><b>مفيش ولا غلطة 👌</b><div class="small muted">جرّب مستوى أصعب أو اختبر وحدة تانية.</div></div>`}
+  <button class="btn ghost wide" style="margin-top:8px" data-act="qrestart">أعد نفس الاختبار</button>
+  <button class="btn gray wide" style="margin-top:8px" data-act="go" data-h="#/practice">اختار اختبار تاني</button>
+  <div class="small muted center" style="margin:10px 0 20px">الكلمات اللي غلطت فيها رجعت لقائمة المراجعة تلقائيًا.</div>`;
 }
 function answer(isRight,explain){
   if(Q.answered)return;
   Q.answered=true;
+  const it0=Q.items[Q.i];
+  Q.log=Q.log||[];
+  Q.log.push({q:it0.q,audio:it0.audio||'',your:isRight?(explain||'صح'):(Q.your||'إجابة غلط'),ok:isRight,right:explain||'',why:it0.why||''});
   if(isRight){Q.right++;addXP(3);}else{Q.wrong++;}
   const it=Q.items[Q.i];
   if(it.key)markWord(it.key,isRight);
@@ -1465,7 +1541,7 @@ function progress(){
   </div>
   <div class="card"><div class="row between"><b>Level ${lvl}</b><span class="small muted">${inLvl} من ${LEVELXP} نقطة</span></div>${bar(inLvl/LEVELXP*100)}</div>
 
-  <h2>الكلمات</h2>
+  <h2>اختبارات الكلمات</h2>
   ${['A1','A2'].map(lv=>{const p=Math.round(learnedCount(lv)/WORDS_BY_LV(lv).length*100);return `<div style="margin:8px 0"><div class="row between small"><span>${LVLABEL[lv]}</span><span>${learnedCount(lv)} من ${WORDS_BY_LV(lv).length} · ${p}%</span></div>${bar(p)}</div>`;}).join('')}
   <h2>القواعد والقراءة</h2>
   ${['A1','A2'].map(lv=>{const tot=LESSONS.filter(l=>l.lv===lv).length,p=Math.round(lessonsDone(lv)/tot*100);return `<div style="margin:8px 0"><div class="row between small"><span>قواعد ${lv}</span><span>${lessonsDone(lv)} من ${tot} · ${p}%</span></div>${bar(p)}</div>`;}).join('')}
@@ -1497,7 +1573,8 @@ const ACTIONS={
     const box=el.closest('[data-lq]');
     box.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('right');});
     if(!ok)el.classList.add('wrong');
-    box.querySelector('[data-fb]').innerHTML=ok?'<span style="color:#1f9d63">✅ صح (+3)</span>':'<span style="color:#d2453f">❌ الإجابة الصح: '+esc(q.o[q.a])+'</span>';
+    const why=(typeof WHY!=='undefined'&&WHY[l.id+':'+d.q])||'';
+    box.querySelector('[data-fb]').innerHTML=(ok?'<span style="color:#1f9d63">✅ صح (+3)</span>':'<span style="color:#d2453f">❌ الصح: <b>'+esc(q.o[q.a])+'</b></span>')+(why?'<div class="small muted" style="margin-top:4px">ليه؟ '+mix(why)+'</div>':'');
     if(ok)addXP(3);
   },
   toggleAr:(el,d)=>{const e=$('#ar'+d.i);if(e)e.style.display=e.style.display==='none'?'block':'none';},
@@ -1518,23 +1595,25 @@ const ACTIONS={
   quiz:(el,d)=>{startQuiz(d.k,d.lv,d.k==='trans'?10:10);},
   quizUnit:(el,d)=>{const u=VOCAB[d.lv][+d.u];const items=u.w.map(w=>{const pool=WORDS_BY_LV(d.lv).filter(x=>x.a!==w.a);const others=pick(pool,3).map(x=>x.a);
     return {t:'mcq',q:w.e,sub:'اختار المعنى الصح',opts:shuffle([w.a].concat(others)).map(o=>({x:o,ok:o===w.a})),key:d.lv+':'+d.u+':'+u.w.indexOf(w),en:true};});
-    Q={kind:'unit',items,i:0,right:0,wrong:0};location.hash='#/quiz';},
-  qmcq:(el,d)=>{const it=Q.items[Q.i];if(Q.answered)return;const o=it.opts[+d.o];
+    Q={kind:'unit',items,i:0,right:0,wrong:0,log:[]};location.hash='#/quiz';},
+  qmcq:(el,d)=>{const it=Q.items[Q.i];if(Q.answered)return;const o=it.opts[+d.o];Q.your=o.x;
     document.querySelectorAll('#opts .opt').forEach((b,i)=>{b.disabled=true;if(it.opts[i].ok)b.classList.add('right');});
     if(!o.ok)el.classList.add('wrong');
     answer(o.ok,it.opts.find(x=>x.ok).x);},
-  qfill:()=>{const it=Q.items[Q.i];const inp=$('#fillIn');if(!inp||Q.answered)return;
+  qfill:()=>{const it=Q.items[Q.i];const inp=$('#fillIn');if(!inp||Q.answered)return;Q.your=(inp.value||'—');
     const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9' ]/g,'').replace(/\s+/g,' ').trim();
     const ok=norm(inp.value)===norm(it.ans);
     inp.style.borderColor=ok?'#1f9d63':'#d2453f';
     answer(ok,it.ans+(it.ar?' ('+it.ar+')':''));},
   qpick:(el,d)=>{const it=Q.items[Q.i];if(Q.answered)return;QS.slot=QS.slot||[];QS.slot.push(it.words[+d.i]+'#'+d.i);KEEPSCROLL=true;render();},
   qunpick:(el,d)=>{if(Q.answered)return;QS.slot.splice(+d.i,1);KEEPSCROLL=true;render();},
-  qorder:()=>{const it=Q.items[Q.i];if(Q.answered)return;const built=(QS.slot||[]).map(s=>s.split('#')[0]).join(' ');
+  qorder:()=>{const it=Q.items[Q.i];if(Q.answered)return;const built=(QS.slot||[]).map(s=>s.split('#')[0]).join(' ');Q.your=built||'—';
     const ok=built.toLowerCase().replace(/[^a-z0-9 ]/g,'')===it.ans.toLowerCase().replace(/[^a-z0-9 ]/g,'');
     answer(ok,it.ans);},
   qnext:()=>{Q.i++;Q.answered=false;QS={};render();},
   qrestart:()=>{startQuiz(Q.kind,Q.lv,Q.items.length);},
+  qretryWrong:()=>{const wrongs=(Q.log||[]).filter(x=>!x.ok);const items=Q.items.filter(it=>wrongs.some(w=>w.q===it.q));
+    if(!items.length){toast('مفيش أسئلة');return;} Q={kind:Q.kind,lv:Q.lv,items,i:0,right:0,wrong:0,answered:false,log:[]};location.hash='#/quiz';render();},
   rflip:()=>{R.flip=true;render();},
   rgrade:(el,d)=>{const w=R.q[R.i];markWord(w.key,d.ok==='1');if(d.ok==='1'){R.right++;addXP(2);}else{R.wrong++;}R.i++;R.flip=false;render();},
   reset:()=>{if(confirm('متأكد؟ كل تقدمك هيتشال.')){localStorage.removeItem(KEY);S=JSON.parse(JSON.stringify(DEF));save();location.hash='#/home';render();}}
@@ -1598,7 +1677,7 @@ function render(){
   else if(r==='translate')html=translate();
   else if(r==='practice')html=practice();
   else if(r==='quiz'){
-    if(!Q&&p[1]){const kind=p[1],lv=p[2]||'';Q=null;startQuiz(kind,lv,10);return;}
+    if(!Q&&p[1]){const kind=p[1],lv=p[2]||'';Q=null;startQuiz(kind,lv,kind==='exam'?20:10);return;}
     html=quizView();
   }
   else if(r==='review')html=review();
