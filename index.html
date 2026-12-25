@@ -52,7 +52,7 @@ p{margin:8px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);margin:12px 0}
 .grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);
-  display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:transform .12s ease}
+  display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:transform .12s ease;text-decoration:none;color:inherit}
 .tile:active{transform:scale(.98)}
 .tile .ico{font-size:22px}
 .tile b{font-size:15px}
@@ -83,7 +83,7 @@ li{margin:5px 0}
 .ex .ar{color:var(--muted);font-size:14px;margin-top:2px}
 .mistake{background:#fdf0ef;border-inline-start:4px solid var(--danger);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14.5px}
 .tip{background:var(--accent-soft);border-inline-start:4px solid var(--accent);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14.5px}
-.word-row{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line)}
+.word-row{text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line)}
 .word-row:last-child{border-bottom:0}
 .word-row .w{font-weight:800;font-size:16px}
 .word-row .m{font-size:13.5px;color:var(--muted)}
@@ -1017,10 +1017,10 @@ function home(){
   </div>
 
   <div class="grid">
-    <div class="tile" data-act="go" data-h="#/learn"><span class="ico">${ico("book",24)}</span><b>ابدأ من الصفر</b><span>الحروف والنطق والقواعد بالترتيب</span></div>
-    <div class="tile" data-act="go" data-h="#/vocab"><span class="ico">${ico("cards",24)}</span><b>الكلمات</b><span>${ALL_WORDS.length} كلمة بمعناها ونطقها</span></div>
-    <div class="tile" data-act="go" data-h="#/practice"><span class="ico">${ico("pencil",24)}</span><b>تدريبات وأسئلة</b><span>اختيار · ملء فراغ · ترتيب جملة</span></div>
-    <div class="tile" data-act="go" data-h="#/review"><span class="ico">${ico("refresh",24)}</span><b>المراجعة</b><span>${due} كلمة مستنية مراجعة</span></div>
+    <a class="tile" href="#/learn"><span class="ico">${ico("book",24)}</span><b>ابدأ من الصفر</b><span>الحروف والنطق والقواعد بالترتيب</span></a>
+    <a class="tile" href="#/vocab"><span class="ico">${ico("cards",24)}</span><b>الكلمات</b><span>${ALL_WORDS.length} كلمة بمعناها ونطقها</span></a>
+    <a class="tile" href="#/practice"><span class="ico">${ico("pencil",24)}</span><b>تدريبات وأسئلة</b><span>اختيار · ملء فراغ · ترتيب جملة</span></a>
+    <a class="tile" href="#/review"><span class="ico">${ico("refresh",24)}</span><b>المراجعة</b><span>${due} كلمة مستنية مراجعة</span></a>
   </div>
 
   ${nextLesson?`<div class="card"><div class="small muted">الدرس الجاي</div><div style="font-weight:800;font-size:17px;margin:4px 0">${esc(nextLesson.t)}</div>
@@ -1088,7 +1088,7 @@ function unit(lv,ui){
   return header()+backBtn('#/vocab','الكلمات')+`
   <h1>${esc(u.t)}</h1><div class="row"><span class="chip">${LVLABEL[lv]||lv}</span><span class="small muted">${u.w.length} كلمة</span></div>
   <div class="card" style="padding:6px 14px">
-    ${u.w.map((w,wi)=>{const k=lv+':'+ui+':'+wi;return `<div class="word-row" data-act="go" data-h="#/word/${lv}/${ui}/${wi}">
+    ${u.w.map((w,wi)=>{const k=lv+':'+ui+':'+wi;return `<div class="word-row" role="link" tabindex="0" data-act="go" data-h="#/word/${lv}/${ui}/${wi}">
       <span class="grow"><div class="w en">${esc(w.e)}</div><div class="m">${esc(w.a)} · ${esc(w.s)}</div></span>
       ${wordLearned(k)?'<span class="done-badge">✓</span>':''}
       <button class="audio" data-act="say" data-t="${esc(w.e)}">${ico('speaker',16)}</button></div>`;}).join('')}
@@ -1336,24 +1336,24 @@ function practice(){
   <p class="muted small">اختار نوع التدريب والمستوى. كل تدريب 10 أسئلة، والنتيجة بتتسجل في تقدمك والكلمات الغلط بترجعلك في المراجعة.</p>
   <h2>الكلمات</h2>
   <div class="grid">
-    <div class="tile" data-act="quiz" data-k="vocab" data-lv="A1"><span class="ico">${ico("type",24)}</span><b>كلمة ← معناها</b><span>اختيار من متعدد · A1</span></div>
-    <div class="tile" data-act="quiz" data-k="vocab-ar" data-lv="A1"><span class="ico">${ico("refresh",24)}</span><b>معناها ← الكلمة</b><span>عكسي · A1</span></div>
-    <div class="tile" data-act="quiz" data-k="vocab" data-lv="A2"><span class="ico">${ico("type",24)}</span><b>كلمة ← معناها</b><span>اختيار من متعدد · A2</span></div>
-    <div class="tile" data-act="quiz" data-k="listen" data-lv="A1"><span class="ico">${ico("headphones",24)}</span><b>استماع</b><span>اسمع واختار الكلمة</span></div>
+    <a class="tile" href="#/quiz/vocab/A1"><span class="ico">${ico("type",24)}</span><b>كلمة ← معناها</b><span>اختيار من متعدد · A1</span></a>
+    <a class="tile" href="#/quiz/vocab-ar/A1"><span class="ico">${ico("refresh",24)}</span><b>معناها ← الكلمة</b><span>عكسي · A1</span></a>
+    <a class="tile" href="#/quiz/vocab/A2"><span class="ico">${ico("type",24)}</span><b>كلمة ← معناها</b><span>اختيار من متعدد · A2</span></a>
+    <a class="tile" href="#/quiz/listen/A1"><span class="ico">${ico("headphones",24)}</span><b>استماع</b><span>اسمع واختار الكلمة</span></a>
   </div>
   <h2>ملء الفراغ وترتيب الجملة</h2>
   <div class="grid">
-    <div class="tile" data-act="quiz" data-k="fill" data-lv="A1"><span class="ico">${ico("pencil",24)}</span><b>ملء الفراغ</b><span>اكتب الكلمة · A1</span></div>
-    <div class="tile" data-act="quiz" data-k="fill" data-lv="A2"><span class="ico">${ico("pencil",24)}</span><b>ملء الفراغ</b><span>اكتب الكلمة · A2</span></div>
-    <div class="tile" data-act="quiz" data-k="order" data-lv="A1"><span class="ico">${ico("book",24)}</span><b>ترتيب الجملة</b><span>رتب الكلمات · A1</span></div>
-    <div class="tile" data-act="quiz" data-k="order" data-lv="A2"><span class="ico">${ico("book",24)}</span><b>ترتيب الجملة</b><span>رتب الكلمات · A2</span></div>
+    <a class="tile" href="#/quiz/fill/A1"><span class="ico">${ico("pencil",24)}</span><b>ملء الفراغ</b><span>اكتب الكلمة · A1</span></a>
+    <a class="tile" href="#/quiz/fill/A2"><span class="ico">${ico("pencil",24)}</span><b>ملء الفراغ</b><span>اكتب الكلمة · A2</span></a>
+    <a class="tile" href="#/quiz/order/A1"><span class="ico">${ico("book",24)}</span><b>ترتيب الجملة</b><span>رتب الكلمات · A1</span></a>
+    <a class="tile" href="#/quiz/order/A2"><span class="ico">${ico("book",24)}</span><b>ترتيب الجملة</b><span>رتب الكلمات · A2</span></a>
   </div>
   <h2>القواعد والقراءة والترجمة</h2>
   <div class="grid">
-    <div class="tile" data-act="quiz" data-k="grammar" data-lv="A1"><span class="ico">${ico("book",24)}</span><b>قواعد A1</b><span>أسئلة على كل درس</span></div>
-    <div class="tile" data-act="quiz" data-k="grammar" data-lv="A2"><span class="ico">${ico("book",24)}</span><b>قواعد A2</b><span>أسئلة على كل درس</span></div>
-    <div class="tile" data-act="quiz" data-k="reading" data-lv=""><span class="ico">${ico("globe",24)}</span><b>فهم القراءة</b><span>من القطع المترجمة</span></div>
-    <div class="tile" data-act="quiz" data-k="trans" data-lv=""><span class="ico">${ico("refresh",24)}</span><b>الترجمة</b><span>اختار الترجمة الصح</span></div>
+    <a class="tile" href="#/quiz/grammar/A1"><span class="ico">${ico("book",24)}</span><b>قواعد A1</b><span>أسئلة على كل درس</span></a>
+    <a class="tile" href="#/quiz/grammar/A2"><span class="ico">${ico("book",24)}</span><b>قواعد A2</b><span>أسئلة على كل درس</span></a>
+    <a class="tile" href="#/quiz/reading/"><span class="ico">${ico("globe",24)}</span><b>فهم القراءة</b><span>من القطع المترجمة</span></a>
+    <a class="tile" href="#/quiz/trans/"><span class="ico">${ico("refresh",24)}</span><b>الترجمة</b><span>اختار الترجمة الصح</span></a>
   </div>
   <div class="card"><b>نصيحة</b><div class="small muted">سيب الاختيار من متعدد في الآخر. الأول افهم الكلمة من بطاقتها، وبعدها اختبر نفسك. الأسئلة اللي بتغلط فيها بترجعلك لوحدها في المراجعة.</div></div>`;
 }
@@ -1548,7 +1548,8 @@ document.addEventListener('input',e=>{
   if(e.target.id==='wtext'){S.writing=e.target.value;save();const wc=$('#wc');if(wc)wc.textContent=e.target.value.trim().split(/\s+/).filter(Boolean).length;}
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Enter'&&e.target.id==='fillIn'){e.preventDefault();ACTIONS.qfill();}
+  if(e.key==='Enter'&&e.target.id==='fillIn'){e.preventDefault();ACTIONS.qfill();return;}
+  if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.act==='go'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='A'){e.preventDefault();location.hash=e.target.dataset.h;}
 });
 
 /* ================= الراوتر ================= */
