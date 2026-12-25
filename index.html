@@ -1362,7 +1362,7 @@ function buildItems(kind,lv,n){
   if(kind==='fill')return fillItems(lv,n);
   if(kind==='order')return orderItems(lv,n);
   if(kind==='grammar'){
-    const pool=[]; LESSONS.filter(l=>!lv||l.lv===lv).forEach(l=>l.q.forEach((q,qi)=>pool.push({t:'mcq',q:q.q,sub:l.t,opts:q.o.map((o,i)=>({x:o,ok:i===q.a})),en:true,why:(typeof WHY!=='undefined'&&WHY[l.id+':'+qi])||''})));
+    const pool=[]; LESSONS.filter(l=>!lv||l.lv===lv).forEach(l=>l.q.forEach((q,qi)=>pool.push({t:'mcq',q:q.q,sub:'درس: '+l.t,opts:q.o.map((o,i)=>({x:o,ok:i===q.a})),en:true,why:(typeof WHY!=='undefined'&&WHY[l.id+':'+qi])||''})));
     return pick(pool,n);
   }
   if(kind==='reading'){
