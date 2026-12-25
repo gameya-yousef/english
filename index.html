@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>إنجليزي من الصفر — تعلّم الإنجليزية للعرب</title>
+<title>تعلم الإنجليزي من الصفر مع يوسف</title>
 <meta name="description" content="تطبيق لتعليم الإنجليزية للعرب من الصفر للاحتراف: حروف ونطق، كلمات بمستويات مع النطق الصوتي، قواعد، قراءة مترجمة، كتابة وحل البرجراف، ترجمة، أسئلة ومراجعة.">
-<meta name="theme-color" content="#0e7c66">
+<meta name="theme-color" content="#12357f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="إنجليزي">
+<meta name="apple-mobile-web-app-title" content="تعلم الإنجليزي">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png" sizes="192x192">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.jpg" sizes="192x192" type="image/jpeg">
+<link rel="apple-touch-icon" href="icon-180.jpg">
 <style>
 :root{
   --bg:#f4f7f6; --card:#ffffff; --ink:#12211f; --muted:#6b7c78; --line:#e2e9e7;
-  --brand:#0e7c66; --brand2:#12a086; --brand-soft:#e3f4ef;
-  --accent:#f0a12b; --accent-soft:#fdf1dc; --danger:#d2453f; --ok:#1f9d63;
+  --brand:#12357f; --brand2:#2a5fc4; --brand-soft:#e6ecfa;
+  --accent:#d62828; --accent-soft:#fdeaea; --danger:#d2453f; --ok:#1f9d63;
   --shadow:0 2px 10px rgba(18,33,31,.06), 0 12px 30px rgba(18,33,31,.05);
   --r:18px;
 }
@@ -34,6 +34,7 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(244,247,246,.92);bac
   display:flex;align-items:center;gap:10px;padding:12px 2px 8px;margin:0 -14px 6px;padding-inline:16px}
 header.top .brand{font-weight:800;font-size:18px;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
 .ic{display:inline-block;vertical-align:-3px}
+bdi.en{white-space:nowrap}
 .tile .ico{color:var(--brand);display:flex;margin-bottom:2px}
 .pill .ic{vertical-align:-3px}
 nav.tabs a .i{display:block;line-height:1.2;height:22px}
@@ -61,7 +62,7 @@ p{margin:8px 0}
 .row.between{justify-content:space-between}
 .wrap{flex-wrap:wrap}
 .btn{border:0;border-radius:14px;padding:12px 16px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;
-  background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(14,124,102,.22)}
+  background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(18,53,127,.24)}
 .btn:active{transform:scale(.985)}
 .btn.ghost{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
 .btn.soft{background:var(--brand-soft);color:var(--brand);box-shadow:none}
@@ -71,7 +72,7 @@ p{margin:8px 0}
 .btn:disabled{opacity:.55;cursor:default}
 .audio{border:0;background:var(--brand-soft);color:var(--brand);border-radius:12px;padding:8px 11px;font-size:14px;
   font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
-.audio.slow{background:var(--accent-soft);color:#9a6412}
+.audio.slow{background:var(--accent-soft);color:#a51f1f}
 .chip{display:inline-block;background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700}
 .chip.a2{background:#e8eefc;color:#2d5bbf}
 .chip.gray{background:#eef2f1;color:var(--muted)}
@@ -141,6 +142,28 @@ summary{font-weight:700;cursor:pointer}
 .slot button{background:var(--brand-soft);border:0;border-radius:9px;padding:7px 11px;font-family:inherit;font-size:15px;color:var(--brand);font-weight:700;cursor:pointer}
 .done-badge{display:inline-flex;align-items:center;gap:6px;background:#eaf7f0;color:var(--ok);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700}
 @media (max-width:360px){ .grid{grid-template-columns:1fr} }
+
+.hero{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);margin:4px 0 12px;background:#0b2a6b}
+.hero img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center}
+.hero .cta{padding:12px 14px 14px;background:linear-gradient(180deg,#fff,#f4f7f6)}
+.hero .cta .btn{width:100%;font-size:17px;padding:14px}
+.brand img{width:30px;height:30px;border-radius:9px;object-fit:cover;display:block}
+.lettercard{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:16px;text-align:center}
+.lettercard .cc{font-size:64px;font-weight:800;line-height:1.1;letter-spacing:2px}
+.lettercard .emo{font-size:64px;line-height:1}
+.lettercard .ipa{font-size:20px;color:var(--brand);font-weight:700;margin-top:4px}
+.lettercard .sayar{color:var(--muted);font-size:14px}
+.navrow{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.arrowbtn{width:52px;height:52px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:24px;cursor:pointer;box-shadow:0 6px 16px rgba(18,53,127,.25)}
+.arrowbtn[disabled]{opacity:.35}
+.libgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.libcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;text-align:center;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+.libcard .emo{font-size:34px;line-height:1.2;display:block;padding:8px 0 2px}
+.libcard .w{font-size:13px;font-weight:800}
+.libcard .m{font-size:10.5px;color:var(--muted);margin-bottom:4px}
+.storypage{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);text-align:center}
+.storypage .emo{font-size:56px}
+.storypage .en{font-size:18px;font-weight:700;margin:10px 0 4px}
 
 </style>
 </head>
@@ -491,10 +514,10 @@ tip:"الأداة تتبع الصوت مش الحرف: an hour / a university / 
 q:[{q:"I need ___ umbrella.",o:["a","an","the","—"],a:1},{q:"___ sun rises in the east.",o:["A","An","The","—"],a:2}]},
 
 {id:"g3",lv:"A1",t:"الجمع",sub:"كتاب → كتب · Plural",intro:"عشان تعمل جمع في الإنجليزي، غالبًا تضيف s. بس فيه شوية قواعد صغيرة بتفرق في الكتابة والنطق.",rules:[
-{p:"+ s",e:"book → books · car → cars · day → days"},
-{p:"+ es بعد s, sh, ch, x, o",e:"bus → buses · watch → watches · box → boxes · potato → potatoes"},
-{p:"ساكن + y → ies",e:"city → cities · baby → babies (لكن boy → boys لأن قبلها متحرك)"},
-{p:"f / fe → ves",e:"knife → knives · shelf → shelves"},
+{p:"بنزود s في آخر الكلمة",e:"book → books · car → cars · day → days"},
+{p:"بنزود es بعد s, sh, ch, x, o",e:"bus → buses · watch → watches · box → boxes · potato → potatoes"},
+{p:"ساكن + y بتتحول لـ ies",e:"city → cities · baby → babies — لكن boy → boys لأن قبلها حرف متحرك"},
+{p:"f / fe بتتحول لـ ves",e:"knife → knives · shelf → shelves"},
 {p:"جمع شاذ",e:"man → men · woman → women · child → children · foot → feet · person → people · tooth → teeth"}],
 ex:[{en:"There are three children in the garden.",ar:"هناك ثلاثة أطفال في الحديقة."},{en:"I have two watches.",ar:"عندي ساعتان."},{en:"The cities are very big.",ar:"المدن كبيرة جدًا."}],
 mis:["❌ two childs → ✅ two <b>children</b>","❌ three citys → ✅ three <b>cities</b>"],
@@ -514,9 +537,9 @@ q:[{q:"___ shoes are very nice. (بتشاور على حاجات بعيدة)",o:[
 {id:"g5",lv:"A1",t:"المضارع البسيط",sub:"الحاجات اللي بتعملها كل يوم · Present Simple",intro:"المضارع البسيط للروتين والعادات والحقائق. الفعل يفضل زي ما هو، إلا مع he/she/it بنزود حرف s في آخر الفعل.",rules:[
 {p:"I / you / we / they + فعل أساسي",e:"I work · they play · we study"},
 {p:"he / she / it + فعل + s",e:"he works · she plays · it rains"},
-{p:"النفي: don't / doesn't + الفعل الأصلي",e:"I don't work. · She doesn't work. (مش works)"},
+{p:"النفي: don't / doesn't + الفعل الأصلي",e:"I don't work. · She doesn't work. — يعني مش works"},
 {p:"السؤال: Do / Does + الفاعل + الفعل",e:"Do you work here? · Does he work here?"},
-{p:"ظروف التكرار",e:"always · usually · often · sometimes · never — بتيجي قبل الفعل الأساسي"}],
+{p:"ظروف التكرار",e:"بتبقى قبل الفعل الأساسي: always · usually · often · sometimes · never"}],
 ex:[{en:"I study English every day.",ar:"أدرس الإنجليزية كل يوم."},{en:"She works in a hospital.",ar:"هي تعمل في مستشفى."},{en:"He doesn't like coffee.",ar:"هو لا يحب القهوة."},{en:"Do they live in Cairo?",ar:"هل يعيشون في القاهرة؟"}],
 mis:["❌ She don't work. → ✅ She <b>doesn't</b> work.","❌ Does he works? → ✅ Does he <b>work</b>? (الـ s راحت مع does)"],
 tip:"قاعدة سهلة: s واحدة بس في الجملة — يا في does يا في الفعل، مش الاتنين.",
@@ -946,6 +969,34 @@ const TRANS=[
 {d:"en",s:"It is important to review your mistakes regularly.",a:"من المهم مراجعة أخطائك بانتظام.",h:"It is + صفة + to + فعل"}
 ];
 
+/* ===== إضافات: إيموجي الحروف والكلمات + قصص المكتبة ===== */
+const LIPA={A:"/eɪ/",B:"/biː/",C:"/siː/",D:"/diː/",E:"/iː/",F:"/ef/",G:"/dʒiː/",H:"/eɪtʃ/",I:"/aɪ/",J:"/dʒeɪ/",K:"/keɪ/",L:"/el/",M:"/em/",N:"/en/",O:"/əʊ/",P:"/piː/",Q:"/kjuː/",R:"/ɑːr/",S:"/es/",T:"/tiː/",U:"/juː/",V:"/viː/",W:"/ˈdʌbəljuː/",X:"/eks/",Y:"/waɪ/",Z:"/zed/"};
+const LEMO={A:"🍎",B:"📖",C:"🐱",D:"🚪",E:"🥚",F:"🐟",G:"🐐",H:"🏠",I:"🍦",J:"💼",K:"🔑",L:"💡",M:"🌙",N:"🏷️",O:"🍊",P:"✏️",Q:"👑",R:"🌹",S:"☀️",T:"🍵",U:"☂️",V:"🎻",W:"💧",X:"📦",Y:"👍",Z:"🦓"};
+const EMOJI={apple:"🍎",cat:"🐱",dog:"🐶",book:"📖",car:"🚗",bus:"🚌",house:"🏠",door:"🚪",key:"🔑",water:"💧",bread:"🍞",milk:"🥛",tea:"🍵",coffee:"☕",rice:"🍚",egg:"🥚",cheese:"🧀",salt:"🧂",sugar:"🍬",mother:"👩",father:"👨",brother:"👦",sister:"👧",family:"👨‍👩‍👧",son:"🧒",daughter:"👧",baby:"👶",doctor:"👨‍⚕️",phone:"📱",clock:"⏰",chair:"🪑",table:"🛋️",bed:"🛏️",window:"🪟",kitchen:"🍳",garden:"🌳",sun:"☀️",rain:"🌧️",cloud:"☁️",wind:"💨",fish:"🐟",bird:"🐦",horse:"🐴",cow:"🐄",tree:"🌳",flower:"🌸",ball:"⚽",pen:"🖊️",bag:"👜",eye:"👁️",hand:"✋",ear:"👂",nose:"👃",mouth:"👄",tooth:"🦷",hair:"💇",head:"🧠",money:"💵",ticket:"🎫",hotel:"🏨",airport:"✈️",passport:"🛂",luggage:"🧳",exam:"📝",homework:"📚",teacher:"👩‍🏫",university:"🎓",medicine:"💊",exercise:"🏃",stress:"😰",internet:"🌐",message:"💬",screen:"🖥️",battery:"🔋",password:"🔒",happy:"😊",sad:"😢",tired:"😴",hungry:"🍽️",thirsty:"🥤",angry:"😠",afraid:"😨",love:"❤️",like:"👍",want:"🙏",go:"🚶",come:"🏃",eat:"🍽️",drink:"🥤",sleep:"😴",work:"💼",study:"📚",play:"⚽",read:"📖",write:"✍️",listen:"👂",speak:"🗣️",red:"🔴",blue:"🔵",green:"🟢",yellow:"🟡",black:"⚫",white:"⚪",big:"🐘",small:"🐜",hot:"🔥",cold:"🧊",new:"✨",old:"🏚️",good:"👍",bad:"👎",sick:"🤒",city:"🏙️",street:"🛣️",shop:"🏪",market:"🛒",bank:"🏦",park:"🌳",hospital:"🏥",school:"🏫",year:"📅",week:"🗓️",day:"🌞",night:"🌙",morning:"🌅",evening:"🌆",tomorrow:"➡️",yesterday:"⬅️",today:"📍",hour:"⏱️",minute:"⏲️"};
+
+const STORIES=[
+{t:"The Cat and the Milk",tAr:"القطة واللبن",emo:"🐱",pages:[
+{en:"The cat is hungry.",ar:"القطة جائعة.",emo:"🐱"},
+{en:"She sees a glass of milk.",ar:"ترى كوبًا من اللبن.",emo:"🥛"},
+{en:"The cat drinks the milk.",ar:"القطة تشرب اللبن.",emo:"😋"},
+{en:"Now she is happy.",ar:"الآن هي سعيدة.",emo:"😊"}]},
+{t:"At the Shop",tAr:"في المحل",emo:"🏪",pages:[
+{en:"I go to the shop with my mother.",ar:"أذهب إلى المحل مع أمي.",emo:"👩"},
+{en:"We buy bread and cheese.",ar:"نشتري خبزًا وجبنة.",emo:"🍞"},
+{en:"The man says: good morning.",ar:"الرجل يقول: صباح الخير.",emo:"👨"},
+{en:"We go home and eat.",ar:"نذهب إلى البيت ونأكل.",emo:"🏠"}]},
+{t:"My New Friend",tAr:"صديقي الجديد",emo:"🧑‍🤝‍🧑",pages:[
+{en:"My name is Omar.",ar:"اسمي عمر.",emo:"👦"},
+{en:"This is my new friend, Sara.",ar:"هذه صديقتي الجديدة، سارة.",emo:"👧"},
+{en:"She speaks a little English.",ar:"هي تتكلم إنجليزية قليلًا.",emo:"🗣️"},
+{en:"We study together every day.",ar:"ندرس معًا كل يوم.",emo:"📚"}]},
+{t:"A Rainy Day",tAr:"يوم ممطر",emo:"🌧️",pages:[
+{en:"Today the sky is grey.",ar:"اليوم السماء رمادية.",emo:"☁️"},
+{en:"It rains all the morning.",ar:"تمطر طوال الصباح.",emo:"🌧️"},
+{en:"I stay at home and read a book.",ar:"أبقى في البيت وأقرأ كتابًا.",emo:"📖"},
+{en:"In the evening the sun comes back.",ar:"في المساء تعود الشمس.",emo:"☀️"}]}
+];
+
 
 /* ================= أيقونات SVG ================= */
 const ICO={
@@ -980,7 +1031,9 @@ const dayNum=()=>Math.floor(Date.now()/86400000);
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const $=s=>document.querySelector(s);
 /* يعزل الكلمات الإنجليزية جوه النص العربي عشان الترتيب ما يتلخبطش */
-const mix=t=>esc(t).replace(/[A-Za-z][A-Za-z0-9'’\/\-\+\.\,\:\;\?\!\u00B7 ]*/g,m=>'<span class="en">'+m.replace(/\s+$/,'')+'</span>'+(/\s+$/.test(m)?' ':''));
+const hasAr=x=>/[\u0600-\u06FF]/.test(String(x));
+const smart=t=>hasAr(t)?mix(t):'<span class="en">'+esc(t)+'</span>';
+const mix=t=>esc(t).replace(/[A-Za-z][A-Za-z0-9'’\/\-\+\.\,\:\;\?\!\u00B7\u2192\u2190\u2194\=\~ ]*/g,m=>'<bdi class="en">'+m.replace(/\s+$/,'')+'</bdi>'+(/\s+$/.test(m)?' ':''));
 
 function touchDay(){
   const t=todayStr();
@@ -1024,7 +1077,7 @@ function toast(msg){
 /* ================= أدوات العرض ================= */
 const LVLABEL={A1:'A1 مبتدئ',A2:'A2 ما قبل المتوسط',B1:'B1 متوسط',B2:'B2 فوق المتوسط',C1:'C1 متقدم'};
 function header(){
-  return `<header class="top"><div class="brand"><span class="logo">EN</span> إنجليزي من الصفر</div><div class="spacer"></div>
+  return `<header class="top"><div class="brand"><img src="icon-192.jpg" alt=""> تعلم الإنجليزي</div><div class="spacer"></div>
   <span class="pill">${ico("fire",15)} ${S.streak||0}</span><span class="pill">${ico("bolt",15)} ${S.xp||0}</span></header>`;
 }
 function audioBtn(text,label,slow){
@@ -1059,7 +1112,11 @@ function home(){
   const totalLearned=ALL_WORDS.filter(w=>wordLearned(w.key)).length;
   const g=document.createElement('div');
   g.innerHTML=header()+`
-  <div class="card" style="background:linear-gradient(150deg,#0e7c66,#12a086);color:#fff;border:0">
+  <div class="hero">
+    <img src="cover.jpg" alt="تعلم الإنجليزي من الصفر مع يوسف" width="1000" height="1000">
+    <div class="cta"><button class="btn" data-act="go" data-h="#/learn">ابدأ التعلّم</button></div>
+  </div>
+  <div class="card" style="background:linear-gradient(150deg,#12357f,#2a5fc4);color:#fff;border:0">
     <div class="row between"><div><div style="font-size:13px;opacity:.85">مستواك الحالي</div><div style="font-size:26px;font-weight:800">Level ${lvl}</div></div>
     <div style="text-align:center"><div style="font-size:22px;font-weight:800">${totalLearned}</div><div style="font-size:11px;opacity:.85">كلمة اتعلمتها</div></div></div>
     <div style="margin-top:10px;background:rgba(255,255,255,.25);border-radius:999px;height:8px;overflow:hidden"><div style="width:${inLvl/LEVELXP*100}%;height:100%;background:#fff;border-radius:999px"></div></div>
@@ -1070,6 +1127,8 @@ function home(){
     <a class="tile" href="#/learn"><span class="ico">${ico("book",24)}</span><b>ابدأ من الصفر</b><span>الحروف والنطق والقواعد بالترتيب</span></a>
     <a class="tile" href="#/vocab"><span class="ico">${ico("cards",24)}</span><b>الكلمات</b><span>${ALL_WORDS.length} كلمة بمعناها ونطقها</span></a>
     <a class="tile" href="#/practice"><span class="ico">${ico("pencil",24)}</span><b>تدريبات وأسئلة</b><span>اختيار · ملء فراغ · ترتيب جملة</span></a>
+    <a class="tile" href="#/letters"><span class="ico">${ico("type",24)}</span><b>كروت الحروف</b><span>26 كارت: حرف + صورة + نطق</span></a>
+    <a class="tile" href="#/library"><span class="ico">${ico("cards",24)}</span><b>المكتبة</b><span>ألعاب · اسمع واتكلم · كتابة · قصص</span></a>
     <a class="tile" href="#/review"><span class="ico">${ico("refresh",24)}</span><b>المراجعة</b><span>${due} كلمة مستنية مراجعة</span></a>
   </div>
 
@@ -1094,6 +1153,7 @@ function phonics(){
   return header()+backBtn('#/learn','تعلّم')+`
   <h1>الحروف والنطق</h1>
   <p class="muted small">ابدأ من هنا. اضغط على أي حرف تسمع اسمه وصوته وكلمة عليها. بعد الحروف في قواعد قراءة تخليك تقرا أي كلمة إنجليزية.</p>
+  <button class="btn wide" data-act="go" data-h="#/letters" style="margin-bottom:10px">افتح كروت الحروف (كارت لكل حرف)</button>
   <h2>الحروف الـ 26</h2>
   <div class="letter-grid">
     ${LETTERS.map((l,i)=>`<div class="letter" data-act="letter" data-i="${i}"><b class="en">${esc(l.l)}</b><span>${esc(l.n)}</span></div>`).join('')}
@@ -1102,8 +1162,8 @@ function phonics(){
   <h2>قواعد القراءة والنطق</h2>
   <p class="small muted">${seen} من ${RULES.length} قاعدة اتقرأت</p>
   ${RULES.map((r,i)=>`<details ${S.seenRules&&S.seenRules['r'+i]?'':''}>
-    <summary>${i+1}. ${mix(r.t)}</summary>
-    <p class="small">${mix(r.b)}</p>
+    <summary>${i+1}. ${smart(r.t)}</summary>
+    <p class="small">${smart(r.b)}</p>
     ${r.ex.map(e=>`<div class="ex"><div class="row between"><span class="en" style="font-weight:700">${esc(e.en)}</span>${audioBtn(e.en,'','')}</div><div class="ar">${esc(e.ar)}</div></div>`).join('')}
     <button class="btn sm soft" data-act="seenRule" data-i="${i}">${S.seenRules&&S.seenRules['r'+i]?'✅ اتقرأت':'علّم كقاعدة اتقرأت (+2)'}</button>
   </details>`).join('')}`;
@@ -1179,25 +1239,25 @@ function grammar(){
   <p class="muted small">الترتيب مقصود: كل درس مبني على اللي قبله. اقرأ الدرس، اسمع الأمثلة، وجاوب على الأسئلة في الآخر.</p>
   ${['A1','A2'].map(lv=>`<div class="row between" style="margin-top:16px"><h2 style="margin:0">${LVLABEL[lv]}</h2><span class="chip">${lessonsDone(lv)}/${LESSONS.filter(l=>l.lv===lv).length}</span></div>${bar(lessonsDone(lv)/LESSONS.filter(l=>l.lv===lv).length*100)}
   <div class="toc" style="margin-top:10px">
-    ${LESSONS.filter(l=>l.lv===lv).map((l,i)=>`<a href="#/lesson/${l.id}" class="${S.lessons[l.id]?'done':''}"><span class="n">${S.lessons[l.id]?'✓':i+1}</span><span class="t">${mix(l.t)}<div class="lv">${mix(l.sub)}</div></span></a>`).join('')}
+    ${LESSONS.filter(l=>l.lv===lv).map((l,i)=>`<a href="#/lesson/${l.id}" class="${S.lessons[l.id]?'done':''}"><span class="n">${S.lessons[l.id]?'✓':i+1}</span><span class="t">${smart(l.t)}<div class="lv">${smart(l.sub)}</div></span></a>`).join('')}
   </div>`).join('')}`;
 }
 function lesson(id){
   const l=LESSONS.find(x=>x.id===id); if(!l)return grammar();
   return header()+backBtn('#/grammar','القواعد')+`
   <div class="row"><span class="chip">${l.lv}</span>${S.lessons[l.id]?'<span class="done-badge">✓ خلصته</span>':''}</div>
-  <h1>${mix(l.t)}</h1><div class="small muted">${mix(l.sub)}</div>
-  <div class="card"><p style="margin:0">${mix(l.intro)}</p></div>
+  <h1>${smart(l.t)}</h1><div class="small muted">${smart(l.sub)}</div>
+  <div class="card"><p style="margin:0">${smart(l.intro)}</p></div>
   <h2>القاعدة</h2>
-  ${l.rules.map(r=>`<div class="rule"><b>${mix(r.p)}</b><div class="small">${mix(r.e)}</div></div>`).join('')}
+  ${l.rules.map(r=>`<div class="rule"><b>${smart(r.p)}</b><div class="small">${smart(r.e)}</div></div>`).join('')}
   <h2>أمثلة بالنطق</h2>
   ${l.ex.map(e=>`<div class="ex"><div class="row between"><span class="en" style="font-weight:700">${esc(e.en)}</span>${audioBtn(e.en,'','')}</div><div class="ar">${esc(e.ar)}</div></div>`).join('')}
   <h2>أخطاء شائعة</h2>
   ${l.mis.map(m=>`<div class="mistake">${m}</div>`).join('')}
-  <div class="tip">${ico("bulb",16)} ${mix(l.tip)}</div>
+  <div class="tip">${ico("bulb",16)} ${smart(l.tip)}</div>
   <h2>اختبر نفسك</h2>
-  <div id="lessonQuiz">${l.q.map((q,qi)=>`<div class="card" data-lq="${qi}"><div style="font-weight:700;margin-bottom:6px">${esc(q.q)}</div>
-    ${q.o.map((o,oi)=>`<button class="opt en" data-act="lessonQ" data-l="${l.id}" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`).join('')}
+  <div id="lessonQuiz">${l.q.map((q,qi)=>`<div class="card" data-lq="${qi}"><div style="font-weight:700;margin-bottom:6px">${smart(q.q)}</div>
+    ${q.o.map((o,oi)=>`<button class="opt" data-act="lessonQ" data-l="${l.id}" data-q="${qi}" data-o="${oi}">${smart(o)}</button>`).join('')}
     <div class="small" data-fb="${qi}"></div></div>`).join('')}</div>
   <button class="btn wide" style="margin-top:6px" data-act="lessonDone" data-id="${l.id}">${S.lessons[l.id]?'✅ الدرس مكتمل':'خلصت الدرس (+15)'}</button>`;
 }
@@ -1229,8 +1289,8 @@ function readPage(id){
     ${r.words.map(w=>`<div class="word-row"><span class="grow"><span class="w en">${esc(w.e)}</span> <span class="m">${esc(w.a)} · ${esc(w.s)}</span></span><button class="audio" data-act="say" data-t="${esc(w.e)}">${ico('speaker',16)}</button></div>`).join('')}
   </div>
   <h2>أسئلة الفهم</h2>
-  ${r.q.map((q,qi)=>`<div class="card"><div style="font-weight:700;margin-bottom:6px">${esc(q.q)}</div>
-    ${q.o.map((o,oi)=>`<button class="opt en" data-act="readQ" data-r="${r.id}" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`).join('')}
+  ${r.q.map((q,qi)=>`<div class="card"><div style="font-weight:700;margin-bottom:6px">${smart(q.q)}</div>
+    ${q.o.map((o,oi)=>`<button class="opt" data-act="readQ" data-r="${r.id}" data-q="${qi}" data-o="${oi}">${smart(o)}</button>`).join('')}
     <div class="small" data-rfb="${qi}"></div></div>`).join('')}
   <button class="btn wide" data-act="readDone" data-id="${r.id}">${S.read[r.id]?'✅ القطعة مكتملة':'خلصت القطعة (+15)'}</button>`;
 }
@@ -1242,19 +1302,19 @@ function writing(){
   <h1>الكتابة: من الجملة للمقال</h1>
   <p class="muted small">${esc(WRITING.intro)}</p>
   <h2>المستويات</h2>
-  ${WRITING.levels.map((l,i)=>`<div class="card"><b>${mix(l.t)}</b><p class="small" style="margin:6px 0">${mix(l.d)}</p>
+  ${WRITING.levels.map((l,i)=>`<div class="card"><b>${smart(l.t)}</b><p class="small" style="margin:6px 0">${smart(l.d)}</p>
     ${(l.ex||[]).map(e=>`<div class="ex"><div class="row between"><span class="en" style="font-weight:700">${esc(e.en)}</span>${audioBtn(e.en,'','')}</div>${e.ar?`<div class="ar">${esc(e.ar)}</div>`:''}</div>`).join('')}
     ${l.tip?`<div class="tip">${esc(l.tip)}</div>`:''}</div>`).join('')}
 
   <h2 id="howto">ازاي تحل برجراف (خطوة بخطوة)</h2>
   <p class="small muted">الطريقة دي تنفع مع أي سؤال برجراف في امتحان أو شغل. 7 خطوات بس.</p>
-  ${WRITING.solveSteps.map(s=>`<div class="card"><div class="row" style="align-items:flex-start"><span class="chip" style="flex:none">${s.n}</span><div><b>${mix(s.t)}</b><p class="small" style="margin:6px 0 0">${mix(s.d)}</p>
+  ${WRITING.solveSteps.map(s=>`<div class="card"><div class="row" style="align-items:flex-start"><span class="chip" style="flex:none">${s.n}</span><div><b>${smart(s.t)}</b><p class="small" style="margin:6px 0 0">${smart(s.d)}</p>
     <div class="rule" style="margin-top:8px"><span class="en">${esc(s.ex)}</span></div></div></div></div>`).join('')}
 
   <h2>قوالب جاهزة</h2>
   <p class="small muted">خد القالب واملأ الأقواس بكلامك. القوالب دي بتغطي 90% من أسئلة البرجراف.</p>
-  ${WRITING.templates.map(t=>`<details><summary>${mix(t.n)}</summary>
-    <p class="small">${mix(t.ar)}</p>
+  ${WRITING.templates.map(t=>`<details><summary>${smart(t.n)}</summary>
+    <p class="small">${smart(t.ar)}</p>
     <div class="rule en" style="direction:ltr;text-align:left">${esc(t.tpl)}</div>
     <div class="small muted">مثال محلول:</div>
     <div class="ex"><div class="row between"><span class="en" style="font-size:14.5px">${esc(t.ex)}</span>${audioBtn(t.ex,'','')}</div></div>
@@ -1268,13 +1328,13 @@ function writing(){
   </div>
 
   <h2>المقال (Essay)</h2>
-  <div class="card"><ol>${WRITING.essay.steps.map(s=>`<li>${mix(s)}</li>`).join('')}</ol><div class="tip">${mix(WRITING.essay.tip)}</div></div>
+  <div class="card"><ol>${WRITING.essay.steps.map(s=>`<li>${smart(s)}</li>`).join('')}</ol><div class="tip">${smart(WRITING.essay.tip)}</div></div>
 
   <h2>أدوات الربط</h2>
   <div class="card">${WRITING.connectors.map(c=>`<div style="margin:6px 0"><span class="chip gray">${esc(c.g)}</span> <span class="en small">${c.i.map(esc).join(' · ')}</span></div>`).join('')}</div>
 
   <h2>أخطاء بتتكرر في الكتابة</h2>
-  ${WRITING.mistakes.map(m=>`<div class="mistake"><div class="en">❌ ${esc(m.en)}</div><div class="en">✅ ${esc(m.fix)}</div><div class="small muted">${mix(m.why)}</div></div>`).join('')}
+  ${WRITING.mistakes.map(m=>`<div class="mistake"><div class="en">❌ ${esc(m.en)}</div><div class="en">✅ ${esc(m.fix)}</div><div class="small muted">${smart(m.why)}</div></div>`).join('')}
 
   <h2>اكتب برجرافك واتأكد بنفسك</h2>
   <div class="card">
@@ -1304,7 +1364,7 @@ function translate(){
     <div style="font-size:17px;font-weight:700;margin:8px 0" class="${t.d==='en'?'en':''}">${esc(t.s)}</div>
     ${t.d==='en'?audioBtn(t.s,'اسمع الجملة'):''}
     <div id="tra${i}" style="display:none;margin-top:10px">
-      <div class="ex"><div class="en" style="font-weight:700">${esc(t.a)}</div>${t.d==='ar'?audioBtn(t.a,'اسمع الإجابة'):''}${t.h?`<div class="ar small">${ico("bulb",14)} ${mix(t.h)}</div>`:''}</div>
+      <div class="ex"><div style="font-weight:700">${smart(t.a)}</div>${t.d==='ar'?audioBtn(t.a,'اسمع الإجابة'):''}${t.h?`<div class="ar small">${ico("bulb",14)} ${smart(t.h)}</div>`:''}</div>
       <div class="row" style="gap:8px"><button class="btn sm" data-act="trGrade" data-i="${i}" data-ok="1">جبتها ✓ (+2)</button><button class="btn gray sm" data-act="trGrade" data-i="${i}" data-ok="0">مش جبتها</button></div>
     </div>
     <button class="btn soft sm" style="margin-top:8px" data-act="trShow" data-i="${i}">شوف الإجابة</button>
@@ -1425,18 +1485,18 @@ function quizView(){
   const pct=Math.round(Q.i/Q.items.length*100);
   let body='';
   if(it.t==='mcq'){
-    body=`<div style="font-size:${it.en?'26px':'20px'};font-weight:800;margin:10px 0" class="${it.en?'en':''}">${esc(it.q)}</div>
+    body=`<div style="font-size:${hasAr(it.q)?'20px':'26px'};font-weight:800;margin:10px 0${hasAr(it.q)?'':';text-align:left'}">${smart(it.q)}</div>
       ${it.audio?`<div style="margin-bottom:6px">${audioBtn(it.audio,'اسمع الكلمة',true)}</div>`:''}
-      ${it.sub?`<div class="small muted" style="margin-bottom:6px">${esc(it.sub)}</div>`:''}
-      <div id="opts">${it.opts.map((o,oi)=>`<button class="opt ${it.en?'en':''}" data-act="qmcq" data-o="${oi}">${esc(o.x)}</button>`).join('')}</div>`;
+      ${it.sub?`<div class="small muted" style="margin-bottom:6px">${smart(it.sub)}</div>`:''}
+      <div id="opts">${it.opts.map((o,oi)=>`<button class="opt" data-act="qmcq" data-o="${oi}">${smart(o.x)}</button>`).join('')}</div>`;
   }else if(it.t==='fill'){
     body=`<div class="small muted">${esc(it.sub)}</div>
-      <div class="en" style="font-size:19px;font-weight:700;margin:10px 0;direction:ltr;text-align:left">${esc(it.q)}</div>
+      <div style="font-size:19px;font-weight:700;margin:10px 0;direction:ltr;text-align:left" class="en">${esc(it.q)}</div>
       <input class="txt en" id="fillIn" placeholder="type the word…" autocomplete="off" autocapitalize="off" spellcheck="false">
       <button class="btn wide" style="margin-top:10px" data-act="qfill">تحقق</button>`;
   }else if(it.t==='order'){
     QS.slot=QS.slot||[];
-    body=`<div class="small muted">${esc(it.sub)}</div>
+    body=`<div class="small muted">${smart(it.sub)}</div>
       <div class="slot en" id="slot">${QS.slot.map((w,i)=>`<button data-act="qunpick" data-i="${i}">${esc(w)}</button>`).join('')||'<span class="small muted">اضغط الكلمات بالترتيب…</span>'}</div>
       <div class="tokens en" id="tokens">${it.words.map((w,i)=>`<button data-act="qpick" data-i="${i}" class="${QS.slot.includes(w+'#'+i)?'used':''}">${esc(w)}</button>`).join('')}</div>
       <button class="btn wide" style="margin-top:10px" data-act="qorder">تحقق</button>`;
@@ -1463,10 +1523,10 @@ function quizResult(){
   ${wrongs.length?`<h2>تقرير الغلطات (${wrongs.length})</h2>
     ${wrongs.map((w,i)=>`<div class="card" style="padding:12px 14px">
       <div class="small muted">سؤال ${i+1}</div>
-      <div class="${/[\u0600-\u06FF]/.test(w.q)?'':'en'}" style="font-weight:800;margin:4px 0">${esc(w.q)}</div>
-      <div class="small" style="color:var(--danger)">إجابتك: ${esc(w.your||'—')}</div>
-      <div class="small" style="color:var(--ok)">الصح: <b class="en">${esc(w.right)}</b></div>
-      ${w.why?`<div class="small muted" style="margin-top:4px">ليه؟ ${mix(w.why)}</div>`:''}
+      <div style="font-weight:800;margin:4px 0">${smart(w.q)}</div>
+      <div class="small" style="color:var(--danger)">إجابتك: ${smart(w.your||'—')}</div>
+      <div class="small" style="color:var(--ok)">الصح: <b>${smart(w.right)}</b></div>
+      ${w.why?`<div class="small muted" style="margin-top:4px">ليه؟ ${smart(w.why)}</div>`:''}
       ${w.audio?`<div style="margin-top:6px">${audioBtn(w.audio,'اسمع الكلمة')}</div>`:''}
     </div>`).join('')}
     <button class="btn wide" data-act="qretryWrong">أعد الأسئلة اللي غلطت فيها (${wrongs.length})</button>`
@@ -1486,7 +1546,7 @@ function answer(isRight,explain){
   if(it.key)markWord(it.key,isRight);
   S.quiz=S.quiz||{r:0,w:0}; if(isRight)S.quiz.r=(S.quiz.r||0)+1; else S.quiz.w=(S.quiz.w||0)+1; save();
   const fb=$('#qfb');
-  if(fb)fb.innerHTML=`<div class="${isRight?'tip':'mistake'}">${isRight?'✅ صح':'❌ الصح: <b class="en">'+esc(explain||'')+'</b>'}${it.why?'<div class="small muted" style="margin-top:6px">ليه؟ '+mix(it.why)+'</div>':''}</div>`;
+  if(fb)fb.innerHTML=`<div class="${isRight?'tip':'mistake'}">${isRight?'✅ صح':'❌ الصح: <b>'+smart(explain||'')+'</b>'}${it.why?'<div class="small muted" style="margin-top:6px">ليه؟ '+smart(it.why)+'</div>':''}</div>`;
   const sc=$('#qcount'); if(sc)sc.innerHTML='✓ '+Q.right+' · ✗ '+Q.wrong;
   const nx=$('#qnext'); if(nx)nx.style.display='block';
   document.querySelectorAll('#opts .opt').forEach(b=>b.disabled=true);
@@ -1561,8 +1621,114 @@ function progress(){
   <div class="small muted center" style="margin:10px 0 20px">كل حاجة محفوظة على جهازك في المتصفح — مفيش سيرفر ومفيش حساب.</div>`;
 }
 
+
+/* ================= كروت الحروف ================= */
+let LI=0;
+function letters(){
+  const l=LETTERS[LI]||LETTERS[0]; const k=l.l[0];
+  const em=LEMO[k]||'', ipa=LIPA[k]||'';
+  return header()+backBtn('#/phonics','الحروف والنطق')+`
+  <div class="row between small muted" style="margin-bottom:6px"><span>كروت الحروف</span><span>${LI+1} / ${LETTERS.length}</span></div>
+  ${bar((LI+1)/LETTERS.length*100)}
+  <div class="lettercard" style="margin-top:12px">
+    <div class="row" style="justify-content:center;gap:16px;align-items:center">
+      <div class="cc en">${esc(l.l)}</div>
+      <div class="emo">${em}</div>
+    </div>
+    <div class="ipa en">${esc(ipa)}</div>
+    <div class="sayar">اسم الحرف: ${esc(l.n)} · صوته: <span class="en">${esc(l.s)}</span></div>
+    <div class="ex" style="margin-top:12px">
+      <div class="row between"><span class="en" style="font-weight:800;font-size:19px">${esc(l.ex)}</span>${audioBtn(l.ex,'اسمع الكلمة','')}</div>
+      <div class="ar">${esc(l.exAr)}</div>
+    </div>
+    <div class="tip">${esc(l.tip)}</div>
+  </div>
+  <div class="navrow">
+    <button class="arrowbtn" data-act="letterPrev" ${LI===0?'disabled':''} aria-label="السابق">›</button>
+    <button class="audio" data-act="sayLetter" data-k="${k}">${ico('speaker',16)} اسمع الحرف</button>
+    <button class="arrowbtn" data-act="letterNext" ${LI>=LETTERS.length-1?'disabled':''} aria-label="التالي">‹</button>
+  </div>
+  <div class="small muted center" style="margin-top:10px">تنقّل بالأسهم · ${LI+1} من ${LETTERS.length}</div>`;
+}
+
+/* ================= المكتبة ================= */
+let LIBTAB='listen', WI=0, STI=0, SP=0;
+const LIBWORDS=ALL_WORDS.filter(w=>EMOJI[w.e]).slice(0,60);
+function library(){
+  const tabs=[['games','ألعاب'],['listen','اسمع واتكلم'],['write','كتابة'],['story','كتاب قصص']];
+  let body='';
+  if(LIBTAB==='games'){
+    body=`<div class="grid" style="margin-top:10px">
+      <a class="tile" href="#/quiz/vocab/A1"><span class="ico">${ico("type",24)}</span><b>كلمة ← معناها</b><span>اختار المعنى الصح بسرعة</span></a>
+      <a class="tile" href="#/quiz/vocab-ar/A1"><span class="ico">${ico("refresh",24)}</span><b>توصيل المعنى</b><span>المعنى العربي ← الكلمة</span></a>
+      <a class="tile" href="#/quiz/listen/A1"><span class="ico">${ico("headphones",24)}</span><b>اسمع واختار</b><span>اسمع الكلمة واختار الصح</span></a>
+      <a class="tile" href="#/quiz/order/A1"><span class="ico">${ico("book",24)}</span><b>رتّب الجملة</b><span>لعبة ترتيب الكلمات</span></a>
+    </div>
+    <div class="card"><b>نصيحة</b><div class="small muted">العب 5 دقايق كل يوم. الألعاب بتحسب نقاط وبتحدّث تقدمك، والكلمات اللي تغلط فيها بترجعلك في المراجعة.</div></div>`;
+  }else if(LIBTAB==='listen'){
+    body=`<div class="libgrid" style="margin-top:10px">
+      ${LIBWORDS.map(w=>`<a class="libcard" href="#/word/${w.lv}/${w.ui}/${w.wi}" data-act="sayWord" data-t="${esc(w.e)}">
+        <span class="emo">${EMOJI[w.e]}</span><div class="w en">${esc(w.e)}</div><div class="m">${esc(w.a)}</div></a>`).join('')}
+    </div>
+    <div class="small muted center" style="margin:12px 0">دوس على الكارت تسمع النطق وتفتح بطاقة الكلمة</div>`;
+  }else if(LIBTAB==='write'){
+    const w=LIBWORDS[WI%LIBWORDS.length];
+    body=`<div class="card" style="text-align:center">
+      <div style="font-size:56px">${EMOJI[w.e]||'✍️'}</div>
+      <div class="small muted">اكتب الكلمة الإنجليزية</div>
+      <div style="font-size:18px;font-weight:800;margin:4px 0">${esc(w.a)}</div>
+      <input class="txt en" id="writeIn" placeholder="type here…" autocomplete="off" autocapitalize="off" spellcheck="false" style="text-align:center;margin-top:8px">
+      <button class="btn wide" style="margin-top:10px" data-act="writeCheck" data-ans="${esc(w.e)}">تشييك</button>
+      <div id="writeFb" class="small" style="margin-top:8px"></div>
+      <div class="row" style="gap:8px;margin-top:10px">
+        <button class="btn gray sm" data-act="writeHint" data-ans="${esc(w.e)}">مساعدة</button>
+        <button class="btn soft sm" data-act="writeNext">كلمة تانية</button>
+      </div>
+    </div>
+    <div class="small muted center">${WI%LIBWORDS.length+1} من ${LIBWORDS.length}</div>`;
+  }else{
+    body=`<div class="toc" style="margin-top:10px">
+      ${STORIES.map((st,i)=>`<a href="#/story/${i}"><span class="n">${st.emo}</span><span class="t">${esc(st.t)}<div class="lv">${esc(st.tAr)} · ${st.pages.length} صفحات</div></span></a>`).join('')}
+    </div>`;
+  }
+  return header()+backBtn('#/learn','تعلّم')+`
+  <h1>المكتبة</h1>
+  <div class="seg">${tabs.map(t=>`<button class="${LIBTAB===t[0]?'on':''}" data-act="libTab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>
+  ${body}`;
+}
+function storyPage(i,pi){
+  const st=STORIES[i]; if(!st)return library();
+  const pg=st.pages[pi]; if(!pg)return library();
+  return header()+backBtn('#/library','المكتبة')+`
+  <div class="row between small muted"><span>${esc(st.t)}</span><span>${pi+1} / ${st.pages.length}</span></div>
+  ${bar((pi+1)/st.pages.length*100)}
+  <div class="storypage" style="margin-top:12px">
+    <div class="emo">${pg.emo||st.emo}</div>
+    <div class="en">${esc(pg.en)}</div>
+    <div class="small muted">${esc(pg.ar)}</div>
+    <div style="margin-top:10px">${audioBtn(pg.en,'اسمع الجملة')}${audioBtn(pg.en,'ببطء',true)}</div>
+  </div>
+  <div class="navrow">
+    <button class="arrowbtn" data-act="storyPrev" data-i="${i}" ${pi===0?'disabled':''}>›</button>
+    <button class="btn sm" data-act="go" data-h="#/library">كل القصص</button>
+    <button class="arrowbtn" data-act="storyNext" data-i="${i}" ${pi>=st.pages.length-1?'disabled':''}>‹</button>
+  </div>`;
+}
+
 /* ================= الأحداث ================= */
 const ACTIONS={
+  letterPrev:()=>{LI=Math.max(0,LI-1);render();},
+  letterNext:()=>{LI=Math.min(LETTERS.length-1,LI+1);render();},
+  sayLetter:(el,d)=>{say(String(d.k),false);},
+  libTab:(el,d)=>{LIBTAB=d.t;render();},
+  sayWord:(el,d)=>{say(d.t,false);},
+  writeCheck:(el,d)=>{const inp=$('#writeIn');if(!inp)return;const ok=String(inp.value||'').trim().toLowerCase()===String(d.ans).toLowerCase();
+    const fb=$('#writeFb');if(fb)fb.innerHTML=ok?'<span style="color:#1f9d63">✅ صح، برافو! (+2)</span>':'<span style="color:#d2453f">❌ مش صح — جرّب تاني</span>';
+    if(ok)addXP(2);},
+  writeHint:(el,d)=>{const a=String(d.ans);const fb=$('#writeFb');if(fb)fb.innerHTML='<span class="muted">أول حرف: <b class="en">'+esc(a[0])+'</b> · عدد الحروف: '+a.length+'</span>';},
+  writeNext:()=>{WI++;render();},
+  storyPrev:()=>{SP=Math.max(0,SP-1);render();},
+  storyNext:()=>{SP++;render();},
   go:(el,d)=>{location.hash=d.h;},
   say:(el,d)=>say(d.t,d.slow==='1'),
   letter:(el,d)=>{const b=$('#letterBox');if(b){b.innerHTML=letterBox(+d.i);b.scrollIntoView({behavior:'smooth',block:'center'});}say(LETTERS[+d.i].ex);},
@@ -1575,7 +1741,7 @@ const ACTIONS={
     box.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('right');});
     if(!ok)el.classList.add('wrong');
     const why=(typeof WHY!=='undefined'&&WHY[l.id+':'+d.q])||'';
-    box.querySelector('[data-fb]').innerHTML=(ok?'<span style="color:#1f9d63">✅ صح (+3)</span>':'<span style="color:#d2453f">❌ الصح: <b>'+esc(q.o[q.a])+'</b></span>')+(why?'<div class="small muted" style="margin-top:4px">ليه؟ '+mix(why)+'</div>':'');
+    box.querySelector('[data-fb]').innerHTML=(ok?'<span style="color:#1f9d63">✅ صح (+3)</span>':'<span style="color:#d2453f">❌ الصح: <b>'+esc(q.o[q.a])+'</b></span>')+(why?'<div class="small muted" style="margin-top:4px">ليه؟ '+smart(why)+'</div>':'');
     if(ok)addXP(3);
   },
   toggleAr:(el,d)=>{const e=$('#ar'+d.i);if(e)e.style.display=e.style.display==='none'?'block':'none';},
@@ -1656,7 +1822,7 @@ function nav(){
     <a href="#/progress" data-r="progress"><span class="i">${ico("chart",21)}</span>تقدمي</a>
   </nav>`;
 }
-const TABS={home:'home',learn:'learn',phonics:'learn',grammar:'learn',lesson:'learn',reading:'learn',read:'learn',writing:'learn',translate:'learn',vocab:'vocab',unit:'vocab',word:'vocab',practice:'practice',quiz:'practice',review:'practice',progress:'progress'};
+const TABS={home:'home',learn:'learn',phonics:'learn',letters:'learn',library:'learn',story:'learn',grammar:'learn',lesson:'learn',reading:'learn',read:'learn',writing:'learn',translate:'learn',vocab:'vocab',unit:'vocab',word:'vocab',practice:'practice',quiz:'practice',review:'practice',progress:'progress'};
 let KEEPSCROLL=false;
 function render(){
   const y=window.scrollY;
@@ -1674,6 +1840,9 @@ function render(){
   else if(r==='lesson')html=lesson(p[1]);
   else if(r==='reading')html=reading();
   else if(r==='read')html=readPage(p[1]);
+  else if(r==='letters')html=letters();
+  else if(r==='library')html=library();
+  else if(r==='story'){if(p[1]!==undefined){const n=+p[1];if(n!==STI){STI=n;SP=0;}}html=storyPage(STI,SP);}
   else if(r==='writing')html=writing();
   else if(r==='translate')html=translate();
   else if(r==='practice')html=practice();

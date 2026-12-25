@@ -1,18 +1,13 @@
 {
-  "name": "إنجليزي من الصفر — تعلم الإنجليزية للعرب",
-  "short_name": "إنجليزي",
-  "description": "تعلّم الإنجليزية من الصفر للاحتراف: حروف ونطق، كلمات بالنطق الصوتي، قواعد، قراءة مترجمة، كتابة وحل البرجراف، ترجمة، أسئلة ومراجعة.",
-  "lang": "ar",
-  "dir": "rtl",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#f4f7f6",
-  "theme_color": "#0e7c66",
+  "name": "تعلم الإنجليزي من الصفر مع يوسف",
+  "short_name": "تعلم الإنجليزي",
+  "description": "تعلم الإنجليزي من الصفر للاحتراف: حروف ونطق، 224 كلمة بالنطق الصوتي، قواعد، قراءة مترجمة، كتابة وحل البرجراف، ترجمة، امتحانات ومراجعة.",
+  "lang": "ar", "dir": "rtl", "start_url": "./", "scope": "./",
+  "display": "standalone", "orientation": "portrait",
+  "background_color": "#f4f7f6", "theme_color": "#12357f",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {"src": "icon-192.jpg", "sizes": "192x192", "type": "image/jpeg", "purpose": "any"},
+    {"src": "icon-512.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any"},
+    {"src": "icon-maskable-512.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "maskable"}
   ]
 }

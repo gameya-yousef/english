@@ -1,6 +1,6 @@
 /* إنجليزي من الصفر — service worker: أوفلاين بعد أول تحميل */
-const CACHE='engapp-v1';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-180.png','./icon-maskable-512.png'];
+const CACHE='engapp-v2';
+const ASSETS=['./','./index.html','./manifest.webmanifest','./cover.jpg','./icon-192.jpg','./icon-512.jpg','./icon-180.jpg','./icon-maskable-512.jpg'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));
 });
