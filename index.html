@@ -34,7 +34,7 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(244,247,246,.92);bac
   display:flex;align-items:center;gap:10px;padding:12px 2px 8px;margin:0 -14px 6px;padding-inline:16px}
 header.top .brand{font-weight:800;font-size:18px;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
 .ic{display:inline-block;vertical-align:-3px}
-bdi.en{white-space:nowrap}
+bdi.en{white-space:normal;overflow-wrap:break-word}
 .num-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .tile .ico{color:var(--brand);display:flex;margin-bottom:2px}
 .pill .ic{vertical-align:-3px}
@@ -998,6 +998,248 @@ const STORIES=[
 {en:"In the evening the sun comes back.",ar:"في المساء تعود الشمس.",emo:"☀️"}]}
 ];
 
+/* ============ محتوى B1 ============ */
+VOCAB.B1=[
+{t:"العمل والوظائف", w:[
+{e:"job",a:"وظيفة",s:"جوب",x:"She found a new job in a bank.",xa:"لقيت وظيفة جديدة في بنك."},
+{e:"career",a:"مسار مهني",s:"كَرير",x:"He wants a career in engineering.",xa:"هو عايز مسار مهني في الهندسة."},
+{e:"salary",a:"راتب",s:"سَلَري",x:"The salary is good but the hours are long.",xa:"الراتب كويس بس الساعات طويلة."},
+{e:"employee",a:"موظف",s:"إمپلويي",x:"Every employee gets a badge.",xa:"كل موظف بياخد كارنيه."},
+{e:"employer",a:"صاحب العمل",s:"إمپلويَر",x:"My employer pays for the training.",xa:"صاحب العمل بيدفع تكلفة التدريب."},
+{e:"apply",a:"يتقدم لوظيفة",s:"أپلاي",x:"I applied for three jobs last week.",xa:"قدمت على ثلاث وظايف الأسبوع اللي فات."},
+{e:"interview",a:"مقابلة",s:"إنترڤيو",x:"The interview is on Sunday morning.",xa:"المقابلة يوم الأحد الصبح."},
+{e:"experience",a:"خبرة",s:"إكسپيريِنس",x:"He has five years of experience.",xa:"عنده خمس سنين خبرة."},
+{e:"skill",a:"مهارة",s:"سكِل",x:"Typing is a useful skill.",xa:"الكتابة على الكيبورد مهارة مفيدة."},
+{e:"deadline",a:"آخر ميعاد",s:"ديدلاين",x:"The deadline is next Thursday.",xa:"آخر ميعاد الخميس الجاي."},
+{e:"meeting",a:"اجتماع",s:"ميتينج",x:"The meeting starts at nine.",xa:"الاجتماع بيبدأ الساعة تسعة."},
+{e:"manage",a:"يدير",s:"مانِج",x:"She manages a team of ten people.",xa:"هي بتدير فريق من عشر أشخاص."}
+]},
+{t:"التعليم والدراسة", w:[
+{e:"degree",a:"شهادة جامعية",s:"دِجري",x:"He has a degree in economics.",xa:"عنده شهادة جامعية في الاقتصاد."},
+{e:"subject",a:"مادة دراسية",s:"سَبجِكت",x:"Maths is my favourite subject.",xa:"الرياضة هي مادتي المفضلة."},
+{e:"research",a:"بحث",s:"رِسيرتش",x:"They do research on clean energy.",xa:"بيعملوا بحث في الطاقة النظيفة."},
+{e:"knowledge",a:"معرفة",s:"نولِج",x:"Reading builds your knowledge.",xa:"القراءة بتبني معرفتك."},
+{e:"explain",a:"يشرح",s:"إكسپلين",x:"Can you explain this rule again?",xa:"تقدر تشرح القاعدة دي تاني؟"},
+{e:"improve",a:"يحسّن",s:"إمپروڤ",x:"Practice improves your speaking.",xa:"التدريب بيحسّن كلامك."},
+{e:"revise",a:"يراجع قبل الامتحان",s:"رِڤايز",x:"I revise every lesson before the test.",xa:"أنا براجع كل درس قبل الاختبار."},
+{e:"achieve",a:"يحقق",s:"أتشيڤ",x:"She achieved her goal this year.",xa:"هي حققت هدفها السنة دي."},
+{e:"certificate",a:"شهادة وثيقة",s:"سِرتیفيكِت",x:"He got a certificate in English.",xa:"أخد شهادة في الإنجليزي."},
+{e:"graduate",a:"يتخرج",s:"جرادجُويت",x:"She graduated last June.",xa:"هي اتخرجت يونيو اللي فات."},
+{e:"term",a:"ترم دراسي",s:"تِرم",x:"The new term starts in October.",xa:"الترم الجديد بيبدأ في أكتوبر."},
+{e:"essay",a:"مقال",s:"إسَي",x:"Write a short essay about your city.",xa:"اكتب مقال قصير عن مدينتك."}
+]},
+{t:"الصحة ونمط الحياة", w:[
+{e:"health",a:"صحة",s:"هِلث",x:"Sleep is important for your health.",xa:"النوم مهم لصحتك."},
+{e:"diet",a:"نظام غذائي",s:"دايِت",x:"He is on a simple diet.",xa:"هو ماشي على نظام غذائي بسيط."},
+{e:"stress",a:"توتر وضغط",s:"ستريس",x:"Too much stress makes you tired.",xa:"التوتر الزيادة بيخليك تعبان."},
+{e:"recover",a:"يتعافى",s:"ريكَڤَر",x:"She recovered after two weeks.",xa:"هي اتعافت بعد أسبوعين."},
+{e:"injury",a:"إصابة",s:"إنجَري",x:"He has a small injury in his knee.",xa:"عنده إصابة صغيرة في ركبته."},
+{e:"treatment",a:"علاج",s:"تريتمِنت",x:"The treatment takes one month.",xa:"العلاج بياخد شهر."},
+{e:"balanced",a:"متوازن",s:"بالَنسد",x:"Try to eat a balanced meal.",xa:"حاول تاكل وجبة متوازنة."},
+{e:"avoid",a:"يتجنب",s:"أڤويد",x:"Avoid sugar at night.",xa:"اتجنب السكر بالليل."},
+{e:"habit",a:"عادة",s:"هابِت",x:"Walking every day is a good habit.",xa:"المشي كل يوم عادة كويسة."},
+{e:"energy",a:"طاقة",s:"إنِرجي",x:"Water gives your body energy.",xa:"المية بتدي جسمك طاقة."},
+{e:"breathe",a:"يتنفس",s:"بريث",x:"Breathe slowly and relax.",xa:"اتنفس ببطء واسترخي."},
+{e:"pain",a:"ألم",s:"پين",x:"I have a pain in my back.",xa:"عندي ألم في ضهري."}
+]},
+{t:"التكنولوجيا والإنترنت", w:[
+{e:"device",a:"جهاز",s:"دِڤايس",x:"This device works without internet.",xa:"الجهاز ده بيشتغل من غير إنترنت."},
+{e:"screen",a:"شاشة",s:"سكرين",x:"The screen is too bright.",xa:"الشاشة ساطعة زيادة."},
+{e:"download",a:"ينزّل ملف",s:"داونلود",x:"Download the app before you travel.",xa:"نزّل التطبيق قبل ما تسافر."},
+{e:"upload",a:"يرفع ملف",s:"أپلود",x:"Upload your photo here.",xa:"ارفع صورتك هنا."},
+{e:"network",a:"شبكة",s:"نِتوِرك",x:"The network is slow today.",xa:"الشبكة بطيئة النهاردة."},
+{e:"application",a:"تطبيق وبرنامج",s:"أپليكيشن",x:"This application teaches English.",xa:"التطبيق ده بيعلم إنجليزي."},
+{e:"password",a:"كلمة السر",s:"پاسوُرد",x:"Choose a strong password.",xa:"اختار كلمة سر قوية."},
+{e:"privacy",a:"خصوصية",s:"پرايفَسي",x:"Privacy matters when you share data.",xa:"الخصوصية مهمة لما تشارك بيانات."},
+{e:"update",a:"تحديث",s:"أپديت",x:"The update fixed many problems.",xa:"التحديث صلّح مشاكل كتير."},
+{e:"connect",a:"يتصل",s:"كونِكت",x:"Connect your phone to the wifi.",xa:"وصّل تليفونك بالواي فاي."},
+{e:"digital",a:"رقمي",s:"دِجيتَل",x:"Digital books are cheaper.",xa:"الكتب الرقمية أرخص."},
+{e:"data",a:"بيانات",s:"داتا",x:"The app saves your data on the phone.",xa:"التطبيق بيحفظ بياناتك على التليفون."}
+]},
+{t:"السفر والمواصلات", w:[
+{e:"journey",a:"رحلة ومسافة",s:"جِرني",x:"The journey takes four hours.",xa:"الرحلة بتاخد أربع ساعات."},
+{e:"destination",a:"مكان الوصول",s:"دِستِنيشِن",x:"Our destination is Aswan.",xa:"مكان وصولنا أسوان."},
+{e:"booking",a:"حجز",s:"بوكينج",x:"I have a booking for two nights.",xa:"عندي حجز لليلتين."},
+{e:"luggage",a:"أمتعة",s:"لَجِج",x:"My luggage is very heavy.",xa:"أمتعتي تقيلة جدًا."},
+{e:"delay",a:"تأخير",s:"ديلاي",x:"There is a delay of one hour.",xa:"فيه تأخير ساعة."},
+{e:"traffic",a:"زحمة مرور",s:"ترافِك",x:"We were late because of the traffic.",xa:"اتأخرنا بسبب الزحمة."},
+{e:"flight",a:"رحلة طيران",s:"فلايت",x:"My flight leaves at seven.",xa:"رحلتي بتقلع الساعة سبعة."},
+{e:"passport",a:"جواز سفر",s:"پاسپورت",x:"Keep your passport in a safe place.",xa:"حط جواز سفرك في مكان آمن."},
+{e:"accommodation",a:"مكان الإقامة",s:"أكوموديشِن",x:"The accommodation was clean and cheap.",xa:"مكان الإقامة كان نضيف ورخيص."},
+{e:"abroad",a:"بالخارج",s:"أبرود",x:"She studies abroad this year.",xa:"هي بتدرس بالخارج السنة دي."},
+{e:"departure",a:"مغادرة وقيام",s:"دِپارتشَر",x:"The departure time is on the ticket.",xa:"وقت المغادرة مكتوب على التذكرة."},
+{e:"arrive",a:"يصل",s:"أرايف",x:"We arrived at the hotel at noon.",xa:"وصلنا الفندق الضهر."}
+]},
+{t:"البيئة والمجتمع", w:[
+{e:"environment",a:"البيئة",s:"إنڤايرومِنت",x:"We must protect the environment.",xa:"لازم نحمي البيئة."},
+{e:"pollution",a:"تلوث",s:"پوليوشِن",x:"Air pollution is a big problem in cities.",xa:"تلوث الهوا مشكلة كبيرة في المدن."},
+{e:"waste",a:"مخلفات ويهدر",s:"ويست",x:"Don't waste water.",xa:"متهدرش المية."},
+{e:"recycle",a:"يعيد التدوير",s:"ريسايكِل",x:"We recycle paper and plastic.",xa:"بنعيد تدوير الورق والبلاستيك."},
+{e:"climate",a:"مناخ",s:"كلايمِت",x:"The climate is changing fast.",xa:"المناخ بيتغير بسرعة."},
+{e:"community",a:"مجتمع محلي",s:"كوميونِتي",x:"The community built a new school.",xa:"المجتمع المحلي بنى مدرسة جديدة."},
+{e:"volunteer",a:"متطوع",s:"ڤولَنتير",x:"He volunteers at the hospital.",xa:"هو بيتطوع في المستشفى."},
+{e:"government",a:"حكومة",s:"جَڤِرنمِنت",x:"The government built a new road.",xa:"الحكومة بنت طريق جديد."},
+{e:"law",a:"قانون",s:"لو",x:"The law protects children.",xa:"القانون بيحمي الأطفال."},
+{e:"society",a:"مجتمع",s:"سوسايِتي",x:"Education changes society.",xa:"التعليم بيغير المجتمع."},
+{e:"responsible",a:"مسؤول",s:"رِسپونسِبِل",x:"Everyone is responsible for their rubbish.",xa:"كل واحد مسؤول عن زبالته."},
+{e:"reduce",a:"يقلل",s:"ريدْيوس",x:"We should reduce plastic use.",xa:"لازم نقلل استخدام البلاستيك."}
+]},
+{t:"المشاعر والآراء", w:[
+{e:"opinion",a:"رأي",s:"أوپينيِن",x:"In my opinion, reading is the best habit.",xa:"في رأيي، القراءة أحسن عادة."},
+{e:"agree",a:"يوافق",s:"أجري",x:"I agree with you.",xa:"أنا موافقك."},
+{e:"disagree",a:"ما يوافقش",s:"دِسأجري",x:"I disagree with this idea.",xa:"أنا مش موافق على الفكرة دي."},
+{e:"confident",a:"واثق",s:"كونفِدِنت",x:"She is confident when she speaks English.",xa:"هي واثقة لما بتتكلم إنجليزي."},
+{e:"nervous",a:"متوتر",s:"نِرڤِس",x:"I feel nervous before exams.",xa:"بحس إني متوتر قبل الامتحانات."},
+{e:"disappointed",a:"محبط ومخذول",s:"دِسأپوينتد",x:"He was disappointed with the result.",xa:"هو كان محبط من النتيجة."},
+{e:"grateful",a:"ممتن",s:"جريتْفِل",x:"I am grateful for your help.",xa:"أنا ممتن لمساعدتك."},
+{e:"prefer",a:"يفضل",s:"پريفِر",x:"I prefer tea to coffee.",xa:"أنا أفضل الشاي على القهوة."},
+{e:"believe",a:"يعتقد",s:"بيليڤ",x:"I believe practice is the key.",xa:"أنا مؤمن إن التدريب هو المفتاح."},
+{e:"attitude",a:"موقف وسلوك",s:"أتيتْيود",x:"A good attitude helps you learn.",xa:"الموقف الإيجابي بيساعدك تتعلم."},
+{e:"argue",a:"يتجادل ويرى",s:"أرجيو",x:"Some people argue that tests are unfair.",xa:"فيه ناس بترى إن الامتحانات مش عادلة."},
+{e:"encourage",a:"يشجع",s:"إنكَريج",x:"My teacher encouraged me to write.",xa:"مدرسي شجعني أكتب."}
+]}
+];
+
+/* ============ قواعد B1 ============ */
+GRAMMAR.push(
+{id:"g24",lv:"B1",t:"المضارع التام مقابل الماضي البسيط",sub:"I have done / I did",intro:"المضارع التام (have + التصريف الثالث) بتربط الماضي بالحاضر: حصل في وقت مش محدد، أو لسه نتيجته موجودة. الماضي البسيط بيحكي عن وقت محدد خلص (yesterday, last week, in 2020).",rules:[
+{p:"المضارع التام: have/has + V3",e:"I have finished my homework. (خلصت، ومش مهم امتى بالظبط)"},
+{p:"الماضي البسيط: وقت محدد انتهى",e:"I finished my homework at eight. (الوقت مذكور)"},
+{p:"مع since / for / just / already / yet / ever / never → تام",e:"I have lived here since 2019. · She has just arrived."},
+{p:"مع yesterday / last week / ago / in 2010 → ماضي بسيط",e:"I visited Aswan last year. · He left two hours ago."},
+{p:"النفي والسؤال في التام: haven't / hasn't · Have you…?",e:"I haven't seen that film yet. — Have you ever been to Alexandria?"}],
+ex:[{en:"I have lost my key, so I can't open the door.",ar:"ضيّعت مفتاحي، فمش قادر أفتح الباب."},{en:"I lost my key yesterday.",ar:"ضيّعت مفتاحي أمس."},{en:"She has worked here for five years.",ar:"هي شغالة هنا من خمس سنين."},{en:"We went to the market on Friday.",ar:"رحنا السوق يوم الجمعة."}],
+mis:["❌ I have seen him yesterday. → ✅ I <b>saw</b> him yesterday. (yesterday = وقت محدد)","❌ She has went. → ✅ She has <b>gone</b>. (التصريف الثالث)","❌ I am here since 2019. → ✅ I <b>have been</b> here since 2019."],
+tip:"لو في الجملة كلمة وقت محدد (yesterday, ago, last…)، الماضي البسيط. لو مفيش وقت، أو في since/for/just/yet، فكر في التام.",
+q:[{q:"I ___ my keys yesterday.",o:["have lost","lost","lose","has lost"],a:1},{q:"She ___ in Cairo since 2018.",o:["lives","lived","has lived","is living"],a:2},{q:"___ you ever ___ sushi?",o:["Did / eat","Have / eaten","Have / ate","Are / eating"],a:1}]},
+
+{id:"g25",lv:"B1",t:"المضارع التام المستمر",sub:"have been doing",intro:"بنستخدمه لما نشوف نشاط بدأ في الماضي ولسه مستمر أو لسه أثرُه باين. الفرق عن المضارع التام البسيط: التام المستمر بيركز على <b>مدة النشاط نفسه</b>، والتام البسيط بيركز على <b>النتيجة</b>.",rules:[
+{p:"التكوين: have/has been + فعل + ing",e:"I have been studying English for two hours."},
+{p:"يستخدم مع for (مدة) و since (نقطة بداية)",e:"She has been working here since March."},
+{p:"يركز على النشاط، مش على عدده",e:"I have been reading your book. (لسه بقرأ) ≠ I have read your book. (خلصته)"},
+{p:"مع الأفعال اللي ملهاش ing (know, like, believe) نستخدم التام البسيط",e:"I have known her for years. (مش have been knowing)"}],
+ex:[{en:"My eyes are tired because I have been reading all day.",ar:"عيني تعبانة لأني بقرأ طول اليوم."},{en:"How long have you been learning English?",ar:"بقالك قد إيه بتتعلم إنجليزي؟"},{en:"It has been raining since morning.",ar:"الدنيا بتمطر من الصبح."}],
+mis:["❌ I have been knowing him for years. → ✅ I have <b>known</b> him for years.","❌ She has been work here. → ✅ She has been <b>working</b> here."],
+tip:"اسأل نفسك: عايز أقول «بقالي مدة بعمل كذا»؟ يبقى been + ing. عايز أقول «عملت كذا وخلصت»؟ يبقى التام البسيط.",
+q:[{q:"He is tired because he ___ all morning.",o:["has run","has been running","runs","ran"],a:1},{q:"I ___ this book for three weeks and I'm still reading it.",o:["have read","have been reading","read","am reading"],a:1}]},
+
+{id:"g26",lv:"B1",t:"الماضي التام",sub:"had done",intro:"الماضي التام بيحكي عن حدث حصل <b>قبل</b> حدث تاني في الماضي. كأنك بترجع خطوة لورا في الزمن عشان ترتب الحكاية.",rules:[
+{p:"التكوين: had + التصريف الثالث",e:"When I arrived, the train had left. (القطر ساب قبلي)"},
+{p:"يستخدم مع before / after / already / by the time",e:"She had finished before I called."},
+{p:"مفيد جدًا في الحكايات عشان الترتيب",e:"He told me he had seen the film twice."},
+{p:"النفي: hadn't",e:"I hadn't eaten anything, so I was hungry."}],
+ex:[{en:"By the time we reached the cinema, the film had started.",ar:"لما وصلنا السينما، الفيلم كان بدأ."},{en:"She had never travelled by plane before that day.",ar:"هي ماكانتش سافرت بالطيارة قبل اليوم ده."},{en:"After he had done his homework, he went out.",ar:"بعد ما خلّص واجبه، خرج."}],
+mis:["❌ When I arrived, the train left. → ✅ the train <b>had left</b>. (لو القصد إنه ساب قبلي)","❌ I had went. → ✅ I had <b>gone</b>."],
+tip:"لو الجملة فيها حدثين في الماضي وواحد حصل قبل التاني، الأول ياخد had + V3.",
+q:[{q:"When we arrived, the film ___.",o:["started","has started","had started","was starting"],a:2},{q:"She ___ the report before the meeting began.",o:["had written","has written","writes","was write"],a:0}]},
+
+{id:"g27",lv:"B1",t:"الشرطية الثانية والثالثة",sub:"if I had… I would have…",intro:"الشرطية الأولى (if + مضارع، will) للحقيقي الممكن. التانية للحالة الخيالية في الحاضر. الثالثة للندم على حاجة في الماضي.",rules:[
+{p:"الثانية: if + ماضي بسيط، would + مصدر",e:"If I had more time, I would learn guitar. (مش عندي وقت فعلًا)"},
+{p:"في الثانية بنستخدم were مع كل الضمائر في الحالات الرسمية",e:"If I were you, I would apologize."},
+{p:"الثالثة: if + had + V3، would have + V3",e:"If I had studied, I would have passed."},
+{p:"فيه صيغة مختلطة: شرط في الماضي ونتيجة في الحاضر",e:"If I had saved money, I would be in Turkey now."}],
+ex:[{en:"If I were rich, I would travel every month.",ar:"لو كنت غني، كنت هسافر كل شهر."},{en:"If she had called me, I would have helped her.",ar:"لو كانت كلمتني، كنت ساعدتها."},{en:"I wouldn't do that if I were you.",ar:"أنا مكانك مكنتش هعمل كده."}],
+mis:["❌ If I would have time, I would go. → ✅ If I <b>had</b> time…","❌ If I had studied, I would passed. → ✅ I would <b>have passed</b>."],
+tip:"شوف نوع الشرط: حقيقي → الأولى، خيالي في الحاضر → التانية، ندم على الماضي → الثالثة.",
+q:[{q:"If I ___ you, I would say sorry.",o:["am","was","were","be"],a:2},{q:"If he had left earlier, he ___ the train.",o:["would catch","would have caught","caught","will catch"],a:1}]},
+
+{id:"g28",lv:"B1",t:"المبني للمجهول في كل الأزمنة",sub:"is done / was done / has been done",intro:"المجهول بنستخدمه لما الفاعل مش مهم أو مش معروف، أو لما عايزين نبرز المفعول. القاعدة: ناخد الفعل be في زمن الجملة + التصريف الثالث.",rules:[
+{p:"مضارع بسيط: is/are + V3",e:"English is spoken in many countries."},
+{p:"ماضي بسيط: was/were + V3",e:"The bridge was built in 1990."},
+{p:"مستقبل: will be + V3",e:"The results will be announced tomorrow."},
+{p:"تام: has/have been + V3 · مستمر: is being + V3",e:"The road has been repaired. · The road is being repaired."},
+{p:"لو عايزين نقول الفاعل: by",e:"This book was written by a teacher."}],
+ex:[{en:"Millions of emails are sent every day.",ar:"ملايين الإيميلات بتتبعت كل يوم."},{en:"The homework must be finished tonight.",ar:"الواجب لازم يتخلص الليلة."},{en:"The old school has been closed for years.",ar:"المدرسة القديمة مقفولة من سنين."}],
+mis:["❌ The bridge built in 1990. → ✅ The bridge <b>was built</b> in 1990.","❌ It was wrote by him. → ✅ It was <b>written</b> by him."],
+tip:"دور على الفعل be في نفس زمن الجملة الأصلية، وحطه قبل V3.",
+q:[{q:"This song ___ by a famous singer.",o:["wrote","was written","is wrote","has wrote"],a:1},{q:"The results ___ tomorrow morning.",o:["will announce","will be announced","are announce","announced"],a:1}]},
+
+{id:"g29",lv:"B1",t:"أدوات الربط المتقدمة",sub:"although / however / despite / whereas",intro:"عشان الكتابة بتاعتك تبقى برجراف مترابط مش جمل مقطوعة، محتاج أدوات ربط. الفرق بينهم في القواعد وفي المعنى.",rules:[
+{p:"although / even though + جملة كاملة",e:"Although it was raining, we went out."},
+{p:"despite / in spite of + اسم أو فعل + ing",e:"Despite the rain, we went out. · In spite of being tired, he finished."},
+{p:"however + فاصلة (بين جملتين)",e:"The exam was hard. However, most students passed."},
+{p:"whereas / while = بينما (مقارنة)",e:"Cairo is crowded, whereas Aswan is quiet."},
+{p:"because of / due to + اسم (مش جملة)",e:"We stayed at home because of the rain."}],
+ex:[{en:"Although he studied hard, he failed the test.",ar:"رغم إنه ذاكر بجد، رسب في الاختبار."},{en:"Despite the traffic, we arrived on time.",ar:"رغم الزحمة، وصلنا في الميعاد."},{en:"I like tea, whereas my brother prefers coffee.",ar:"أنا بحب الشاي، بينما أخويا بيفضل القهوة."}],
+mis:["❌ Although the rain, we went out. → ✅ <b>Despite</b> the rain… أو Although <b>it was raining</b>…","❌ Despite he was tired. → ✅ Despite <b>being</b> tired. / Although he was tired."],
+tip:"although + جملة، despite + اسم. دي أشهر غلطة في البرجراف.",
+q:[{q:"___ it was cold, she went swimming.",o:["Despite","Although","However","Because of"],a:1},{q:"___ the high price, the phone sold well.",o:["Although","Despite","Whereas","So"],a:1}]}
+);
+
+Object.assign(WHY,{
+"g24:0":"yesterday وقت محدد خلص، فالماضي البسيط مش المضارع التام.",
+"g24:1":"since 2018 بتوصل الماضي بالحاضر، فنستخدم المضارع التام has lived.",
+"g24:2":"ever مع التجارب الحياتية بيجي مع المضارع التام: Have you ever eaten…?",
+"g25:0":"all morning نشاط مستمر ولسه أثره باين، فـ have been running.",
+"g25:1":"المدة مستمرة (still reading)، فالمضارع التام المستمر.",
+"g26:0":"الفيلم بدأ قبل وصولنا، فالحدث الأسبق ياخد had started.",
+"g26:1":"الكتابة خلصت قبل بداية الاجتماع، فـ had written.",
+"g27:0":"في الشرطية التانية بنستخدم were مع كل الضمائر: If I were you.",
+"g27:1":"الشرطية التالتة نتيجتها would have + التصريف الثالث.",
+"g28:0":"الأغنية اتكتبت، فالفاعل مش مهم: was + written.",
+"g28:1":"النتايج هتتعلن، فالمستقبل المجهول: will be + announced.",
+"g29:0":"although بتاخد جملة كاملة فيها فاعل وفعل.",
+"g29:1":"despite بتاخد اسم أو ing، وهنا الاسم هو the high price."
+});
+
+/* ============ قراءة وترجمة B1 ============ */
+READING.push(
+{id:"r9",lv:"B1",t:"A Second Chance at School",tAr:"فرصة تانية للتعليم",min:4,ps:[
+{en:"Ahmed left school when he was fifteen to work in his father's shop. For twenty years he sold vegetables in the same street. He could read and write, but he had never studied for an exam, and he always felt that something was missing.",ar:"أحمد ساب المدرسة وهو عنده خمسة عشر سنة عشان يشتغل في دكان أبوه. لمدة عشرين سنة باع خضار في نفس الشارع. كان يعرف يقرأ ويكتب، لكنه ماكانش ذاكر لامتحان قبل كده، وكان دايمًا حاسس إن فيه حاجة ناقصة."},
+{en:"One evening, his daughter showed him an evening school near their home. At first he laughed: \"I am too old for homework.\" But the teacher told him that half of her students were older than him, and that adults often learn faster because they know why they are studying.",ar:"في يوم بالليل، بنته ورّته مدرسة مسائية قريبة من بيتهم. في الأول ضحك: «أنا كبير على الواجب». لكن المدرسة قالتله إن نص طلبتها أكبر منه، وإن الكبار بيتعلموا أسرع لأنهم عارفين بيدرسوا ليه."},
+{en:"Ahmed started with two evenings a week. The hardest part was not the English; it was sitting in a classroom again after a long day of work. In the first month he missed four classes. In the second month he missed none, because he had made a friend who waited for him outside the gate.",ar:"أحمد بدأ بحضور ليلتين في الأسبوع. أصعب حاجة ماكانتش الإنجليزي؛ كانت إنه يقعد في فصل تاني بعد يوم شغل طويل. في أول شهر غاب أربع حصص. في الشهر التاني ماغابش ولا حصة، لأنه اتعرف على صاحب كان بيستناه بره البوابة."},
+{en:"After a year he passed his first official exam. He did not become a teacher or a translator, and he still works in the shop. But now he reads the news in English every morning, and when a tourist asks about the price of tomatoes, he answers without looking at his daughter.",ar:"بعد سنة نجح في أول امتحان رسمي. ماهواش بقى مدرس ولا مترجم، ولسه بيشتغل في الدكان. لكنه بقى يقرأ الأخبار بالإنجليزي كل صباح، ولما سايح يسأله عن سعر الطماطم، بيرد من غير ما يبص لبنته."}],
+words:[{e:"missing",a:"ناقص",s:"مِسِنج"},{e:"official",a:"رسمي",s:"أوفيشِل"},{e:"adults",a:"بالغين",s:"أدَلتس"},{e:"gate",a:"بوابة",s:"جيت"},{e:"translator",a:"مترجم",s:"ترانسليتَر"},{e:"tourist",a:"سايح",s:"تورِست"}],
+q:[{q:"Why did Ahmed leave school?",o:["He failed his exams","To work in his father's shop","His family moved to another city","He did not like English"],a:1},{q:"What did the teacher tell him?",o:["That he was too old","That half of her students were older than him","That the course was free","That he had to study every day"],a:1},{q:"What changed in the second month?",o:["He changed his job","He made a friend and stopped missing classes","He passed an exam","He stopped working in the shop"],a:1},{q:"What is true about Ahmed at the end?",o:["He became a translator","He left the shop","He still works in the shop but reads English news","He stopped studying"],a:2}]},
+
+{id:"r10",lv:"B1",t:"Working from Home: Good or Bad?",tAr:"الشغل من البيت: كويس ولا وحش؟",min:4,ps:[
+{en:"Ten years ago, almost nobody worked from home. Today, millions of people do it at least one day a week. The idea sounds simple, but companies and workers still disagree about whether it is good.",ar:"عشر سنين فاتوا، تقريبًا ماحدش كان بيشتغل من البيت. النهاردة، ملايين الناس بيعملوا كده يوم في الأسبوع على الأقل. الفكرة شكلها بسيطة، لكن الشركات والموظفين لسه مختلفين إذا كانت كويسة ولا لأ."},
+{en:"The clearest advantage is time. In Cairo, many workers spend two hours a day in traffic. If they work from home three days a week, they get back six hours: time for family, sport, or simply sleep. Workers also say they concentrate better without the noise of an open office.",ar:"أوضح ميزة هي الوقت. في القاهرة، موظفين كتير بيقضوا ساعتين في اليوم في الزحمة. لو اشتغلوا من البيت تلات أيام في الأسبوع، بيرجعوا ست ساعات: وقت للعيلة أو الرياضة أو النوم ببساطة. الموظفين كمان بيقولوا إنهم بيركزوا أحسن من غير دوشة المكتب المفتوح."},
+{en:"However, working from home is not free. Electricity, internet and a good chair become the worker's problem. More importantly, some people feel lonely and find it hard to stop working at night: there is no journey home to separate the day from the evening.",ar:"لكن الشغل من البيت مش مجاني. الكهرباء والإنترنت والكرسي المريح بيبقوا مشكلة الموظف. والأهم، فيه ناس بتحس بالوحدة وصعب عليها تبطّل شغل بالليل: مفيش رجوع للبيت يفصل النهار عن المسا."},
+{en:"Most companies now choose a mixture: two or three days at home, the rest in the office. The lesson seems to be that the question is not \"home or office\", but \"which work needs which place\".",ar:"معظم الشركات دلوقتي بتختار خليط: يومين أو تلاتة في البيت والباقي في المكتب. الدرس يبدو إن السؤال مش «البيت ولا المكتب»، لكن «أنهي شغل محتاج أنهي مكان»."}],
+words:[{e:"advantage",a:"ميزة",s:"أدڤانتِج"},{e:"concentrate",a:"يركز",s:"كونسِنتريت"},{e:"lonely",a:"وحيد",s:"لونلي"},{e:"mixture",a:"خليط",s:"ميكستشَر"},{e:"separate",a:"يفصل",s:"سِپَريت"},{e:"disagree",a:"يختلف",s:"دِسأجري"}],
+q:[{q:"What is the clearest advantage mentioned?",o:["More money","Saving time","Better food","Longer holidays"],a:1},{q:"What problem does the text mention for workers at home?",o:["They earn less","Electricity and internet become their problem","They cannot use computers","Their managers visit them"],a:1},{q:"What do most companies choose now?",o:["Everyone at home","Everyone in the office","A mixture of home and office days","Closing the office"],a:2}]},
+
+{id:"r11",lv:"B1",t:"The Village That Stopped Using Plastic",tAr:"القرية اللي بطّلت البلاستيك",min:4,ps:[
+{en:"In a small village near the coast, the fishermen had a problem they could see every morning: plastic bags in their nets. The bags came from the village itself, from shops that gave them free with every purchase.",ar:"في قرية صغيرة قريبة من الساحل، الصيادين كان عندهم مشكلة بيشوفوها كل صباح: أكياس بلاستيك في شباكهم. الأكياس كانت جاية من القرية نفسها، من دكاكين بتديها ببلاش مع كل شراء."},
+{en:"A group of women from the village started a simple campaign. They did not ask the government for money. They asked every shop to sell a cloth bag for a small price, and they visited homes to explain that the fish were eating plastic and that the plastic was coming back to their plates.",ar:"مجموعة ستات من القرية بدأوا حملة بسيطة. ماطلبوش فلوس من الحكومة. طلبوا من كل دكان يبيع شنطة قماش بسعر صغير، وزاروا البيوت عشان يشرحوا إن السمك بياكل البلاستيك وإن البلاستيك بيرجع لطبقهم."},
+{en:"The first month was difficult. People forgot their bags, and some shops refused because plastic was cheaper. Then the women printed a simple sign for every door: \"Bag on the hook?\" Slowly, the number of plastic bags on the beach dropped, and the nets became lighter.",ar:"أول شهر كان صعب. الناس كانوا بينسوا شنايطهم، وبعض الدكاكين رفضت لأن البلاستيك أرخص. بعدها الستات طبعوا لافتة بسيطة على كل باب: «الشنطة على العلاقة؟». بالراحة، عدد أكياس البلاستيك على الشط قل، والشباك بقت أخف."},
+{en:"Two years later, a researcher visited the village and called the campaign \"a small model with a big lesson\": people change when the problem is close to them, and when the solution is easy and cheap.",ar:"بعد سنتين، باحث زار القرية ووصف الحملة بأنها «نموذج صغير بدرس كبير»: الناس بتتغير لما المشكلة تبقى قريبة منهم، ولما الحل يبقى سهل ورخيص."}],
+words:[{e:"campaign",a:"حملة",s:"كامپين"},{e:"purchase",a:"شراء",s:"پَرتشِس"},{e:"refuse",a:"يرفض",s:"رِفيوز"},{e:"researcher",a:"باحث",s:"رِسيرتشَر"},{e:"solution",a:"حل",s:"سوليوشِن"},{e:"cloth",a:"قماش",s:"كلوث"}],
+q:[{q:"What was the fishermen's problem?",o:["They had no nets","Plastic bags were in their nets","The fish were too small","The sea was dirty"],a:1},{q:"What did the women ask the shops to do?",o:["To close","To sell cloth bags for a small price","To give free bags","To call the government"],a:1},{q:"Why did some shops refuse at first?",o:["They did not like the women","Plastic was cheaper","They had no cloth","The government stopped them"],a:1},{q:"What did the researcher call the campaign?",o:["A waste of time","A small model with a big lesson","A government project","A new business"],a:1}]},
+
+{id:"r12",lv:"B1",t:"Learning a Language After Thirty",tAr:"تعلم لغة بعد التلاتين",min:4,ps:[
+{en:"Many people believe that languages belong to children. \"If you did not learn English at school,\" they say, \"you have missed the train.\" The science says something different: adults learn grammar and vocabulary faster than children, and they only lose on one point: pronunciation.",ar:"ناس كتير مؤمنة إن اللغات للأطفال. بيقولوا: «لو ماتعلمتش إنجليزي في المدرسة، فاتك القطر». العلم بيقول حاجة تانية: الكبار بيتعلموا القواعد والكلمات أسرع من الأطفال، وخسرانين في نقطة واحدة بس: النطق."},
+{en:"Children have time. They listen for years before they speak, and nobody corrects them in the first months. An adult has twenty minutes on the bus, a full-time job and the feeling that he should already know everything. The real enemy is not age; it is impatience.",ar:"الأطفال عندهم وقت. بيسمعوا سنين قبل ما يتكلموا، ومحدش بيصححلهم في الشهور الأولى. الكبير عنده عشرين دقيقة في الأتوبيس، وشغل طول اليوم، وإحساس إنه المفروض يعرف كل حاجة خلاص. العدو الحقيقي مش السن؛ هو العجلة."},
+{en:"What works for adults is small and regular. Ten minutes of listening every day for a year gives sixty hours, which is more than most people get from a course they never finish. Writing three sentences a day gives a thousand sentences a year.",ar:"اللي بينفع مع الكبار هو القليل المنتظم. عشر دقايق سماع كل يوم لمدة سنة بيديك ستين ساعة، وده أكتر من اللي معظم الناس بياخدوه من كورس مبيخلصوش. كتابة تلات جمل كل يوم بتديك ألف جملة في السنة."},
+{en:"So the answer to \"am I too old?\" is simple: no. You are slower at hearing new sounds and faster at understanding rules. Use the second, and give the first time.",ar:"فالإجابة على «أنا كبير على كده؟» بسيطة: لأ. انت أبطأ في سماع الأصوات الجديدة وأسرع في فهم القواعد. استخدم التاني، وادي الأول وقته."}],
+words:[{e:"belong",a:"ينتمي",s:"بيلونج"},{e:"pronunciation",a:"نطق",s:"پرونَنسيِيشِن"},{e:"patience",a:"صبر",s:"پيشِنس"},{e:"regular",a:"منتظم",s:"رِجولَر"},{e:"impatience",a:"عجلة وعدم صبر",s:"إمپيشِنس"},{e:"course",a:"كورس",s:"كورس"}],
+q:[{q:"According to the text, adults learn faster than children in…",o:["pronunciation","grammar and vocabulary","listening","speaking"],a:1},{q:"What is the real enemy for adult learners?",o:["Age","Impatience","Money","Teachers"],a:1},{q:"What does the text recommend?",o:["A long intensive course","Small regular practice","Waiting until you are younger","Only listening"],a:1}]}
+);
+
+TRANS.push(
+{d:"en",s:"I have lived in Cairo since I was a child.",a:"أنا عايش في القاهرة من وأنا صغير.",h:"since + نقطة بداية"},
+{d:"en",s:"She has been working here for three years.",a:"هي شغالة هنا من تلات سنين.",h:"has been + ing"},
+{d:"en",s:"By the time we arrived, the meeting had finished.",a:"لما وصلنا، الاجتماع كان خلص.",h:"had + V3"},
+{d:"en",s:"If I had known, I would have called you.",a:"لو كنت عرفت، كنت كلمتك.",h:"الثالثة: would have + V3"},
+{d:"en",s:"Although the exam was difficult, most students passed.",a:"رغم إن الامتحان كان صعب، معظم الطلاب نجحوا.",h:"although + جملة"},
+{d:"en",s:"Despite the rain, we went to the market.",a:"رغم المطر، رحنا السوق.",h:"despite + اسم"},
+{d:"en",s:"The bridge was built more than fifty years ago.",a:"الكوبري اتبني من أكتر من خمسين سنة.",h:"was + V3"},
+{d:"en",s:"The results will be announced next week.",a:"النتايج هتتعلن الأسبوع الجاي.",h:"will be + V3"},
+{d:"en",s:"In my opinion, working from home saves a lot of time.",a:"في رأيي، الشغل من البيت بيوفر وقت كتير.",h:"In my opinion"},
+{d:"en",s:"I prefer reading at night because it helps me relax.",a:"أنا بفضل القراءة بالليل لأنها بتساعدني أسترخي.",h:"prefer + ing"},
+{d:"en",s:"He is confident, but he still feels nervous before interviews.",a:"هو واثق، لكنه لسه بيتوتر قبل المقابلات.",h:"but للربط"},
+{d:"en",s:"We should reduce the amount of plastic we use.",a:"لازم نقلل كمية البلاستيك اللي بنستخدمها.",h:"should + مصدر"},
+{d:"en",s:"The government has built three new hospitals this year.",a:"الحكومة بنت تلات مستشفيات جديدة السنة دي.",h:"has built"},
+{d:"en",s:"I am used to getting up early, even on Friday.",a:"أنا معتاد أصحى بدري، حتى يوم الجمعة.",h:"used to + ing"},
+{d:"en",s:"This application works offline after you download it once.",a:"التطبيق ده بيشتغل من غير إنترنت بعد ما تنزّله مرة.",h:"after + جملة"},
+{d:"en",s:"The journey takes four hours by train.",a:"الرحلة بتاخد أربع ساعات بالقطر.",h:"takes + مدة"},
+{d:"en",s:"Everyone is responsible for keeping the street clean.",a:"كل واحد مسؤول عن إن الشارع يفضل نضيف.",h:"responsible for + ing"},
+{d:"en",s:"She explained the rule again because I had not understood it.",a:"هي شرحت القاعدة تاني لأني مكنتش فهمتها.",h:"had not + V3"},
+{d:"en",s:"If I were you, I would start with ten minutes a day.",a:"لو كنت مكانك، كنت بدأت بعشر دقايق في اليوم.",h:"الثانية: were / would"},
+{d:"en",s:"Learning a language needs patience more than talent.",a:"تعلم اللغة محتاج صبر أكتر من موهبة.",h:"needs + اسم"}
+);
+
 
 /* ================= أيقونات SVG ================= */
 const ICO={
@@ -1192,7 +1434,7 @@ function vocab(){
       ${VOCAB[lv].map((u,i)=>{const tot=u.w.length,dn=u.w.filter((w,wi)=>wordLearned(lv+':'+i+':'+wi)).length;
         return `<a href="#/unit/${lv}/${i}" class="${dn===tot?'done':''}"><span class="n">${i+1}</span><span class="t">${esc(u.t)}<div class="lv">${dn}/${tot} كلمة</div></span><span class="lv">›</span></a>`;}).join('')}
     </div>`).join('')}
-  <div class="card"><b>المستويات الأعلى (B1 · B2 · C1)</b><div class="small muted">الهيكل جاهز ومحتواه هيتضاف في التحديث الجاي. لحد ساعتها خلّص A1 و A2 كويس — هما اللي بيمثلوا 80% من الكلام اليومي.</div></div>`;
+  <div class="card"><b>المستويات الأعلى (B2 · C1)</b><div class="small muted">الهيكل جاهز ومحتواه هيتضاف في التحديث الجاي. خلّص A1 و A2 و B1 كويس الأول — هما اللي بيمثلوا 90% من الكلام والكتابة اليومية.</div></div>`;
 }
 function unit(lv,ui){
   const u=VOCAB[lv]&&VOCAB[lv][ui]; if(!u)return vocab();
@@ -1238,7 +1480,7 @@ function grammar(){
   return header()+backBtn('#/learn','تعلّم')+`
   <h1>القواعد من الصفر</h1>
   <p class="muted small">الترتيب مقصود: كل درس مبني على اللي قبله. اقرأ الدرس، اسمع الأمثلة، وجاوب على الأسئلة في الآخر.</p>
-  ${['A1','A2'].map(lv=>`<div class="row between" style="margin-top:16px"><h2 style="margin:0">${LVLABEL[lv]}</h2><span class="chip">${lessonsDone(lv)}/${LESSONS.filter(l=>l.lv===lv).length}</span></div>${bar(lessonsDone(lv)/LESSONS.filter(l=>l.lv===lv).length*100)}
+  ${['A1','A2','B1'].map(lv=>`<div class="row between" style="margin-top:16px"><h2 style="margin:0">${LVLABEL[lv]}</h2><span class="chip">${lessonsDone(lv)}/${LESSONS.filter(l=>l.lv===lv).length}</span></div>${bar(lessonsDone(lv)/LESSONS.filter(l=>l.lv===lv).length*100)}
   <div class="toc" style="margin-top:10px">
     ${LESSONS.filter(l=>l.lv===lv).map((l,i)=>`<a href="#/lesson/${l.id}" class="${S.lessons[l.id]?'done':''}"><span class="n">${S.lessons[l.id]?'✓':i+1}</span><span class="t">${smart(l.t)}<div class="lv">${smart(l.sub)}</div></span></a>`).join('')}
   </div>`).join('')}`;
@@ -1454,18 +1696,21 @@ function practice(){
   <div class="grid">
     <a class="tile" href="#/quiz/exam/A1"><span class="ico">${ico("trophy",24)}</span><b>امتحان A1 شامل</b><span>20 سؤال: كلمات + قواعد + ملء فراغ + ترتيب</span></a>
     <a class="tile" href="#/quiz/exam/A2"><span class="ico">${ico("trophy",24)}</span><b>امتحان A2 شامل</b><span>20 سؤال: كلمات + قواعد + ملء فراغ + ترتيب</span></a>
+    <a class="tile" href="#/quiz/exam/B1"><span class="ico">${ico("trophy",24)}</span><b>امتحان B1 شامل</b><span>20 سؤال: كلمات + قواعد + قراءة + ترجمة</span></a>
   </div>
   <h2>اختبارات الكلمات</h2>
   <div class="grid">
     <a class="tile" href="#/quiz/vocab/A1"><span class="ico">${ico("type",24)}</span><b>كلمة ← معناها</b><span>اختيار من متعدد · A1</span></a>
     <a class="tile" href="#/quiz/vocab-ar/A1"><span class="ico">${ico("refresh",24)}</span><b>معناها ← الكلمة</b><span>عكسي · A1</span></a>
     <a class="tile" href="#/quiz/vocab/A2"><span class="ico">${ico("type",24)}</span><b>كلمة ← معناها</b><span>اختيار من متعدد · A2</span></a>
+    <a class="tile" href="#/quiz/vocab/B1"><span class="ico">${ico("type",24)}</span><b>كلمة ← معناها</b><span>اختيار من متعدد · B1</span></a>
     <a class="tile" href="#/quiz/listen/A1"><span class="ico">${ico("headphones",24)}</span><b>استماع</b><span>اسمع واختار الكلمة</span></a>
   </div>
   <h2>ملء الفراغ وترتيب الجملة</h2>
   <div class="grid">
     <a class="tile" href="#/quiz/fill/A1"><span class="ico">${ico("pencil",24)}</span><b>ملء الفراغ</b><span>اكتب الكلمة · A1</span></a>
     <a class="tile" href="#/quiz/fill/A2"><span class="ico">${ico("pencil",24)}</span><b>ملء الفراغ</b><span>اكتب الكلمة · A2</span></a>
+    <a class="tile" href="#/quiz/fill/B1"><span class="ico">${ico("pencil",24)}</span><b>ملء الفراغ</b><span>اكتب الكلمة · B1</span></a>
     <a class="tile" href="#/quiz/order/A1"><span class="ico">${ico("book",24)}</span><b>ترتيب الجملة</b><span>رتب الكلمات · A1</span></a>
     <a class="tile" href="#/quiz/order/A2"><span class="ico">${ico("book",24)}</span><b>ترتيب الجملة</b><span>رتب الكلمات · A2</span></a>
   </div>
@@ -1473,6 +1718,7 @@ function practice(){
   <div class="grid">
     <a class="tile" href="#/quiz/grammar/A1"><span class="ico">${ico("book",24)}</span><b>قواعد A1</b><span>أسئلة على كل درس</span></a>
     <a class="tile" href="#/quiz/grammar/A2"><span class="ico">${ico("book",24)}</span><b>قواعد A2</b><span>أسئلة على كل درس</span></a>
+    <a class="tile" href="#/quiz/grammar/B1"><span class="ico">${ico("book",24)}</span><b>قواعد B1</b><span>أسئلة على كل درس</span></a>
     <a class="tile" href="#/quiz/reading/"><span class="ico">${ico("globe",24)}</span><b>فهم القراءة</b><span>من القطع المترجمة</span></a>
     <a class="tile" href="#/quiz/trans/"><span class="ico">${ico("refresh",24)}</span><b>الترجمة</b><span>اختار الترجمة الصح</span></a>
   </div>
@@ -1604,9 +1850,9 @@ function progress(){
   <div class="card"><div class="row between"><b>Level ${lvl}</b><span class="small muted">${inLvl} من ${LEVELXP} نقطة</span></div>${bar(inLvl/LEVELXP*100)}</div>
 
   <h2>اختبارات الكلمات</h2>
-  ${['A1','A2'].map(lv=>{const p=Math.round(learnedCount(lv)/WORDS_BY_LV(lv).length*100);return `<div style="margin:8px 0"><div class="row between small"><span>${LVLABEL[lv]}</span><span>${learnedCount(lv)} من ${WORDS_BY_LV(lv).length} · ${p}%</span></div>${bar(p)}</div>`;}).join('')}
+  ${['A1','A2','B1'].map(lv=>{const p=Math.round(learnedCount(lv)/WORDS_BY_LV(lv).length*100);return `<div style="margin:8px 0"><div class="row between small"><span>${LVLABEL[lv]}</span><span>${learnedCount(lv)} من ${WORDS_BY_LV(lv).length} · ${p}%</span></div>${bar(p)}</div>`;}).join('')}
   <h2>القواعد والقراءة</h2>
-  ${['A1','A2'].map(lv=>{const tot=LESSONS.filter(l=>l.lv===lv).length,p=Math.round(lessonsDone(lv)/tot*100);return `<div style="margin:8px 0"><div class="row between small"><span>قواعد ${lv}</span><span>${lessonsDone(lv)} من ${tot} · ${p}%</span></div>${bar(p)}</div>`;}).join('')}
+  ${['A1','A2','B1'].map(lv=>{const tot=LESSONS.filter(l=>l.lv===lv).length,p=Math.round(lessonsDone(lv)/tot*100);return `<div style="margin:8px 0"><div class="row between small"><span>قواعد ${lv}</span><span>${lessonsDone(lv)} من ${tot} · ${p}%</span></div>${bar(p)}</div>`;}).join('')}
   <div style="margin:8px 0"><div class="row between small"><span>قطع القراءة</span><span>${Object.keys(S.read||{}).length} من ${READING.length} · ${Math.round(Object.keys(S.read||{}).length/READING.length*100)}%</span></div>${bar(Object.keys(S.read||{}).length/READING.length*100)}</div>
   <div style="margin:8px 0"><div class="row between small"><span>الترجمة</span><span>${trDone} من ${TRANS.length} · ${Math.round(trDone/TRANS.length*100)}%</span></div>${bar(trDone/TRANS.length*100)}</div>
 
