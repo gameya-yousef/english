@@ -56,6 +56,7 @@ p{margin:8px 0}
 .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;box-shadow:var(--shadow)}
 .stat b{display:block;font-size:19px;font-weight:800;color:var(--brand)}
 .stat span{display:block;font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+.stat.last{grid-column:1/-1}
 .shots{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 10px;-webkit-overflow-scrolling:touch}
 .shot{position:relative;flex:none;width:190px}
 .shot img{width:100%;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow)}
@@ -107,6 +108,9 @@ footer{margin:26px 0 10px;text-align:center;font-size:12px;color:var(--muted)}
     <li>مسار واحد بالترتيب: حروف ونطق ← قواعد ← كلمات ← قراءة ← كتابة ← ترجمة.</li>
     <li>كل كلمة بمعناها العربي ونطقها الصوتي — تسمعها وتكرّرها لحد ما تثبت.</li>
     <li>تدريبات وامتحانات توريك انت واقف فين بالأرقام، مش بالإحساس.</li>
+    <li>امتحان بعد كل مستوى (A1 وA2 وB1) وامتحان شامل في الآخر.</li>
+    <li>شهادة إتمام باسمك — تطلعها صورة وتنزّلها وتوريها لأي حد.</li>
+    <li>خطة 30 يوم: كل يوم شغلة صغيرة في 20 دقيقة.</li>
     <li>تفتح التطبيق في أي وقت من غير نت، وتقدمك محفوظ على تليفونك.</li>
   </ul>
 </div>
@@ -120,6 +124,10 @@ footer{margin:26px 0 10px;text-align:center;font-size:12px;color:var(--muted)}
   <div class="shot">
     <img src="shot-learn.jpg" alt="أقسام التعلّم السبعة" loading="lazy">
     <div class="cap">تعلّم</div>
+  </div>
+  <div class="shot">
+    <img src="shot-path.jpg" alt="المسار المتدرج 12 درس من A1 لـB1" loading="lazy">
+    <div class="cap">المسار المتدرج</div>
   </div>
   <div class="shot">
     <img src="shot-vocab.jpg" alt="أقسام الكلمات" loading="lazy">
@@ -145,19 +153,24 @@ footer{margin:26px 0 10px;text-align:center;font-size:12px;color:var(--muted)}
     <img src="shot-translate.jpg" alt="جمل الترجمة" loading="lazy">
     <div class="cap">الترجمة</div>
   </div>
+  <div class="shot">
+    <img src="shot-cert.jpg" alt="شهادة إتمام باسم المشتري" loading="lazy">
+    <div class="cap">شهادة الإتمام</div>
+  </div>
 </div>
 <div class="small muted center" style="margin-top:-2px">صور من التطبيق — اسحب تشوف الباقي</div>
 
 <h2>اللي جوه النسخة الكاملة</h2>
 <div class="stats">
+  <div class="stat"><b>12</b><span>درس من A1 لـB1</span></div>
   <div class="stat"><b>308</b><span>كلمة بالنطق</span></div>
   <div class="stat"><b>29</b><span>درس قواعد</span></div>
   <div class="stat"><b>12</b><span>قطعة قراءة</span></div>
-  <div class="stat"><b>74</b><span>جملة ترجمة</span></div>
   <div class="stat"><b>26</b><span>كارت حروف</span></div>
-  <div class="stat"><b>20</b><span>دقيقة في اليوم</span></div>
+  <div class="stat"><b>100</b><span>جملة محادثة في 6 مواقف</span></div>
+  <div class="stat last"><b>20</b><span>دقيقة في اليوم</span></div>
 </div>
-<div class="card small">مستويات A1 · A2 · B1 · تدريبات اختيار وملء فراغ وترتيب جملة واستماع وكتابة · امتحانات شاملة · مراجعة للكلمات اللي بتنساها · تقدمك محفوظ على جهازك.</div>
+<div class="card small">مستويات A1 · A2 · B1 · تدريبات اختيار وملء فراغ وترتيب جملة واستماع وكتابة · امتحان بعد كل مستوى وامتحان شامل · شهادة إتمام باسمك · خطة 30 يوم · مراجعة للكلمات اللي بتنساها · تقدمك محفوظ على جهازك.</div>
 
 <h2 id="price">السعر</h2>
 <div class="pricebox">
