@@ -166,6 +166,39 @@ summary{font-weight:700;cursor:pointer}
 .storypage .emo{font-size:56px}
 .storypage .en{font-size:18px;font-weight:700;margin:10px 0 4px}
 
+
+/* ===== قسم الشراء ===== */
+.buycard{display:block;text-decoration:none;color:inherit;border:1.5px solid #f3cfcf;background:linear-gradient(160deg,#fff,#fffaf9)}
+.buycard .bc-top{display:flex;align-items:center;gap:11px}
+.buycard .bc-ico{width:44px;height:44px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.buycard .bc-go{color:var(--accent);flex:none;display:flex;align-items:center;margin-inline-start:2px}
+.buykick{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800}
+.buyhero{background:linear-gradient(150deg,#12357f,#2a5fc4);color:#fff;border-radius:22px;padding:18px 16px;box-shadow:var(--shadow);margin:6px 0 14px}
+.buyhero h1{color:#fff;font-size:21px;margin:10px 0 8px;line-height:1.45}
+.buyhero p{margin:8px 0;font-size:14.5px;line-height:1.75;opacity:.96}
+.paincard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow);margin:12px 0}
+.paincard.good{border-color:#cfe6db;background:linear-gradient(160deg,#f5fbf8,#fff)}
+.paincard .pt{font-weight:800;font-size:16px;display:flex;align-items:center;gap:6px;color:var(--ink)}
+.paincard.good .pt{color:#12603f}
+.paincard ul{margin:8px 0 0;padding-inline-start:18px}
+.paincard li{margin:7px 0;font-size:14.5px;line-height:1.7}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:19px;font-weight:800;color:var(--brand)}
+.stat span{display:block;font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+.shots{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;-webkit-overflow-scrolling:touch}
+.shots img{width:186px;flex:none;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);display:block}
+.pricebox{background:linear-gradient(150deg,#12357f,#2a5fc4);color:#fff;border-radius:20px;padding:18px;text-align:center;box-shadow:var(--shadow);margin:12px 0}
+.pricebox .pr{font-size:42px;font-weight:800;line-height:1.1}
+.pricebox .pr small{font-size:18px;font-weight:700}
+.pricebox .sub{font-size:13px;opacity:.92;margin-top:6px}
+.stepcard{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);margin:10px 0}
+.stepnum{width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.stepcard .sb{flex:1;min-width:0}
+.stepcard b{font-size:15px}
+.paynum{margin-top:10px;border:2px dashed var(--brand2);border-radius:14px;padding:12px;text-align:center;font-size:21px;font-weight:800;letter-spacing:1px;background:#f7f9ff;color:var(--brand)}
+.paynum.empty{color:var(--muted);font-size:14.5px;font-weight:700;letter-spacing:0;border-color:#b9c6e4;background:#f4f7ff}
+.btn.wa{background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;margin-top:10px;box-shadow:0 6px 16px rgba(37,211,102,.28)}
 </style>
 </head>
 <body>
@@ -1243,6 +1276,9 @@ TRANS.push(
 
 /* ================= أيقونات SVG ================= */
 const ICO={
+  cart:'<circle cx="9.5" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.8 4h2.3l2.5 11.4h11.2"/><path d="M6.4 7.6h14.3l-1.6 7.3H8"/>',
+  wa:'<path d="M20.6 11.7a8.6 8.6 0 0 1-12.7 7.5L3.4 20.6l1.5-4.4a8.6 8.6 0 1 1 15.7-4.5Z"/><path d="M8.7 9c.5-.9 1.2-.9 1.6-.1l.5 1c.2.4.1.7-.2 1l-.4.4c.5 1 1.4 1.9 2.4 2.4l.4-.4c.3-.3.6-.4 1-.2l1 .5c.8.4.8 1.1-.1 1.6-.7.4-1.7.5-2.7.1-1.9-.7-3.5-2.3-4.2-4.2-.4-1-.3-1.7.1-2.4Z"/>',
+
 home:'<path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/>',
 book:'<rect x="4" y="3" width="15.5" height="18" rx="2.5"/><path d="M8.2 3v18"/>',
 cards:'<rect x="3" y="7.5" width="11.5" height="13.5" rx="2.5"/><path d="M7.5 4.2h10a2.3 2.3 0 0 1 2.3 2.3v10.5"/>',
@@ -1348,6 +1384,19 @@ const learnedCount=lv=>WORDS_BY_LV(lv).filter(w=>wordLearned(w.key)).length;
 const lessonsDone=lv=>LESSONS.filter(l=>l.lv===lv&&S.lessons[l.id]).length;
 
 /* ================= الصفحة الرئيسية ================= */
+/* ================= بيانات الشراء ================= */
+const BUY={
+  price:50,   /* السعر بالجنيه */
+  pay:'',     /* رقم فودافون كاش — يتكتب هنا بين علامتين التنصيص */
+  wa:'',      /* رقم واتساب لو مختلف عن رقم المحفظة — لو سايبه فاضي يستخدم رقم المحفظة */
+  msg:'عايز أشتري تطبيق تعلم الإنجليزي'
+};
+const AR_D='٠١٢٣٤٥٦٧٨٩';
+function arNum(n){return String(n).replace(/[0-9]/g,function(d){return AR_D[+d];});}
+function waNumber(){return String(BUY.wa||BUY.pay||'').replace(/[^0-9]/g,'');}
+function waLink(){const n=waNumber();return n?('https://wa.me/'+n+'?text='+encodeURIComponent(BUY.msg)):'';}
+function priceTxt(){return arNum(BUY.price)+' جنيه';}
+
 function home(){
   const lvl=userLevel(), inLvl=(S.xp||0)%LEVELXP;
   const nextLesson=LESSONS.find(l=>!S.lessons[l.id]);
@@ -1359,6 +1408,20 @@ function home(){
     <img src="cover.jpg" alt="تعلم الإنجليزي من الصفر مع يوسف" width="1000" height="1000">
     <div class="cta"><button class="btn" data-act="go" data-h="#/learn">ابدأ التعلّم</button></div>
   </div>
+  <a class="card buycard" href="#/buy">
+    <div class="bc-top">
+      <div class="bc-ico">${ico("cart",22)}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:800;font-size:16.5px">عايز النسخة الكاملة؟</div>
+        <div class="small muted">${arNum(ALL_WORDS.length)} كلمة · ${arNum(LESSONS.length)} درس قواعد · تدريبات وامتحانات</div>
+      </div>
+      <div class="bc-go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg></div>
+    </div>
+    <div class="row between" style="margin-top:12px">
+      <div><b style="font-size:20px;color:var(--accent)">${priceTxt()}</b> <span class="small muted">مرة واحدة</span></div>
+      <span class="btn sm" style="background:var(--accent);color:#fff">اعرف إزاي تشتري</span>
+    </div>
+  </a>
   <div class="card" style="background:linear-gradient(150deg,#12357f,#2a5fc4);color:#fff;border:0">
     <div class="row between"><div><div style="font-size:13px;opacity:.85">مستواك الحالي</div><div style="font-size:26px;font-weight:800">Level ${lvl}</div></div>
     <div style="text-align:center"><div style="font-size:22px;font-weight:800">${totalLearned}</div><div style="font-size:11px;opacity:.85">كلمة اتعلمتها</div></div></div>
@@ -1964,6 +2027,9 @@ function storyPage(i,pi){
 
 /* ================= الأحداث ================= */
 const ACTIONS={
+  copyNum:()=>{const n=String(BUY.pay||'').trim();if(!n)return;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(n).then(()=>toast('اتنسخ ✓')).catch(()=>toast(n));}else{toast(n);}},
+  scrollTo:(el,d)=>{const t=document.getElementById(d.t);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});},
   letterPrev:()=>{LI=Math.max(0,LI-1);render();},
   letterNext:()=>{LI=Math.min(LETTERS.length-1,LI+1);render();},
   sayLetter:(el,d)=>{say(String(d.k),false);},
@@ -2060,6 +2126,97 @@ function learn(){
     <a href="#/review"><span class="n">7</span><span class="t">المراجعة<div class="lv">${dueWords().length} كلمة مستنية</div></span></a>
   </div>`;
 }
+/* ================= صفحة الشراء ================= */
+function buyPage(){
+  const wa=waNumber();
+  const payBox=BUY.pay
+    ? `<div class="paynum en">${esc(BUY.pay)}</div><button class="btn soft wide" style="margin-top:8px" data-act="copyNum">انسخ الرقم</button>`
+    : `<div class="paynum empty">مكان رقم فودافون كاش — بيتحط هنا</div>`;
+  const waBtn=wa
+    ? `<a class="btn wa wide" href="${waLink()}" target="_blank" rel="noopener">${ico("wa",19)} ابعت السكرين شوت على واتساب</a>`
+    : `<button class="btn wide" disabled style="margin-top:10px">واتساب — بيتضاف مع الرقم</button>`;
+  return header()+backBtn('#/home','الرئيسية')+`
+  <div class="buyhero">
+    <span class="buykick">النسخة الكاملة · ${priceTxt()}</span>
+    <h1>مش عارف تتكلم إنجليزي؟ المشكلة مش فيك</h1>
+    <p>انت مش ناقصك كلمات. ناقصك ترتيب يمشيك من أول حرف لحد ما تكوّن جملة بنفسك.</p>
+    <p>التطبيق ده بيمشيك في مسار واحد واضح، ${arNum(20)} دقيقة في اليوم. من غير معهد، ومن غير فلوس كل شهر.</p>
+    <button class="btn wide" style="margin-top:12px;background:#fff;color:var(--brand)" data-act="scrollTo" data-t="buySteps">اشترى دلوقتي — ${priceTxt()}</button>
+  </div>
+
+  <div class="paincard">
+    <div class="pt">${ico("bolt",18)} لو ده حالك، فانت مش لوحدك</div>
+    <ul>
+      <li>فاهم كلمات كتير، بس لما حد يكلّمك بتقف ومش عارف تبدأ منين.</li>
+      <li>بتفتح فيديو تعليمي وتقف بعد ٣ دقايق، وبعد شهر بترجع تبدأ من الأول.</li>
+      <li>في المقابلة أو الشغل بتتهته، ومش قادر تثبت إنك فاهم فعلًا.</li>
+      <li>كل كورس عايز منك فلوس كل شهر، وانت مش ضامن إنك هتكمّل.</li>
+    </ul>
+  </div>
+
+  <div class="paincard good">
+    <div class="pt">${ico("check",18)} اللي هيتغير</div>
+    <ul>
+      <li>مسار واحد بالترتيب: حروف ونطق ← قواعد ← كلمات ← قراءة ← كتابة ← ترجمة.</li>
+      <li>كل كلمة بمعناها العربي ونطقها الصوتي — تسمعها وتكرّرها لحد ما تثبت.</li>
+      <li>تدريبات وامتحانات توريك انت واقف فين بالأرقام، مش بالإحساس.</li>
+      <li>تفتح التطبيق في أي وقت من غير نت، وتقدمك محفوظ على تليفونك.</li>
+    </ul>
+  </div>
+
+  <h2>اللي جوه التطبيق</h2>
+  <div class="stats">
+    <div class="stat"><b>${arNum(ALL_WORDS.length)}</b><span>كلمة بالنطق</span></div>
+    <div class="stat"><b>${arNum(LESSONS.length)}</b><span>درس قواعد</span></div>
+    <div class="stat"><b>${arNum(READING.length)}</b><span>قطعة قراءة</span></div>
+    <div class="stat"><b>${arNum(TRANS.length)}</b><span>جملة ترجمة</span></div>
+    <div class="stat"><b>${arNum(26)}</b><span>كارت حروف</span></div>
+    <div class="stat"><b>${arNum(20)}</b><span>دقيقة في اليوم</span></div>
+  </div>
+  <div class="card small">مستويات A1 · A2 · B1 · تدريبات اختيار وملء فراغ وترتيب جملة واستماع وكتابة · امتحانات شاملة · مراجعة للكلمات اللي بتنساها.</div>
+
+  <h2>شوفه بعينك</h2>
+  <div class="shots">
+    <img src="shot-word.png" alt="كارت الكلمة جوه التطبيق" loading="lazy">
+    <img src="shot-quiz.png" alt="تدريب اختيار من متعدد جوه التطبيق" loading="lazy">
+    <img src="shot-learn.png" alt="مسار التعلّم جوه التطبيق" loading="lazy">
+  </div>
+  <div class="small muted center" style="margin-top:-4px">صور حقيقية من التطبيق</div>
+
+  <h2>السعر</h2>
+  <div class="pricebox">
+    <div class="pr">${arNum(BUY.price)} <small>جنيه</small></div>
+    <div class="sub">مرة واحدة — مش اشتراك شهري، ومفيش تجديد</div>
+  </div>
+
+  <h2 id="buySteps">إزاي تشتري</h2>
+  <div class="stepcard">
+    <div class="stepnum">1</div>
+    <div class="sb"><b>حوّل ${priceTxt()} فودافون كاش</b>
+      <div class="small muted">من محفظتك على الرقم ده:</div>
+      ${payBox}
+    </div>
+  </div>
+  <div class="stepcard">
+    <div class="stepnum">2</div>
+    <div class="sb"><b>ابعت سكرين شوت للتحويل على واتساب</b>
+      <div class="small muted">صوّر شاشة التحويل اللي فيها المبلغ والتاريخ وابعتها.</div>
+      ${waBtn}
+    </div>
+  </div>
+  <div class="stepcard">
+    <div class="stepnum">3</div>
+    <div class="sb"><b>تستلم لينك التطبيق</b>
+      <div class="small muted">تفتحه على تليفونك وتضيفه للشاشة الرئيسية. التطبيق يشتغل أوفلاين بعد كده.</div>
+    </div>
+  </div>
+
+  <div class="card small muted">التطبيق بيشتغل من المتصفح — مش محتاج جوجل بلاي ولا تحميل من متجر. ولو حصلت أي مشكلة في التحويل، ابعت على نفس رقم الواتساب.</div>
+
+  <div class="small muted center" style="margin:12px 0 4px">${priceTxt()} مرة واحدة · الدفع فودافون كاش</div>
+  <button class="btn ghost wide" data-act="go" data-h="#/home">رجوع للتطبيق</button>
+  `;
+}
 function nav(){
   return `<nav class="tabs">
     <a href="#/home" data-r="home"><span class="i">${ico("home",21)}</span>الرئيسية</a>
@@ -2069,7 +2226,7 @@ function nav(){
     <a href="#/progress" data-r="progress"><span class="i">${ico("chart",21)}</span>تقدمي</a>
   </nav>`;
 }
-const TABS={home:'home',learn:'learn',phonics:'learn',letters:'learn',library:'learn',story:'learn',grammar:'learn',lesson:'learn',reading:'learn',read:'learn',writing:'learn',translate:'learn',vocab:'vocab',unit:'vocab',word:'vocab',practice:'practice',quiz:'practice',review:'practice',progress:'progress'};
+const TABS={home:'home',learn:'learn',phonics:'learn',letters:'learn',library:'learn',story:'learn',grammar:'learn',lesson:'learn',reading:'learn',read:'learn',writing:'learn',translate:'learn',vocab:'vocab',unit:'vocab',word:'vocab',practice:'practice',quiz:'practice',review:'practice',progress:'progress',buy:'home'};
 let KEEPSCROLL=false;
 function render(){
   const y=window.scrollY;
@@ -2099,6 +2256,7 @@ function render(){
   }
   else if(r==='review')html=review();
   else if(r==='progress')html=progress();
+  else if(r==='buy')html=buyPage();
   else html=home();
   $('#app').innerHTML=html+nav();
   const cur=TABS[r]||'home';
